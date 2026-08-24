@@ -104,10 +104,13 @@ protected:
 
         if (ge->stage == bctx_stage)
         {
+          if (ge->g != bctx_graph)
+          {
+            _CCCL_ASSERT(
+              bctx.externally_orders_graph_events(), "inconsistent graph events without external ordering");
+            continue;
+          }
           nodes.push_back(ge->node);
-
-          // We can only have nodes from the same graph
-          _CCCL_ASSERT(bctx_graph == ge->g, "inconsistent graphs events (different graphs)");
         }
       }
 
@@ -165,6 +168,12 @@ join_with_graph_nodes(backend_ctx_untyped& bctx, event_list& prereqs, size_t cur
     // synchronized as different stages are submitted sequentially.
     if (current_stage == ge->stage)
     {
+      if (ge->g != bctx.graph())
+      {
+        _CCCL_ASSERT(
+          bctx.externally_orders_graph_events(), "inconsistent graph events without external ordering");
+        continue;
+      }
       nodes.push_back(ge->node);
     }
   }

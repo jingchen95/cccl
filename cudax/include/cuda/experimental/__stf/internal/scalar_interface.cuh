@@ -246,6 +246,8 @@ public:
 
   cudaGraphNode_t graph_data_copy(
     cudaMemcpyKind kind,
+    const data_place& src_memory_node,
+    const data_place& dst_memory_node,
     instance_id_t src_instance_id,
     instance_id_t dst_instance_id,
     cudaGraph_t graph,
@@ -257,6 +259,22 @@ public:
 
     T* src_ptr = src_instance.addr;
     T* dst_ptr = dst_instance.addr;
+
+    if (src_memory_node.is_device() && dst_memory_node.is_device()
+        && device_ordinal(src_memory_node) != device_ordinal(dst_memory_node)
+        && active_graph_peer_copy_recorder != nullptr)
+    {
+      return active_graph_peer_copy_recorder->record(
+        graph_deferred_peer_copy{
+          src_ptr,
+          dst_ptr,
+          device_ordinal(src_memory_node),
+          device_ordinal(dst_memory_node),
+          sizeof(T)},
+        graph,
+        input_nodes,
+        input_cnt);
+    }
 
     cudaMemcpy3DParms cpy_params = {
       .srcArray = nullptr,

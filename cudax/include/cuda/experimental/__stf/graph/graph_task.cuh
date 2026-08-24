@@ -94,9 +94,14 @@ public:
     for (auto& e : ready_prereqs)
     {
       auto ge = reserved::graph_event(e, reserved::use_dynamic_cast);
-      if (ge->stage == stage)
+      if (ge->stage == stage && ge->g == ctx_graph)
       {
         ready_dependencies.push_back(ge->node);
+      }
+      else if (ge->stage == stage)
+      {
+        _CCCL_ASSERT(
+          ctx.externally_orders_graph_events(), "inconsistent graph events without external ordering");
       }
     }
 

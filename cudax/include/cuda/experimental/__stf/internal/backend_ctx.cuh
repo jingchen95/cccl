@@ -200,6 +200,11 @@ protected:
       return false;
     }
 
+    virtual bool externally_orders_graph_events() const
+    {
+      return false;
+    }
+
     void set_graph_cache_policy(::std::function<bool()> fn)
     {
       cache_policy = mv(fn);
@@ -822,6 +827,11 @@ public:
   bool is_graph_ctx() const
   {
     return pimpl->is_graph_ctx();
+  }
+
+  bool externally_orders_graph_events() const
+  {
+    return pimpl->externally_orders_graph_events();
   }
 
   void set_graph_cache_policy(::std::function<bool()> policy)

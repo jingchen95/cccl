@@ -251,6 +251,11 @@ class graph_ctx : public backend_ctx<graph_ctx>
       return true;
     }
 
+    bool externally_orders_graph_events() const override
+    {
+      return external_graph_events;
+    }
+
     executable_graph_cache_stat* graph_get_cache_stat() override
     {
       return &cache_stats;
@@ -278,6 +283,7 @@ class graph_ctx : public backend_ctx<graph_ctx>
     size_t graph_stage                            = 0;
     bool submitted                                = false; // did we submit ?
     mutable bool explicit_graph                   = false;
+    bool external_graph_events                    = false;
 
     // To protect _graph against concurrent modifications
     ::std::mutex graph_mutex;
@@ -582,6 +588,20 @@ public:
 
       return out;
     }
+  }
+
+protected:
+  ::std::shared_ptr<cudaGraph_t> __make_independent_graph()
+  {
+    auto& __state                  = state();
+    __state.external_graph_events = true;
+    __state._graph                = shared_cuda_graph();
+    return __state._graph;
+  }
+
+  static ::std::shared_ptr<cudaGraphExec_t> __instantiate_independent_graph(const cudaGraph_t __graph)
+  {
+    return graph_instantiate(__graph);
   }
 
 private:

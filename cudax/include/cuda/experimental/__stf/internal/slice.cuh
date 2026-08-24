@@ -35,8 +35,6 @@
 #include <cuda/experimental/__stf/utility/dimensions.cuh>
 #include <cuda/experimental/__stf/utility/hash.cuh>
 #include <cuda/experimental/__stf/utility/memory.cuh>
-#include <cuda/experimental/__stf/utility/scope_guard.cuh>
-
 #include <iostream>
 
 namespace cuda::experimental::stf

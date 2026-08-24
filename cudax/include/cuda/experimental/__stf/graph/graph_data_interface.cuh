@@ -32,6 +32,29 @@
 
 namespace cuda::experimental::stf
 {
+struct graph_deferred_peer_copy
+{
+  const void* src = nullptr;
+  void* dst       = nullptr;
+  int src_device  = -1;
+  int dst_device  = -1;
+  ::std::size_t bytes = 0;
+};
+
+class graph_peer_copy_recorder
+{
+public:
+  virtual ~graph_peer_copy_recorder() = default;
+
+  virtual cudaGraphNode_t record(
+    graph_deferred_peer_copy copy,
+    cudaGraph_t graph,
+    const cudaGraphNode_t* input_nodes,
+    ::std::size_t input_count) = 0;
+};
+
+inline thread_local graph_peer_copy_recorder* active_graph_peer_copy_recorder = nullptr;
+
 /**
  * @brief Data interface for the CUDA graph backend
  */
@@ -52,6 +75,8 @@ public:
 
   virtual cudaGraphNode_t graph_data_copy(
     cudaMemcpyKind kind,
+    const data_place& src_memory_node,
+    const data_place& dst_memory_node,
     instance_id_t src_instance_id,
     instance_id_t dst_instance_id,
     cudaGraph_t graph,
@@ -66,8 +91,6 @@ public:
                  instance_id_t src_instance_id,
                  event_list& prereqs) override
   {
-    ::std::ignore = src_memory_node;
-    ::std::ignore = dst_memory_node;
     assert(src_memory_node != dst_memory_node);
 
     cudaGraph_t graph  = ctx.graph();
@@ -79,7 +102,8 @@ public:
     // Let CUDA figure out from pointers
     cudaMemcpyKind kind = cudaMemcpyDefault;
 
-    cudaGraphNode_t out = graph_data_copy(kind, src_instance_id, dst_instance_id, graph, nodes.data(), nodes.size());
+    cudaGraphNode_t out = graph_data_copy(
+      kind, src_memory_node, dst_memory_node, src_instance_id, dst_instance_id, graph, nodes.data(), nodes.size());
 
     reserved::fork_from_graph_node(ctx, out, graph, graph_stage, prereqs, "copy");
   }

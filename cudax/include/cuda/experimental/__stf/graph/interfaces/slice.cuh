@@ -168,6 +168,8 @@ public:
   /// @brief Implementation of interface primitive
   cudaGraphNode_t graph_data_copy(
     cudaMemcpyKind kind,
+    const data_place& src_memory_node,
+    const data_place& dst_memory_node,
     instance_id_t src_instance_id,
     instance_id_t dst_instance_id,
     cudaGraph_t graph,
@@ -189,6 +191,41 @@ public:
 
     // make_cudaPitchedPtr wants non const pointer
     auto src_ptr = const_cast<mutable_value_type*>(src_instance.data_handle());
+
+    constexpr bool statically_contiguous = dimensions <= 1;
+    const bool dynamically_contiguous = [&] {
+      if constexpr (dimensions == 2)
+      {
+        return src_instance.stride(1) == b.extent(0) && dst_instance.stride(1) == b.extent(0);
+      }
+      else if constexpr (dimensions > 2)
+      {
+        return contiguous_dims(b) == dimensions;
+      }
+      else
+      {
+        return true;
+      }
+    }();
+    if (src_memory_node.is_device() && dst_memory_node.is_device()
+        && device_ordinal(src_memory_node) != device_ordinal(dst_memory_node)
+        && active_graph_peer_copy_recorder != nullptr)
+    {
+      if (!(statically_contiguous || dynamically_contiguous))
+      {
+        throw ::std::logic_error("independent planned regions require contiguous cross-device slices");
+      }
+      return active_graph_peer_copy_recorder->record(
+        graph_deferred_peer_copy{
+          src_ptr,
+          dst_ptr,
+          device_ordinal(src_memory_node),
+          device_ordinal(dst_memory_node),
+          b.size() * sizeof(T)},
+        graph,
+        input_nodes,
+        input_cnt);
+    }
 
     if constexpr (dimensions == 0)
     {

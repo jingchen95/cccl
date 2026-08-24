@@ -71,6 +71,8 @@ public:
 
   cudaGraphNode_t graph_data_copy(
     cudaMemcpyKind,
+    const data_place&,
+    const data_place&,
     instance_id_t,
     instance_id_t,
     cudaGraph_t graph,
