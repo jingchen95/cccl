@@ -1,0 +1,3 @@
+ntiles,tasks,edges,potrf_tasks,trsm_tasks,syrk_tasks,gemm_tasks,critical_path_tasks,maximum_level_width,maximum_ready_set_width,exact_antichain_width,level_widths,deterministic_ready_widths
+4,20,30,4,6,6,4,10,6,4,6,1;3;6;1;2;3;1;1;1;1,1;3;3;3;4;3;2;4;3;2;1;2;2;2;3;2;1;1;1;1
+6,56,105,6,15,15,20,16,15,6,15,1;5;15;1;4;10;1;3;6;1;2;3;1;1;1;1,1;5;5;5;6;5;4;6;5;4;3;6;5;4;3;2;6;5;4;3;2;1;4;4;4;5;4;3;5;4;3;2;5;4;3;2;1;3;3;3;4;3;2;4;3;2;1;2;2;2;3;2;1;1;1;1

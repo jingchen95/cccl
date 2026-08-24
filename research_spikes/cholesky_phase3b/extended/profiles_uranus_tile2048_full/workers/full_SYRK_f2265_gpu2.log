@@ -1,0 +1,1 @@
+TASK_PROFILE_PASS task=SYRK tile_size=2048 frequency_mhz=2265 batch_operations=60

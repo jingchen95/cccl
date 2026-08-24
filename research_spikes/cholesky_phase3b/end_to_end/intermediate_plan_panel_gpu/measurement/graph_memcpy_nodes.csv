@@ -1,0 +1,11 @@
+region_id,depth,node_index,kind,bytes,source_device,destination_device,inter_gpu
+0,0,0,4,8388608,-1,0,false
+1,0,1,4,8388608,-1,1,false
+1,0,2,4,8388608,-1,1,false
+3,0,0,4,8388608,-1,0,false
+2,0,1,4,8388608,-1,1,false
+2,0,2,4,8388608,-1,1,false
+2,0,3,4,8388608,-1,1,false
+2,0,4,4,8388608,-1,1,false
+4,0,1,4,8388608,-1,0,false
+4,0,2,4,8388608,-1,0,false

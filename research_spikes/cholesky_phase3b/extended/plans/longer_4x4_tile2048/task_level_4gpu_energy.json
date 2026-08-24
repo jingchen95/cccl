@@ -1,0 +1,411 @@
+{
+  "name": "task_level_4gpu_energy",
+  "class": "task-level",
+  "frequency_policy": "energy",
+  "placement_rationale": "Maximum-fine tasks distribute independent output-row branches across all four Uranus GPUs.",
+  "region_count": 20,
+  "region_dag_width": 6,
+  "region_level_widths": [
+    1,
+    3,
+    6,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1
+  ],
+  "cross_gpu_cuts": 10,
+  "cross_gpu_bytes": 335544320,
+  "topological_frequency_transitions": 7,
+  "region_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "region_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      15,
+      18
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18,
+      19
+    ]
+  ],
+  "cross_gpu_data": [
+    [
+      0,
+      1,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      0,
+      3,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      0,
+      6,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      1,
+      4,
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1,
+      7,
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      3,
+      8,
+      [
+        2,
+        0
+      ]
+    ],
+    [
+      10,
+      11,
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      10,
+      13,
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      11,
+      14,
+      [
+        2,
+        1
+      ]
+    ],
+    [
+      16,
+      17,
+      [
+        2,
+        2
+      ]
+    ]
+  ],
+  "regions": [
+    {
+      "region_id": 0,
+      "gpu": 0,
+      "frequency_mhz": 2265,
+      "tasks": [
+        "POTRF_0"
+      ]
+    },
+    {
+      "region_id": 1,
+      "gpu": 1,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "TRSM_1_0"
+      ]
+    },
+    {
+      "region_id": 2,
+      "gpu": 1,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "SYRK_1_0"
+      ]
+    },
+    {
+      "region_id": 3,
+      "gpu": 2,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "TRSM_2_0"
+      ]
+    },
+    {
+      "region_id": 4,
+      "gpu": 2,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "GEMM_2_1_0"
+      ]
+    },
+    {
+      "region_id": 5,
+      "gpu": 2,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "SYRK_2_0"
+      ]
+    },
+    {
+      "region_id": 6,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "TRSM_3_0"
+      ]
+    },
+    {
+      "region_id": 7,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "GEMM_3_1_0"
+      ]
+    },
+    {
+      "region_id": 8,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "GEMM_3_2_0"
+      ]
+    },
+    {
+      "region_id": 9,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "SYRK_3_0"
+      ]
+    },
+    {
+      "region_id": 10,
+      "gpu": 1,
+      "frequency_mhz": 2265,
+      "tasks": [
+        "POTRF_1"
+      ]
+    },
+    {
+      "region_id": 11,
+      "gpu": 2,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "TRSM_2_1"
+      ]
+    },
+    {
+      "region_id": 12,
+      "gpu": 2,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "SYRK_2_1"
+      ]
+    },
+    {
+      "region_id": 13,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "TRSM_3_1"
+      ]
+    },
+    {
+      "region_id": 14,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "GEMM_3_2_1"
+      ]
+    },
+    {
+      "region_id": 15,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "SYRK_3_1"
+      ]
+    },
+    {
+      "region_id": 16,
+      "gpu": 2,
+      "frequency_mhz": 2265,
+      "tasks": [
+        "POTRF_2"
+      ]
+    },
+    {
+      "region_id": 17,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "TRSM_3_2"
+      ]
+    },
+    {
+      "region_id": 18,
+      "gpu": 3,
+      "frequency_mhz": 2010,
+      "tasks": [
+        "SYRK_3_2"
+      ]
+    },
+    {
+      "region_id": 19,
+      "gpu": 3,
+      "frequency_mhz": 2265,
+      "tasks": [
+        "POTRF_3"
+      ]
+    }
+  ]
+}

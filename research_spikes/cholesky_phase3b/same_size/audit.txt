@@ -1,0 +1,10 @@
+SAME_SIZE_AUDIT=PASS
+plans=80
+replay_samples=400
+maximum_scaled_residual=1.6263032587282567e-19
+transport=DIRECT_P2P
+clock_request_records_match=true
+immediate_observed_clock_matches=20/80
+uniform_replay_dvfs_transitions=0
+graph_exec_reused=true
+clocks_reset=true

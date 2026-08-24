@@ -1,0 +1,10 @@
+digraph logical_task_graph {
+  task_0 [label="T1\ncuda_task\ndevice(0)"];
+  task_1 [label="T2\ncuda_task\ndevice(0)"];
+  task_2 [label="T3\ncuda_task\ndevice(0)"];
+  task_3 [label="T4\ncuda_task\ndevice(0)"];
+  task_0 -> task_1;
+  task_0 -> task_2;
+  task_1 -> task_3;
+  task_2 -> task_3;
+}

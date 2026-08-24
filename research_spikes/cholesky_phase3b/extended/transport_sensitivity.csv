@@ -1,0 +1,3 @@
+source_gpu,destination_gpu,bytes,staged_node,direct_node,staged_latency_median_ms,direct_latency_median_ms,direct_latency_change_percent,staged_energy_median_mj,direct_energy_median_mj,direct_energy_change_percent,comparison_scope
+0,1,8388608,neptune,uranus,0.6854370000000001,0.413049,-39.739319587358146,113.65479452054795,66.766308835673,-41.255176152201706,QUALITATIVE_CROSS_NODE_NOT_APPLES_TO_APPLES
+1,0,8388608,neptune,uranus,0.6694535,0.6683245,-0.16864502164826184,110.73895582329317,65.3177570093458,-41.016459362707245,QUALITATIVE_CROSS_NODE_NOT_APPLES_TO_APPLES

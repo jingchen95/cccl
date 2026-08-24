@@ -1,0 +1,14 @@
+plan=c
+logical_nodes=4
+logical_edges=4
+regions=4
+distinct_graphs=4
+distinct_executables=4
+distinct_completion_events=4
+shared_resource_owner=true
+sibling_overlap_eligible=true
+replay_iterations=2
+memcpy_nodes=4
+inter_gpu_nodes=0
+staged_inter_gpu_copies=2
+status=PASS

@@ -1,0 +1,109 @@
+digraph dot {
+subgraph cluster_143 {
+label="graph_143" graph[style="dashed"];
+"graph_143_node_0"[style="solid" shape="record" label="{
+MEM_ALLOC
+| {{ID | node handle} | {0 (topoId: 6) | 0x00006004B5A8B4C0}}
+| {{{poolProps | {allocType | handleTypes | {location | {type | id}}} | {PINNED | NONE | DEVICE | 1}}}}
+| {{accessDescs[0] | accessDescs[1]} | {{location | {type | id}} | flags | {location | {type | id}} | flags} | {DEVICE | 0 | READWRITE | DEVICE | 1 | READWRITE}}
+| {{bytesize | dptr} | {4224 | 0x00000046A0000000}}
+}"];
+
+"graph_143_node_1"[style="solid" shape="rectangle" label="1 (topoId: 5)
+graph_149
+node handle: 0x00006004B604CDD0
+"];
+
+"graph_143_node_2"[style="solid" shape="record" label="{
+MEM_FREE
+| {{ID | node handle} | {2 (topoId: 4) | 0x00006004B604D5D0}}
+| {{dptr} | {0x000000306A000000}}
+}"];
+
+"graph_143_node_3"[style="solid" shape="record" label="{
+MEM_FREE
+| {{ID | node handle} | {3 (topoId: 3) | 0x00006004B604DDD0}}
+| {{dptr} | {0x000000306C000000}}
+}"];
+
+"graph_143_node_4"[style="solid" shape="record" label="{
+MEM_FREE
+| {{ID | node handle} | {4 (topoId: 2) | 0x00006004B604C5D0}}
+| {{dptr} | {0x000000469E000000}}
+}"];
+
+"graph_143_node_5"[style="solid" shape="record" label="{
+MEM_FREE
+| {{ID | node handle} | {5 (topoId: 1) | 0x00006004B604A5D0}}
+| {{dptr} | {0x00000046A0000000}}
+}"];
+
+"graph_143_node_6"[style="solid" shape="rectangle" label="6 (topoId: 0)
+EMPTY
+node handle: 0x00006004B604ADD0
+"];
+
+"graph_143_node_0" -> "graph_143_node_1" [headlabel=0];
+"graph_143_node_1" -> "graph_143_node_5" [headlabel=0];
+"graph_143_node_1" -> "graph_143_node_6" [headlabel=0];
+}
+subgraph cluster_149 {
+label="graph_149" graph[style="dashed"];
+"graph_149_node_0"[style="solid" shape="rectangle" label="0 (topoId: 1)
+graph_150
+node handle: 0x00006004B603F5D0
+"];
+
+"graph_149_node_1"[style="solid" shape="rectangle" label="1 (topoId: 0)
+graph_151
+node handle: 0x00006004B6047DD0
+"];
+
+"graph_149_node_0" -> "graph_149_node_1" [headlabel=0];
+}
+subgraph cluster_150 {
+label="graph_150" graph[style="dashed"];
+"graph_150_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 3) | _Z19xxtrf4_set_info_keriPi\<\<\<1,1,0\>\>\>}
+| {{node handle | func handle} | {0x00006004B6049DD0 | 0x00006004B5F8F680}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_150_node_1"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {1 (topoId: 2) | 0x00006004B60495D0 | 0x00007E5D6D0A1600 | 0 | 0 | 1 | 4 | 1}}}"];
+
+"graph_150_node_2"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {2 (topoId: 1) | 0x00006004B6048DD0 | 0x00000046A0000010 | 0 | 0 | 1 | 1024 | 1}}}"];
+
+"graph_150_node_3"[style="bold" shape="record" label="{KERNEL
+| {ID | 3 (topoId: 0) | _Z6kernelI22getrf_wo_pivot_params_IdLi0ELi256ELi1ELi64ELi64ELi64ELi16ELi1ELi1EEEviiPviS2_iiiiiPi\<\<\<136,256,98304\>\>\>}
+| {{node handle | func handle} | {0x00006004B60485D0 | 0x00006004B5FE2A10}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_150_node_0" -> "graph_150_node_1" [headlabel=0];
+"graph_150_node_1" -> "graph_150_node_2" [headlabel=0];
+"graph_150_node_2" -> "graph_150_node_3" [headlabel=0];
+}
+subgraph cluster_151 {
+label="graph_151" graph[style="dashed"];
+"graph_151_node_0"[style="solid" shape="record" label="{
+MEMCPY
+| {{ID | node handle} | {0 (topoId: 0) | 0x00006004B60475D0}}
+| {kind | DtoH (DEVICE to HOST PINNED)}
+| {{srcPtr | dstPtr} | {pitch | ptr | xsize | ysize | pitch | ptr | xsize | ysize} | {0 | 0x00007E5D3C000000 | 0 | 0 | 0 | 0x00007E5D4D7FE010 | 0 | 0}}
+| {{srcPos | {{x | 0} | {y | 0} | {z | 0}}} | {dstPos | {{x | 0} | {y | 0} | {z | 0}}} | {Extent | {{Width | 8388608} | {Height | 1} | {Depth | 1}}}}
+}"];
+
+}
+}

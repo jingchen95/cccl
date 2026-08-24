@@ -1,0 +1,10 @@
+/build-minerva/
+/**/__pycache__/
+
+/extended/end_to_end_uranus/
+/extended/end_to_end_uranus_pre_per_gpu_stream_fix/
+
+/same_size/end_to_end/
+/same_size/contaminated_*/
+
+/*.tar.gz

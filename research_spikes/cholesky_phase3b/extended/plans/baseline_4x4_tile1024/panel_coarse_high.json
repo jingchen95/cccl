@@ -1,0 +1,88 @@
+{
+  "name": "panel_coarse_high",
+  "class": "panel-coarse",
+  "frequency_policy": "uniform-high",
+  "placement_rationale": "Panels form a dependency chain, so moving successive panels would add communication without overlap.",
+  "region_count": 4,
+  "region_dag_width": 1,
+  "region_level_widths": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "cross_gpu_cuts": 0,
+  "cross_gpu_bytes": 0,
+  "topological_frequency_transitions": 1,
+  "region_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "region_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "cross_gpu_data": [],
+  "regions": [
+    {
+      "region_id": 0,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_0",
+        "TRSM_1_0",
+        "SYRK_1_0",
+        "TRSM_2_0",
+        "GEMM_2_1_0",
+        "SYRK_2_0",
+        "TRSM_3_0",
+        "GEMM_3_1_0",
+        "GEMM_3_2_0",
+        "SYRK_3_0"
+      ]
+    },
+    {
+      "region_id": 1,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_1",
+        "TRSM_2_1",
+        "SYRK_2_1",
+        "TRSM_3_1",
+        "GEMM_3_2_1",
+        "SYRK_3_1"
+      ]
+    },
+    {
+      "region_id": 2,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_2",
+        "TRSM_3_2",
+        "SYRK_3_2"
+      ]
+    },
+    {
+      "region_id": 3,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_3"
+      ]
+    }
+  ]
+}

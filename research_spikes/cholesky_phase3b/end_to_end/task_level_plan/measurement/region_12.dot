@@ -1,0 +1,32 @@
+digraph dot {
+subgraph cluster_74 {
+label="graph_74" graph[style="dashed"];
+"graph_74_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_78
+node handle: 0x00005F3B236D1790
+"];
+
+}
+subgraph cluster_78 {
+label="graph_78" graph[style="dashed"];
+"graph_78_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_79
+node handle: 0x00005F3B236DFF90
+"];
+
+}
+subgraph cluster_79 {
+label="graph_79" graph[style="dashed"];
+"graph_79_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 0) | _ZN7cutlass7Kernel2I55cutlass_80_tensorop_d884syrk_lower_64x32_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{256,2\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005F3B236DF790 | 0x00005F3B2364E690}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+}
+}

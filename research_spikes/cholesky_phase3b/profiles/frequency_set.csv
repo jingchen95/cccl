@@ -1,0 +1,11 @@
+ordinal,frequency_mhz,minimum_supported_mhz,maximum_supported_mhz,supported_clock_count,reference_gpu_uuid,source
+0,210,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+1,465,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+2,720,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+3,975,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+4,1230,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+5,1500,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+6,1755,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+7,2010,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+8,2265,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection
+9,2520,210,2520,155,GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f,nvidia-smi SUPPORTED_CLOCKS nearest-even selection

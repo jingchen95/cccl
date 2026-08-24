@@ -1,0 +1,3 @@
+iteration,region_id,gpu,old_mhz,new_mhz,observed_before_mhz,observed_after_mhz,synchronized_regions,start_ns,end_ns
+0,0,0,2520,2520,2520,2520,0,3139866432513747,3139866439086654
+0,1,1,2520,2520,2520,2520,0,3139866449312642,3139866455963752

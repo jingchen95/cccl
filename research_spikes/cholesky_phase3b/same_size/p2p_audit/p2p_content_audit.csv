@@ -1,0 +1,13 @@
+source_cuda_id,destination_cuda_id,source_pci_bus_id,destination_pci_bus_id,source_cuda_uuid,destination_cuda_uuid,bytes,cuda_device_can_access_peer,enable_status,copy_status,synchronize_status,mismatch_count,first_mismatch,status
+0,1,0000:4A:00.0,0000:61:00.0,6755bd3b01b22c3dffd40bd39bfa5cbf,f86d44b52a989fec5dfa846305de5c6e,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+0,2,0000:4A:00.0,0000:CA:00.0,6755bd3b01b22c3dffd40bd39bfa5cbf,486e3468ebed0ab2d394075b52e54509,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+0,3,0000:4A:00.0,0000:E1:00.0,6755bd3b01b22c3dffd40bd39bfa5cbf,cf1b5b7d8763652599816475b78f93ef,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+1,0,0000:61:00.0,0000:4A:00.0,f86d44b52a989fec5dfa846305de5c6e,6755bd3b01b22c3dffd40bd39bfa5cbf,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+1,2,0000:61:00.0,0000:CA:00.0,f86d44b52a989fec5dfa846305de5c6e,486e3468ebed0ab2d394075b52e54509,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+1,3,0000:61:00.0,0000:E1:00.0,f86d44b52a989fec5dfa846305de5c6e,cf1b5b7d8763652599816475b78f93ef,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+2,0,0000:CA:00.0,0000:4A:00.0,486e3468ebed0ab2d394075b52e54509,6755bd3b01b22c3dffd40bd39bfa5cbf,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+2,1,0000:CA:00.0,0000:61:00.0,486e3468ebed0ab2d394075b52e54509,f86d44b52a989fec5dfa846305de5c6e,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+2,3,0000:CA:00.0,0000:E1:00.0,486e3468ebed0ab2d394075b52e54509,cf1b5b7d8763652599816475b78f93ef,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+3,0,0000:E1:00.0,0000:4A:00.0,cf1b5b7d8763652599816475b78f93ef,6755bd3b01b22c3dffd40bd39bfa5cbf,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+3,1,0000:E1:00.0,0000:61:00.0,cf1b5b7d8763652599816475b78f93ef,f86d44b52a989fec5dfa846305de5c6e,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS
+3,2,0000:E1:00.0,0000:CA:00.0,cf1b5b7d8763652599816475b78f93ef,486e3468ebed0ab2d394075b52e54509,8388608,1,cudaSuccess,cudaSuccess,cudaSuccess,0,0,PASS

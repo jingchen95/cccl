@@ -1,0 +1,495 @@
+digraph dot {
+subgraph cluster_77 {
+label="graph_77" graph[style="dashed"];
+"graph_77_node_0"[style="solid" shape="record" label="{
+MEM_ALLOC
+| {{ID | node handle} | {0 (topoId: 1) | 0x00005B141CB93780}}
+| {{{poolProps | {allocType | handleTypes | {location | {type | id}}} | {PINNED | NONE | DEVICE | 0}}}}
+| {{accessDescs[0] | accessDescs[1]} | {{location | {type | id}} | flags | {location | {type | id}} | flags} | {DEVICE | 0 | READWRITE | DEVICE | 1 | READWRITE}}
+| {{bytesize | dptr} | {4224 | 0x000000306E000000}}
+}"];
+
+"graph_77_node_1"[style="solid" shape="rectangle" label="1 (topoId: 0)
+graph_89
+node handle: 0x00005B141CB93F80
+"];
+
+"graph_77_node_0" -> "graph_77_node_1" [headlabel=0];
+}
+subgraph cluster_89 {
+label="graph_89" graph[style="dashed"];
+"graph_89_node_0"[style="solid" shape="rectangle" label="0 (topoId: 4)
+graph_90
+node handle: 0x00005B1419948060
+"];
+
+"graph_89_node_1"[style="solid" shape="rectangle" label="1 (topoId: 3)
+graph_91
+node handle: 0x00005B1419945860
+"];
+
+"graph_89_node_2"[style="solid" shape="rectangle" label="2 (topoId: 2)
+graph_92
+node handle: 0x00005B141CBF04E0
+"];
+
+"graph_89_node_3"[style="solid" shape="rectangle" label="3 (topoId: 1)
+graph_93
+node handle: 0x00005B141CBF14E0
+"];
+
+"graph_89_node_4"[style="solid" shape="rectangle" label="4 (topoId: 0)
+graph_94
+node handle: 0x00005B141CBF24E0
+"];
+
+"graph_89_node_0" -> "graph_89_node_1" [headlabel=0];
+"graph_89_node_0" -> "graph_89_node_3" [headlabel=0];
+"graph_89_node_1" -> "graph_89_node_2" [headlabel=0];
+"graph_89_node_1" -> "graph_89_node_4" [headlabel=0];
+}
+subgraph cluster_90 {
+label="graph_90" graph[style="dashed"];
+"graph_90_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 3) | _Z19xxtrf4_set_info_keriPi\<\<\<1,1,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419947860 | 0x00005B141A2D4CB0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_90_node_1"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {1 (topoId: 2) | 0x00005B1419947060 | 0x00007483D50A1800 | 0 | 0 | 1 | 4 | 1}}}"];
+
+"graph_90_node_2"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {2 (topoId: 1) | 0x00005B1419946860 | 0x000000306E000010 | 0 | 0 | 1 | 1024 | 1}}}"];
+
+"graph_90_node_3"[style="bold" shape="record" label="{KERNEL
+| {ID | 3 (topoId: 0) | _Z6kernelI22getrf_wo_pivot_params_IdLi0ELi256ELi1ELi64ELi64ELi64ELi16ELi1ELi1EEEviiPviS2_iiiiiPi\<\<\<136,256,98304\>\>\>}
+| {{node handle | func handle} | {0x00005B1419946060 | 0x00005B141A6BBDA0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_90_node_0" -> "graph_90_node_1" [headlabel=0];
+"graph_90_node_1" -> "graph_90_node_2" [headlabel=0];
+"graph_90_node_2" -> "graph_90_node_3" [headlabel=0];
+}
+subgraph cluster_91 {
+label="graph_91" graph[style="dashed"];
+"graph_91_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 30) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419945060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_1"[style="bold" shape="record" label="{KERNEL
+| {ID | 1 (topoId: 29) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419944860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_2"[style="bold" shape="record" label="{KERNEL
+| {ID | 2 (topoId: 28) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419944060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_3"[style="bold" shape="record" label="{KERNEL
+| {ID | 3 (topoId: 27) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{32,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419943860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_4"[style="bold" shape="record" label="{KERNEL
+| {ID | 4 (topoId: 26) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419943060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_5"[style="bold" shape="record" label="{KERNEL
+| {ID | 5 (topoId: 25) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419942860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_6"[style="bold" shape="record" label="{KERNEL
+| {ID | 6 (topoId: 24) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419942060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_7"[style="bold" shape="record" label="{KERNEL
+| {ID | 7 (topoId: 23) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{32,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419931860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_8"[style="bold" shape="record" label="{KERNEL
+| {ID | 8 (topoId: 22) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419933860 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_9"[style="bold" shape="record" label="{KERNEL
+| {ID | 9 (topoId: 21) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419933060 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_10"[style="bold" shape="record" label="{KERNEL
+| {ID | 10 (topoId: 20) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419932860 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_11"[style="bold" shape="record" label="{KERNEL
+| {ID | 11 (topoId: 19) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{32,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419932060 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_12"[style="bold" shape="record" label="{KERNEL
+| {ID | 12 (topoId: 18) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141994D860 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_13"[style="bold" shape="record" label="{KERNEL
+| {ID | 13 (topoId: 17) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B141993D860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_14"[style="bold" shape="record" label="{KERNEL
+| {ID | 14 (topoId: 16) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141994E860 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_15"[style="bold" shape="record" label="{KERNEL
+| {ID | 15 (topoId: 15) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{32,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B141993C860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_16"[style="bold" shape="record" label="{KERNEL
+| {ID | 16 (topoId: 14) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B1419963060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_17"[style="bold" shape="record" label="{KERNEL
+| {ID | 17 (topoId: 13) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B1419964860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_18"[style="bold" shape="record" label="{KERNEL
+| {ID | 18 (topoId: 12) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141995B060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_19"[style="bold" shape="record" label="{KERNEL
+| {ID | 19 (topoId: 11) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x64_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005B141995B860 | 0x00005B141CA51860}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_20"[style="bold" shape="record" label="{KERNEL
+| {ID | 20 (topoId: 10) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141995C060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_21"[style="bold" shape="record" label="{KERNEL
+| {ID | 21 (topoId: 9) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B141995C860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_22"[style="bold" shape="record" label="{KERNEL
+| {ID | 22 (topoId: 8) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141995D060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_23"[style="bold" shape="record" label="{KERNEL
+| {ID | 23 (topoId: 7) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x64_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005B141995D860 | 0x00005B141CA51860}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_24"[style="bold" shape="record" label="{KERNEL
+| {ID | 24 (topoId: 6) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141995E060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_25"[style="bold" shape="record" label="{KERNEL
+| {ID | 25 (topoId: 5) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B141993D060 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_26"[style="bold" shape="record" label="{KERNEL
+| {ID | 26 (topoId: 4) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141993F060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_27"[style="bold" shape="record" label="{KERNEL
+| {ID | 27 (topoId: 3) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x64_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005B141993F860 | 0x00005B141CA51860}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_28"[style="bold" shape="record" label="{KERNEL
+| {ID | 28 (topoId: 2) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141993E060 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_29"[style="bold" shape="record" label="{KERNEL
+| {ID | 29 (topoId: 1) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1EEvNT_6ParamsE\<\<\<\{16,4\},128,40960\>\>\>}
+| {{node handle | func handle} | {0x00005B141993E860 | 0x00005B141CA0DB60}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_30"[style="bold" shape="record" label="{KERNEL
+| {ID | 30 (topoId: 0) | _Z17trsm_right_kernelIidLi256ELi4ELb1ELb0ELb1ELb0ELb0EEv16cublasTrsmParamsIT_T0_ES2_PKS2_i\<\<\<64,256,0\>\>\>}
+| {{node handle | func handle} | {0x00005B141CBEFCE0 | 0x00005B141ABF9E30}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_91_node_0" -> "graph_91_node_1" [headlabel=0];
+"graph_91_node_1" -> "graph_91_node_2" [headlabel=0];
+"graph_91_node_2" -> "graph_91_node_3" [headlabel=0];
+"graph_91_node_3" -> "graph_91_node_4" [headlabel=0];
+"graph_91_node_4" -> "graph_91_node_5" [headlabel=0];
+"graph_91_node_5" -> "graph_91_node_6" [headlabel=0];
+"graph_91_node_6" -> "graph_91_node_7" [headlabel=0];
+"graph_91_node_7" -> "graph_91_node_8" [headlabel=0];
+"graph_91_node_8" -> "graph_91_node_9" [headlabel=0];
+"graph_91_node_9" -> "graph_91_node_10" [headlabel=0];
+"graph_91_node_10" -> "graph_91_node_11" [headlabel=0];
+"graph_91_node_11" -> "graph_91_node_12" [headlabel=0];
+"graph_91_node_12" -> "graph_91_node_13" [headlabel=0];
+"graph_91_node_13" -> "graph_91_node_14" [headlabel=0];
+"graph_91_node_14" -> "graph_91_node_15" [headlabel=0];
+"graph_91_node_15" -> "graph_91_node_16" [headlabel=0];
+"graph_91_node_16" -> "graph_91_node_17" [headlabel=0];
+"graph_91_node_17" -> "graph_91_node_18" [headlabel=0];
+"graph_91_node_18" -> "graph_91_node_19" [headlabel=0];
+"graph_91_node_19" -> "graph_91_node_20" [headlabel=0];
+"graph_91_node_20" -> "graph_91_node_21" [headlabel=0];
+"graph_91_node_21" -> "graph_91_node_22" [headlabel=0];
+"graph_91_node_22" -> "graph_91_node_23" [headlabel=0];
+"graph_91_node_23" -> "graph_91_node_24" [headlabel=0];
+"graph_91_node_24" -> "graph_91_node_25" [headlabel=0];
+"graph_91_node_25" -> "graph_91_node_26" [headlabel=0];
+"graph_91_node_26" -> "graph_91_node_27" [headlabel=0];
+"graph_91_node_27" -> "graph_91_node_28" [headlabel=0];
+"graph_91_node_28" -> "graph_91_node_29" [headlabel=0];
+"graph_91_node_29" -> "graph_91_node_30" [headlabel=0];
+}
+subgraph cluster_92 {
+label="graph_92" graph[style="dashed"];
+"graph_92_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 0) | _ZN7cutlass7Kernel2I55cutlass_80_tensorop_d884syrk_lower_64x32_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{256,2\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005B141CBF0CE0 | 0x00005B141CB16BA0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+}
+subgraph cluster_93 {
+label="graph_93" graph[style="dashed"];
+"graph_93_node_0"[style="solid" shape="record" label="{
+MEMCPY
+| {{ID | node handle} | {0 (topoId: 0) | 0x00005B141CBF1CE0}}
+| {kind | DtoH (DEVICE to HOST PINNED)}
+| {{srcPtr | dstPtr} | {pitch | ptr | xsize | ysize | pitch | ptr | xsize | ysize} | {0 | 0x0000748382800000 | 0 | 0 | 0 | 0x000074838BFFC010 | 0 | 0}}
+| {{srcPos | {{x | 0} | {y | 0} | {z | 0}}} | {dstPos | {{x | 0} | {y | 0} | {z | 0}}} | {Extent | {{Width | 8388608} | {Height | 1} | {Depth | 1}}}}
+}"];
+
+}
+subgraph cluster_94 {
+label="graph_94" graph[style="dashed"];
+"graph_94_node_0"[style="solid" shape="record" label="{
+MEMCPY
+| {{ID | node handle} | {0 (topoId: 0) | 0x00005B141CBF2CE0}}
+| {kind | DtoH (DEVICE to HOST PINNED)}
+| {{srcPtr | dstPtr} | {pitch | ptr | xsize | ysize | pitch | ptr | xsize | ysize} | {0 | 0x0000748383000000 | 0 | 0 | 0 | 0x000074838C7FC010 | 0 | 0}}
+| {{srcPos | {{x | 0} | {y | 0} | {z | 0}}} | {dstPos | {{x | 0} | {y | 0} | {z | 0}}} | {Extent | {{Width | 8388608} | {Height | 1} | {Depth | 1}}}}
+}"];
+
+}
+}

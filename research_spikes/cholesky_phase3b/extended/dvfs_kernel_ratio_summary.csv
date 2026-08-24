@@ -1,0 +1,3 @@
+tile_size,kernel_samples,useful_clock_kernel_duration_median_ms,relevant_dvfs_transition_median_ms,transition_to_kernel_ratio,relevant_frequency_set_mhz
+1024,12,2.299903988838196,6.65851975,2.895129441191836,2010;2265;2520
+2048,12,9.201695919036865,6.65851975,0.7236187555627183,2010;2265;2520

@@ -1,0 +1,87 @@
+digraph dot {
+subgraph cluster_2 {
+label="graph_2" graph[style="dashed"];
+"graph_2_node_0"[style="solid" shape="record" label="{
+MEMCPY
+| {{ID | node handle} | {0 (topoId: 1) | 0x000064064300E430}}
+| {kind | default (HOST PINNED to DEVICE)}
+| {{srcPtr | dstPtr} | {pitch | ptr | xsize | ysize | pitch | ptr | xsize | ysize} | {8192 | 0x000072C151FFF010 | 0 | 1024 | 8192 | 0x000072C146000000 | 0 | 1024}}
+| {{srcPos | {{x | 0} | {y | 0} | {z | 0}}} | {dstPos | {{x | 0} | {y | 0} | {z | 0}}} | {Extent | {{Width | 8192} | {Height | 1024} | {Depth | 1}}}}
+}"];
+
+"graph_2_node_1"[style="solid" shape="record" label="{
+MEM_ALLOC
+| {{ID | node handle} | {1 (topoId: 2) | 0x000064064300EC30}}
+| {{{poolProps | {allocType | handleTypes | {location | {type | id}}} | {PINNED | NONE | DEVICE | 0}}}}
+| {{accessDescs[0] | accessDescs[1]} | {{location | {type | id}} | flags | {location | {type | id}} | flags} | {DEVICE | 0 | READWRITE | DEVICE | 1 | READWRITE}}
+| {{bytesize | dptr} | {4224 | 0x000000306A000000}}
+}"];
+
+"graph_2_node_2"[style="solid" shape="rectangle" label="2 (topoId: 0)
+graph_8
+node handle: 0x0000640643010C30
+"];
+
+"graph_2_node_0" -> "graph_2_node_2" [headlabel=0];
+"graph_2_node_1" -> "graph_2_node_2" [headlabel=1];
+}
+subgraph cluster_8 {
+label="graph_8" graph[style="dashed"];
+"graph_8_node_0"[style="solid" shape="rectangle" label="0 (topoId: 1)
+graph_9
+node handle: 0x000064064300F430
+"];
+
+"graph_8_node_1"[style="solid" shape="rectangle" label="1 (topoId: 0)
+graph_10
+node handle: 0x0000640643015C30
+"];
+
+"graph_8_node_0" -> "graph_8_node_1" [headlabel=0];
+}
+subgraph cluster_9 {
+label="graph_9" graph[style="dashed"];
+"graph_9_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 3) | _Z19xxtrf4_set_info_keriPi\<\<\<1,1,0\>\>\>}
+| {{node handle | func handle} | {0x0000640643013C30 | 0x00006406439AA690}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_9_node_1"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {1 (topoId: 2) | 0x0000640643014430 | 0x000072C1990A1400 | 0 | 0 | 1 | 4 | 1}}}"];
+
+"graph_9_node_2"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {2 (topoId: 1) | 0x0000640643014C30 | 0x000000306A000010 | 0 | 0 | 1 | 1024 | 1}}}"];
+
+"graph_9_node_3"[style="bold" shape="record" label="{KERNEL
+| {ID | 3 (topoId: 0) | _Z6kernelI22getrf_wo_pivot_params_IdLi0ELi256ELi1ELi64ELi64ELi64ELi16ELi1ELi1EEEviiPviS2_iiiiiPi\<\<\<136,256,98304\>\>\>}
+| {{node handle | func handle} | {0x0000640643015430 | 0x0000640643D916A0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_9_node_0" -> "graph_9_node_1" [headlabel=0];
+"graph_9_node_1" -> "graph_9_node_2" [headlabel=0];
+"graph_9_node_2" -> "graph_9_node_3" [headlabel=0];
+}
+subgraph cluster_10 {
+label="graph_10" graph[style="dashed"];
+"graph_10_node_0"[style="solid" shape="record" label="{
+MEMCPY
+| {{ID | node handle} | {0 (topoId: 0) | 0x0000640643016430}}
+| {kind | DtoH (DEVICE to HOST PINNED)}
+| {{srcPtr | dstPtr} | {pitch | ptr | xsize | ysize | pitch | ptr | xsize | ysize} | {0 | 0x000072C146000000 | 0 | 0 | 0 | 0x000072C149FFE010 | 0 | 0}}
+| {{srcPos | {{x | 0} | {y | 0} | {z | 0}}} | {dstPos | {{x | 0} | {y | 0} | {z | 0}}} | {Extent | {{Width | 8388608} | {Height | 1} | {Depth | 1}}}}
+}"];
+
+}
+}

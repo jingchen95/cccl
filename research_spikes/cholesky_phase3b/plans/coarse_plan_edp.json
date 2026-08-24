@@ -1,0 +1,78 @@
+{
+  "name": "coarse_plan_edp",
+  "class": "COARSE_PANEL",
+  "objective": "edp",
+  "region_count": 4,
+  "cross_gpu_region_edges": 0,
+  "topological_frequency_transitions": 2,
+  "region_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "region_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "regions": [
+    {
+      "region_id": 0,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_0",
+        "TRSM_1_0",
+        "SYRK_1_0",
+        "TRSM_2_0",
+        "GEMM_2_1_0",
+        "SYRK_2_0",
+        "TRSM_3_0",
+        "GEMM_3_1_0",
+        "GEMM_3_2_0",
+        "SYRK_3_0"
+      ]
+    },
+    {
+      "region_id": 1,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_1",
+        "TRSM_2_1",
+        "SYRK_2_1",
+        "TRSM_3_1",
+        "GEMM_3_2_1",
+        "SYRK_3_1"
+      ]
+    },
+    {
+      "region_id": 2,
+      "gpu": 0,
+      "frequency_mhz": 2520,
+      "tasks": [
+        "POTRF_2",
+        "TRSM_3_2",
+        "SYRK_3_2"
+      ]
+    },
+    {
+      "region_id": 3,
+      "gpu": 0,
+      "frequency_mhz": 2265,
+      "tasks": [
+        "POTRF_3"
+      ]
+    }
+  ]
+}

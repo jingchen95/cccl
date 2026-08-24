@@ -1,0 +1,9 @@
+task_id,data_id,data_symbol,access_mode,requested_data_place
+0,0,X,write,affine
+1,0,X,read,affine
+1,1,Y,write,affine
+2,0,X,read,affine
+2,2,Z,write,affine
+3,1,Y,read,affine
+3,2,Z,read,affine
+3,3,O,write,affine

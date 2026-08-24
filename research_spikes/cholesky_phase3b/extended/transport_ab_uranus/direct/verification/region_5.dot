@@ -1,0 +1,41 @@
+digraph dot {
+subgraph cluster_41 {
+label="graph_41" graph[style="dashed"];
+"graph_41_node_0"[style="solid" shape="record" label="{
+MEMCPY
+| {{ID | node handle} | {0 (topoId: 1) | 0x00005691E54050E0}}
+| {kind | default (HOST PINNED to DEVICE)}
+| {{srcPtr | dstPtr} | {pitch | ptr | xsize | ysize | pitch | ptr | xsize | ysize} | {8192 | 0x0000796746FFF010 | 0 | 1024 | 8192 | 0x0000796735800000 | 0 | 1024}}
+| {{srcPos | {{x | 0} | {y | 0} | {z | 0}}} | {dstPos | {{x | 0} | {y | 0} | {z | 0}}} | {Extent | {{Width | 8192} | {Height | 1024} | {Depth | 1}}}}
+}"];
+
+"graph_41_node_1"[style="solid" shape="rectangle" label="1 (topoId: 0)
+graph_45
+node handle: 0x00005691E54048E0
+"];
+
+"graph_41_node_0" -> "graph_41_node_1" [headlabel=0];
+}
+subgraph cluster_45 {
+label="graph_45" graph[style="dashed"];
+"graph_45_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_46
+node handle: 0x00005691E54020E0
+"];
+
+}
+subgraph cluster_46 {
+label="graph_46" graph[style="dashed"];
+"graph_46_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 0) | _ZN7cutlass7Kernel2I55cutlass_80_tensorop_d884syrk_lower_64x32_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{256,2\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005691E54018E0 | 0x00005691E8B6ADF0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+}
+}

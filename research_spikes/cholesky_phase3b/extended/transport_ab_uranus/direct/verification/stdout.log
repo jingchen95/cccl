@@ -1,0 +1,1 @@
+PLANNED_CHOLESKY_PASS mode=verification tile_size=1024 ntiles=4 transport=DIRECT_P2P regions=20

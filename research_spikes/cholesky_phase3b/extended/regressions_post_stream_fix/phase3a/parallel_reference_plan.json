@@ -1,0 +1,48 @@
+{
+  "objective": "minimum_makespan",
+  "objective_score": 29.450000,
+  "plan_index": 644,
+  "canonical_plan": "tasks=0.1.2.3.;regions=0@0:1800.1@0:1800.2@1:800.3@0:1800.",
+  "task_to_region": [
+    {"task": "T1", "task_id": 0, "region": 0},
+    {"task": "T2", "task_id": 1, "region": 1},
+    {"task": "T3", "task_id": 2, "region": 2},
+    {"task": "T4", "task_id": 3, "region": 3}
+  ],
+  "regions": [
+    {"region": 0, "gpu": 0, "frequency_mhz": 1800},
+    {"region": 1, "gpu": 0, "frequency_mhz": 1800},
+    {"region": 2, "gpu": 1, "frequency_mhz": 800},
+    {"region": 3, "gpu": 0, "frequency_mhz": 1800}
+  ],
+  "metrics": {
+    "makespan_us": 29.450000,
+    "total_energy_mj": 22.400000,
+    "execution_energy_mj": 16.100000,
+    "communication_time_us": 5.000000,
+    "communication_energy_mj": 4.000000,
+    "dvfs_transition_time_us": 4.500000,
+    "dvfs_transition_energy_mj": 0.600000,
+    "materialization_time_us": 3.700000,
+    "materialization_energy_mj": 1.700000,
+    "number_of_regions": 4,
+    "number_of_cross_gpu_transfers": 2,
+    "number_of_dvfs_transitions": 1,
+    "edp_mj_us": 659.680000
+  },
+  "critical_path_regions": [0,2,3],
+  "gpu_orders": {
+    "0": [0,1,3],
+    "1": [2]
+  },
+  "timeline": [
+    {"kind": "materialization", "start_us": 0.000000, "end_us": 3.700000, "gpu": -1, "label": "whole plan"},
+    {"kind": "dvfs_transition", "start_us": 3.700000, "end_us": 8.200000, "gpu": 0, "region": 0, "old_frequency_mhz": 800, "new_frequency_mhz": 1800, "label": "frequency transition"},
+    {"kind": "region_execution", "start_us": 8.200000, "end_us": 12.350000, "gpu": 0, "region": 0, "old_frequency_mhz": 1800, "new_frequency_mhz": 1800, "label": "region 0"},
+    {"kind": "region_execution", "start_us": 12.350000, "end_us": 17.500000, "gpu": 0, "region": 1, "old_frequency_mhz": 1800, "new_frequency_mhz": 1800, "label": "region 1"},
+    {"kind": "transfer", "start_us": 12.350000, "end_us": 14.850000, "gpu": 1, "region": 2, "from_task": 0, "to_task": 2, "label": "X_to_T3"},
+    {"kind": "region_execution", "start_us": 14.850000, "end_us": 21.800000, "gpu": 1, "region": 2, "old_frequency_mhz": 800, "new_frequency_mhz": 800, "label": "region 2"},
+    {"kind": "transfer", "start_us": 21.800000, "end_us": 24.300000, "gpu": 0, "region": 3, "from_task": 2, "to_task": 3, "label": "Z_to_T4"},
+    {"kind": "region_execution", "start_us": 24.300000, "end_us": 29.450000, "gpu": 0, "region": 3, "old_frequency_mhz": 1800, "new_frequency_mhz": 1800, "label": "region 3"}
+  ]
+}

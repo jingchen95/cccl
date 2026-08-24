@@ -1,0 +1,5 @@
+region_id,exec_place,target_core_clock_mhz
+0,device(0),2010
+1,device(0),2265
+2,device(0),2265
+3,device(0),2265

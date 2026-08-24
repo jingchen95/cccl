@@ -1,0 +1,167 @@
+CCCL_COMMIT=d10a88a945caa4ea63dd2a909cf789c6dbe085a4
+CCCL_STATUS_BEGIN
+ M cudax/include/cuda/experimental/__stf/graph/graph_ctx.cuh
+ M cudax/include/cuda/experimental/__stf/graph/graph_data_interface.cuh
+ M cudax/include/cuda/experimental/__stf/graph/graph_task.cuh
+ M cudax/include/cuda/experimental/__stf/graph/interfaces/slice.cuh
+ M cudax/include/cuda/experimental/__stf/graph/interfaces/void_interface.cuh
+ M cudax/include/cuda/experimental/__stf/graph/internal/event_types.cuh
+ M cudax/include/cuda/experimental/__stf/internal/backend_ctx.cuh
+ M cudax/include/cuda/experimental/__stf/internal/scalar_interface.cuh
+ M cudax/include/cuda/experimental/__stf/internal/slice.cuh
+ M cudax/include/cuda/experimental/stf.cuh
+?? .minerva-tools/
+?? cudax/include/cuda/experimental/__stf/graph/._planned_graph_ctx.cuh
+?? cudax/include/cuda/experimental/__stf/graph/logical_task_graph.cuh
+?? cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh
+?? minerva-nearby-254679.stderr.log
+?? minerva-nearby-254679.stdout.log
+?? minerva-nearby-254688.stderr.log
+?? minerva-nearby-254688.stdout.log
+?? minerva-nearby-254693.stderr.log
+?? minerva-nearby-254693.stdout.log
+?? minerva-nearby-254695.stderr.log
+?? minerva-nearby-254695.stdout.log
+?? minerva-phase2b-254661.stderr.log
+?? minerva-phase2b-254661.stdout.log
+?? minerva-phase2b-254662.stderr.log
+?? minerva-phase2b-254662.stdout.log
+?? minerva-phase2b-254663.stderr.log
+?? minerva-phase2b-254663.stdout.log
+?? minerva-phase2b-254664.stderr.log
+?? minerva-phase2b-254664.stdout.log
+?? minerva-phase2b-254665.stderr.log
+?? minerva-phase2b-254665.stdout.log
+?? minerva-phase2b-254666.stderr.log
+?? minerva-phase2b-254666.stdout.log
+?? minerva-phase2b-254667.stderr.log
+?? minerva-phase2b-254667.stdout.log
+?? minerva-phase2b-254668.stderr.log
+?? minerva-phase2b-254668.stdout.log
+?? minerva-phase2b-254669.stderr.log
+?? minerva-phase2b-254669.stdout.log
+?? minerva-phase2b-254670.stderr.log
+?? minerva-phase2b-254670.stdout.log
+?? minerva-phase2b-254671.stderr.log
+?? minerva-phase2b-254671.stdout.log
+?? minerva-phase2b-254672.stderr.log
+?? minerva-phase2b-254672.stdout.log
+?? minerva-phase2b-254673.stderr.log
+?? minerva-phase2b-254673.stdout.log
+?? minerva-phase2b-254674.stderr.log
+?? minerva-phase2b-254674.stdout.log
+?? minerva-phase2b-254675.stderr.log
+?? minerva-phase2b-254675.stdout.log
+?? minerva-phase2b-254676.stderr.log
+?? minerva-phase2b-254676.stdout.log
+?? minerva-phase2b-254677.stderr.log
+?? minerva-phase2b-254677.stdout.log
+?? minerva-phase2b-254678.stderr.log
+?? minerva-phase2b-254678.stdout.log
+?? minerva-phase2c-254689.stderr.log
+?? minerva-phase2c-254689.stdout.log
+?? minerva-phase2d-254691.stderr.log
+?? minerva-phase2d-254691.stdout.log
+?? minerva-phase2d-254692.stderr.log
+?? minerva-phase2d-254692.stdout.log
+?? minerva-phase2d-254694.stderr.log
+?? minerva-phase2d-254694.stdout.log
+?? minerva-phase2d-254696.stderr.log
+?? minerva-phase2d-254696.stdout.log
+?? phase2d-clock-probe-254690.log
+?? research_spikes/
+CCCL_STATUS_END
+HOSTNAME=uranus
+CUDA_VISIBLE_DEVICES=0,1
+GPU 0: NVIDIA L40S (UUID: GPU-6755bd3b-01b2-2c3d-ffd4-0bd39bfa5cbf)
+GPU 1: NVIDIA L40S (UUID: GPU-f86d44b5-2a98-9fec-5dfa-846305de5c6e)
+GPU 2: NVIDIA L40S (UUID: GPU-486e3468-ebed-0ab2-d394-075b52e54509)
+GPU 3: NVIDIA L40S (UUID: GPU-cf1b5b7d-8763-6525-9981-6475b78f93ef)
+BUILD_METADATA_BEGIN
+CCCL_SOURCE_DIR=/data/users/chjing/cccl-cudastf-region-spike-d10a88a
+CCCL_COMMIT=d10a88a945caa4ea63dd2a909cf789c6dbe085a4
+CCCL_STATUS_BEGIN
+ M cudax/include/cuda/experimental/__stf/graph/graph_ctx.cuh
+ M cudax/include/cuda/experimental/__stf/graph/graph_data_interface.cuh
+ M cudax/include/cuda/experimental/__stf/graph/graph_task.cuh
+ M cudax/include/cuda/experimental/__stf/graph/interfaces/slice.cuh
+ M cudax/include/cuda/experimental/__stf/graph/interfaces/void_interface.cuh
+ M cudax/include/cuda/experimental/__stf/graph/internal/event_types.cuh
+ M cudax/include/cuda/experimental/__stf/internal/backend_ctx.cuh
+ M cudax/include/cuda/experimental/__stf/internal/scalar_interface.cuh
+ M cudax/include/cuda/experimental/__stf/internal/slice.cuh
+ M cudax/include/cuda/experimental/stf.cuh
+?? .minerva-tools/
+?? cudax/include/cuda/experimental/__stf/graph/._planned_graph_ctx.cuh
+?? cudax/include/cuda/experimental/__stf/graph/logical_task_graph.cuh
+?? cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh
+?? minerva-nearby-254679.stderr.log
+?? minerva-nearby-254679.stdout.log
+?? minerva-nearby-254688.stderr.log
+?? minerva-nearby-254688.stdout.log
+?? minerva-nearby-254693.stderr.log
+?? minerva-nearby-254693.stdout.log
+?? minerva-nearby-254695.stderr.log
+?? minerva-nearby-254695.stdout.log
+?? minerva-phase2b-254661.stderr.log
+?? minerva-phase2b-254661.stdout.log
+?? minerva-phase2b-254662.stderr.log
+?? minerva-phase2b-254662.stdout.log
+?? minerva-phase2b-254663.stderr.log
+?? minerva-phase2b-254663.stdout.log
+?? minerva-phase2b-254664.stderr.log
+?? minerva-phase2b-254664.stdout.log
+?? minerva-phase2b-254665.stderr.log
+?? minerva-phase2b-254665.stdout.log
+?? minerva-phase2b-254666.stderr.log
+?? minerva-phase2b-254666.stdout.log
+?? minerva-phase2b-254667.stderr.log
+?? minerva-phase2b-254667.stdout.log
+?? minerva-phase2b-254668.stderr.log
+?? minerva-phase2b-254668.stdout.log
+?? minerva-phase2b-254669.stderr.log
+?? minerva-phase2b-254669.stdout.log
+?? minerva-phase2b-254670.stderr.log
+?? minerva-phase2b-254670.stdout.log
+?? minerva-phase2b-254671.stderr.log
+?? minerva-phase2b-254671.stdout.log
+?? minerva-phase2b-254672.stderr.log
+?? minerva-phase2b-254672.stdout.log
+?? minerva-phase2b-254673.stderr.log
+?? minerva-phase2b-254673.stdout.log
+?? minerva-phase2b-254674.stderr.log
+?? minerva-phase2b-254674.stdout.log
+?? minerva-phase2b-254675.stderr.log
+?? minerva-phase2b-254675.stdout.log
+?? minerva-phase2b-254676.stderr.log
+?? minerva-phase2b-254676.stdout.log
+?? minerva-phase2b-254677.stderr.log
+?? minerva-phase2b-254677.stdout.log
+?? minerva-phase2b-254678.stderr.log
+?? minerva-phase2b-254678.stdout.log
+?? minerva-phase2c-254689.stderr.log
+?? minerva-phase2c-254689.stdout.log
+?? minerva-phase2d-254691.stderr.log
+?? minerva-phase2d-254691.stdout.log
+?? minerva-phase2d-254692.stderr.log
+?? minerva-phase2d-254692.stdout.log
+?? minerva-phase2d-254694.stderr.log
+?? minerva-phase2d-254694.stdout.log
+?? minerva-phase2d-254696.stderr.log
+?? minerva-phase2d-254696.stdout.log
+?? phase2d-clock-probe-254690.log
+?? research_spikes/
+CCCL_STATUS_END
+BUILD_TYPE=Release
+CUDA_ARCHITECTURES=89
+NVCC=/data/users/chjing/miniforge3/envs/cuda-env/bin/nvcc
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Thu_Mar_28_02:18:24_PDT_2024
+Cuda compilation tools, release 12.4, V12.4.131
+Build cuda_12.4.r12.4/compiler.34097967_0
+HOST_COMPILER=c++
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+cmake version 3.30.3
+BUILD_METADATA_END

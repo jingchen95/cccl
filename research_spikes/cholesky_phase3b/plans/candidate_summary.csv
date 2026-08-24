@@ -1,0 +1,8 @@
+plan,class,objective,regions,region_edges,cross_gpu_region_edges,topological_frequency_transitions,frequency_set_mhz,status
+task_level_plan,TASK_LEVEL,energy,20,30,7,13,2010;2265,VALID_ACYCLIC
+task_level_plan_edp,TASK_LEVEL,edp,20,30,7,7,2265;2520,VALID_ACYCLIC
+coarse_plan,COARSE_PANEL,energy,4,3,0,2,2010;2265,VALID_ACYCLIC
+coarse_plan_edp,COARSE_PANEL,edp,4,3,0,2,2265;2520,VALID_ACYCLIC
+intermediate_plan_tile,INTERMEDIATE_OUTPUT_TILE,energy,10,20,7,7,2010;2265,VALID_ACYCLIC
+intermediate_plan_tile_edp,INTERMEDIATE_TILE_DVFS_SPLIT,edp,13,23,7,7,2265;2520,VALID_ACYCLIC
+intermediate_plan_panel_gpu,INTERMEDIATE_PANEL_STAGE_GPU,energy,14,22,6,7,2010;2265,VALID_ACYCLIC

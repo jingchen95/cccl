@@ -1,0 +1,267 @@
+::group::⚙️ Testing d10a88a94 [cudax] Use `uint32_t` instead of `unsigned` in groups (#10926)
++ cmake --preset cudax-cpp20 -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/c++ -DCMAKE_CUDA_FLAGS=-I/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include -DCCCL_ENABLE_WERROR=OFF -Dcudax_ENABLE_CUDASTF_CODE_GENERATION=OFF -Dcudax_ENABLE_NCCL=OFF
+Preset CMake variables:
+
+  CCCL_ENABLE_CUB:BOOL="FALSE"
+  CCCL_ENABLE_CUDAX:BOOL="TRUE"
+  CCCL_ENABLE_CUDA_SMOKE_TESTS:BOOL="TRUE"
+  CCCL_ENABLE_C_EXPERIMENTAL_STF:BOOL="FALSE"
+  CCCL_ENABLE_C_PARALLEL:BOOL="FALSE"
+  CCCL_ENABLE_EXAMPLES:BOOL="FALSE"
+  CCCL_ENABLE_LIBCUDACXX:BOOL="FALSE"
+  CCCL_ENABLE_TESTING:BOOL="FALSE"
+  CCCL_ENABLE_THRUST:BOOL="FALSE"
+  CCCL_ENABLE_UNSTABLE:BOOL="TRUE"
+  CCCL_SKIP_BUILD_CHECKS:BOOL="FALSE"
+  CMAKE_BUILD_TYPE="Release"
+  CMAKE_CUDA_STANDARD="20"
+  CMAKE_CXX_STANDARD="20"
+  CUB_ENABLE_INSTALL_RULES:BOOL="TRUE"
+  HACK_cudax_ALLOW_MISSING_NCCL:BOOL="TRUE"
+  Thrust_ENABLE_INSTALL_RULES:BOOL="TRUE"
+  cudax_ENABLE_CUDASTF:BOOL="TRUE"
+  cudax_ENABLE_CUDASTF_BOUNDSCHECK:BOOL="FALSE"
+  cudax_ENABLE_CUDASTF_MATHLIBS:BOOL="FALSE"
+  cudax_ENABLE_CUFILE:BOOL="FALSE"
+  cudax_ENABLE_EXAMPLES:BOOL="TRUE"
+  cudax_ENABLE_HEADER_TESTING:BOOL="TRUE"
+  cudax_ENABLE_INSTALL_RULES:BOOL="TRUE"
+  cudax_ENABLE_PLACES:BOOL="TRUE"
+  cudax_ENABLE_TESTING:BOOL="TRUE"
+  libcudacxx_ENABLE_INSTALL_RULES:BOOL="TRUE"
+
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- CMAKE_CXX_STANDARD: 20
+-- CMAKE_CUDA_STANDARD: 20
+-- Creating symlink from /data/users/chjing/cccl-cudastf-region-spike-d10a88a/compile_commands.json to /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/compile_commands.json...
+-- Performing Test CXX_FLAG__Wall
+-- Performing Test CXX_FLAG__Wall - Success
+-- Performing Test CXX_FLAG__Wextra
+-- Performing Test CXX_FLAG__Wextra - Success
+-- Performing Test CXX_FLAG__Wreorder
+-- Performing Test CXX_FLAG__Wreorder - Success
+-- Performing Test CXX_FLAG__Winit_self
+-- Performing Test CXX_FLAG__Winit_self - Success
+-- Performing Test CXX_FLAG__Woverloaded_virtual
+-- Performing Test CXX_FLAG__Woverloaded_virtual - Success
+-- Performing Test CXX_FLAG__Wcast_qual
+-- Performing Test CXX_FLAG__Wcast_qual - Success
+-- Performing Test CXX_FLAG__Wpointer_arith
+-- Performing Test CXX_FLAG__Wpointer_arith - Success
+-- Performing Test CXX_FLAG__Wunused_local_typedefs
+-- Performing Test CXX_FLAG__Wunused_local_typedefs - Success
+-- Performing Test CXX_FLAG__Wvla
+-- Performing Test CXX_FLAG__Wvla - Success
+-- Performing Test CXX_FLAG__Wnvcc_compat
+-- Performing Test CXX_FLAG__Wnvcc_compat - Failed
+-- Performing Test CXX_FLAG__Wimplicit_fallthrough
+-- Performing Test CXX_FLAG__Wimplicit_fallthrough - Success
+-- Performing Test CXX_FLAG__fdiagnostics_show_template_tree
+-- Performing Test CXX_FLAG__fdiagnostics_show_template_tree - Success
+-- Performing Test CXX_FLAG__Wignored_qualifiers
+-- Performing Test CXX_FLAG__Wignored_qualifiers - Success
+-- Performing Test CXX_FLAG__Wmissing_field_initializers
+-- Performing Test CXX_FLAG__Wmissing_field_initializers - Success
+-- Performing Test CXX_FLAG__Wsign_compare
+-- Performing Test CXX_FLAG__Wsign_compare - Success
+-- Performing Test CXX_FLAG__Warray_bounds_pointer_arithmetic
+-- Performing Test CXX_FLAG__Warray_bounds_pointer_arithmetic - Failed
+-- Performing Test CXX_FLAG__Wassign_enum
+-- Performing Test CXX_FLAG__Wassign_enum - Failed
+-- Performing Test CXX_FLAG__Wformat_pedantic
+-- Performing Test CXX_FLAG__Wformat_pedantic - Failed
+-- Performing Test CXX_FLAG__Walloc_size
+-- Performing Test CXX_FLAG__Walloc_size - Failed
+-- Performing Test CXX_FLAG__Walloc_zero
+-- Performing Test CXX_FLAG__Walloc_zero - Success
+-- Performing Test CXX_FLAG__Wtsan
+-- Performing Test CXX_FLAG__Wtsan - Success
+-- Performing Test CXX_FLAG__Wenum_conversion
+-- Performing Test CXX_FLAG__Wenum_conversion - Success
+-- Performing Test CXX_FLAG__Wpacked
+-- Performing Test CXX_FLAG__Wpacked - Success
+-- Performing Test CXX_FLAG__ftemplate_backtrace_limit_0
+-- Performing Test CXX_FLAG__ftemplate_backtrace_limit_0 - Success
+-- Performing Test CXX_FLAG__fmacro_backtrace_limit_0
+-- Performing Test CXX_FLAG__fmacro_backtrace_limit_0 - Failed
+-- Performing Test CXX_FLAG__Wgnu
+-- Performing Test CXX_FLAG__Wgnu - Failed
+-- Performing Test CXX_FLAG__Wno_gnu_line_marker
+-- Performing Test CXX_FLAG__Wno_gnu_line_marker - Success
+-- Performing Test CXX_FLAG__Wno_gnu_zero_variadic_macro_arguments
+-- Performing Test CXX_FLAG__Wno_gnu_zero_variadic_macro_arguments - Success
+-- Performing Test CXX_FLAG__Wno_unused_function
+-- Performing Test CXX_FLAG__Wno_unused_function - Success
+-- Performing Test CXX_FLAG__Wno_noexcept_type
+-- Performing Test CXX_FLAG__Wno_noexcept_type - Success
+-- Found Thrust: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/thrust/thrust-config.cmake (found suitable version "3.6.0.0", minimum required is "3.6.0.0")
+-- Found CUB: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/cub/cub-config.cmake (found suitable version "3.6.0.0", minimum required is "3.6.0.0")
+-- Found libcudacxx: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/libcudacxx/libcudacxx-config.cmake (found version "3.6.0.0")
+-- Found CUB: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/cub/cub-config.cmake (found version "3.6.0.0")
+-- Found Thrust: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/thrust/thrust-config.cmake (found version "3.6.0.0")
+-- The CUDA compiler identification is NVIDIA 12.4.131
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /data/users/chjing/miniforge3/envs/cuda-env/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found cudax: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/cudax/cudax-config.cmake (found version "3.6.0.0")
+-- Found CUDAToolkit: /data/users/chjing/miniforge3/envs/cuda-env/include (found version "12.4.131")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- CPM: Adding package Catch2@3.12.0 (v3.12.0)
+-- Performing Test HAVE_FLAG__ffile_prefix_map__data_users_chjing_cccl_cudastf_region_spike_d10a88a_build_phase3b_extended_nearby_source_cudax_cpp20__deps_catch2_src__
+-- Performing Test HAVE_FLAG__ffile_prefix_map__data_users_chjing_cccl_cudastf_region_spike_d10a88a_build_phase3b_extended_nearby_source_cudax_cpp20__deps_catch2_src__ - Success
+-- Finding CCCL components: Thrust;CUB;libcudacxx;cudax
+-- Found Thrust: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/thrust/thrust-config.cmake (found suitable exact version "3.6.0.0")
+-- Found CUB: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/cub/cub-config.cmake (found suitable version "3.6.0.0", minimum required is "3.6.0.0")
+-- Found libcudacxx: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/libcudacxx/libcudacxx-config.cmake (found suitable exact version "3.6.0.0")
+-- Found cudax: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/cudax/cudax-config.cmake (found suitable exact version "3.6.0.0")
+-- Found CCCL: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/lib/cmake/cccl/cccl-config.cmake (found version "3.6.0.0")
+-- Configuring done (31.0s)
+-- Generating done (33.4s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    HACK_cudax_ALLOW_MISSING_NCCL
+
+
+-- Build files have been written to: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20
+ninja: Entering directory `/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20'
+[0/2] Re-checking globbed directories...
+[1/7] Building CUDA object cudax/test/stf/CMakeFiles/cudax.test.stf.graph.graph_ctx_low_level.dir/graph/graph_ctx_low_level.cu.o
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/localized_array.cuh(587): warning #550-D: variable "start_block" was set but never used
+        size_t start_block = item.offset / stats.block_size;
+               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/utility/dimensions.cuh(220): warning #20011-D: calling a __host__ function("std::shared_ptr< ::cuda::experimental::stf::task::impl> ::shared_ptr(::std::shared_ptr< ::cuda::experimental::stf::task::impl> &&)") from a __host__ __device__ function("cuda::experimental::stf::task::task") is not allowed
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/utility/dimensions.cuh(220): warning #20011-D: calling a __host__ function("std::shared_ptr< ::cuda::experimental::stf::task::impl> ::operator =(::std::shared_ptr< ::cuda::experimental::stf::task::impl> &&)") from a __host__ __device__ function("cuda::experimental::stf::task::operator =") is not allowed
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/data_place_interface.cuh: In member function ‘virtual CUresult cuda::experimental::places::data_place_interface::mem_create(CUmemGenericAllocationHandle*, size_t) const’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/data_place_interface.cuh:209:59: warning: unused parameter ‘handle’ [-Wunused-parameter]
+  209 |   virtual CUresult mem_create(CUmemGenericAllocationHandle* handle, size_t size) const
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/data_place_interface.cuh:209:74: warning: unused parameter ‘size’ [-Wunused-parameter]
+  209 |   virtual CUresult mem_create(CUmemGenericAllocationHandle* handle, size_t size) const
+      |                                                                   ~~~~~~~^~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/async_prereq.cuh: In member function ‘virtual bool cuda::experimental::stf::event_impl::factorize(const cuda::experimental::stf::backend_ctx_untyped&, cuda::experimental::stf::reserved::event_vector&)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/async_prereq.cuh:162:51: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  162 |   virtual bool factorize(const backend_ctx_untyped& ctx, reserved::event_vector& events)
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/async_prereq.cuh:162:80: warning: unused parameter ‘events’ [-Wunused-parameter]
+  162 |   virtual bool factorize(const backend_ctx_untyped& ctx, reserved::event_vector& events)
+      |                                                        ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh: In member function ‘virtual bool cuda::experimental::stf::data_interface::pin_host_memory(cuda::experimental::stf::instance_id_t)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh:217:44: warning: unused parameter ‘instance_id’ [-Wunused-parameter]
+  217 |   virtual bool pin_host_memory(instance_id_t instance_id)
+      |                              ~~~~~~~~~~~~~~^~~~~~~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh: In member function ‘virtual void cuda::experimental::stf::data_interface::unpin_host_memory(cuda::experimental::stf::instance_id_t)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh:230:46: warning: unused parameter ‘instance_id’ [-Wunused-parameter]
+  230 |   virtual void unpin_host_memory(instance_id_t instance_id) {}
+      |                                ~~~~~~~~~~~~~~^~~~~~~~~~~
+At global scope:
+cc1plus: note: unrecognized command-line option ‘-Wno-gnu-zero-variadic-macro-arguments’ may have been intended to silence earlier diagnostics
+cc1plus: note: unrecognized command-line option ‘-Wno-gnu-line-marker’ may have been intended to silence earlier diagnostics
+[2/7] Linking CUDA executable CMakeFiles/cudax.test.stf.graph.graph_ctx_low_level.dir/cmake_device_link.o
+[3/7] Linking CUDA executable bin/cudax.test.stf.graph.graph_ctx_low_level
+[4/7] Building CUDA object cudax/test/stf/CMakeFiles/cudax.test.stf.graph.static_graph_ctx.dir/graph/static_graph_ctx.cu.o
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/localized_array.cuh(587): warning #550-D: variable "start_block" was set but never used
+        size_t start_block = item.offset / stats.block_size;
+               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/utility/dimensions.cuh(220): warning #20011-D: calling a __host__ function("std::shared_ptr< ::cuda::experimental::stf::task::impl> ::shared_ptr(::std::shared_ptr< ::cuda::experimental::stf::task::impl> &&)") from a __host__ __device__ function("cuda::experimental::stf::task::task") is not allowed
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/utility/dimensions.cuh(220): warning #20011-D: calling a __host__ function("std::shared_ptr< ::cuda::experimental::stf::task::impl> ::operator =(::std::shared_ptr< ::cuda::experimental::stf::task::impl> &&)") from a __host__ __device__ function("cuda::experimental::stf::task::operator =") is not allowed
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/data_place_interface.cuh: In member function ‘virtual CUresult cuda::experimental::places::data_place_interface::mem_create(CUmemGenericAllocationHandle*, size_t) const’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/data_place_interface.cuh:209:59: warning: unused parameter ‘handle’ [-Wunused-parameter]
+  209 |   virtual CUresult mem_create(CUmemGenericAllocationHandle* handle, size_t size) const
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__places/data_place_interface.cuh:209:74: warning: unused parameter ‘size’ [-Wunused-parameter]
+  209 |   virtual CUresult mem_create(CUmemGenericAllocationHandle* handle, size_t size) const
+      |                                                                   ~~~~~~~^~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/async_prereq.cuh: In member function ‘virtual bool cuda::experimental::stf::event_impl::factorize(const cuda::experimental::stf::backend_ctx_untyped&, cuda::experimental::stf::reserved::event_vector&)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/async_prereq.cuh:162:51: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  162 |   virtual bool factorize(const backend_ctx_untyped& ctx, reserved::event_vector& events)
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/async_prereq.cuh:162:80: warning: unused parameter ‘events’ [-Wunused-parameter]
+  162 |   virtual bool factorize(const backend_ctx_untyped& ctx, reserved::event_vector& events)
+      |                                                        ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh: In member function ‘virtual bool cuda::experimental::stf::data_interface::pin_host_memory(cuda::experimental::stf::instance_id_t)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh:217:44: warning: unused parameter ‘instance_id’ [-Wunused-parameter]
+  217 |   virtual bool pin_host_memory(instance_id_t instance_id)
+      |                              ~~~~~~~~~~~~~~^~~~~~~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh: In member function ‘virtual void cuda::experimental::stf::data_interface::unpin_host_memory(cuda::experimental::stf::instance_id_t)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/internal/data_interface.cuh:230:46: warning: unused parameter ‘instance_id’ [-Wunused-parameter]
+  230 |   virtual void unpin_host_memory(instance_id_t instance_id) {}
+      |                                ~~~~~~~~~~~~~~^~~~~~~~~~~
+At global scope:
+cc1plus: note: unrecognized command-line option ‘-Wno-gnu-zero-variadic-macro-arguments’ may have been intended to silence earlier diagnostics
+cc1plus: note: unrecognized command-line option ‘-Wno-gnu-line-marker’ may have been intended to silence earlier diagnostics
+[5/7] Linking CUDA executable CMakeFiles/cudax.test.stf.graph.static_graph_ctx.dir/cmake_device_link.o
+[6/7] Linking CUDA executable bin/cudax.test.stf.graph.static_graph_ctx
+Internal ctest changing into directory: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20
+UpdateCTestConfiguration  from :/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+Parse Config file:/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+Parse Config file:/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+Test project /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 139
+    Start 139: cudax.test.stf.graph.graph_ctx_low_level
+
+139: Test command: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/bin/cudax.test.stf.graph.graph_ctx_low_level
+139: Working Directory: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/cudax/test/stf
+139: Test timeout computed to be: 1500
+1/1 Test #139: cudax.test.stf.graph.graph_ctx_low_level ...   Passed    0.47 sec
+
+The following tests passed:
+	cudax.test.stf.graph.graph_ctx_low_level
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.81 sec
+Internal ctest changing into directory: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20
+UpdateCTestConfiguration  from :/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+Parse Config file:/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+Parse Config file:/data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/DartConfiguration.tcl
+Test project /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 140
+    Start 140: cudax.test.stf.graph.static_graph_ctx
+
+140: Test command: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/bin/cudax.test.stf.graph.static_graph_ctx
+140: Working Directory: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase3b-extended-nearby-source/cudax-cpp20/cudax/test/stf
+140: Test timeout computed to be: 1500
+1/1 Test #140: cudax.test.stf.graph.static_graph_ctx ...   Passed    0.45 sec
+
+The following tests passed:
+	cudax.test.stf.graph.static_graph_ctx
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.49 sec
+::endgroup::
+🟢✅ Passed (1m37s)

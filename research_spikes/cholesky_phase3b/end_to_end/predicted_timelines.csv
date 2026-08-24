@@ -1,0 +1,173 @@
+plan,kind,start_us,end_us,gpu,region,label
+task_level_plan,materialization,0,52600,-1,,whole plan
+task_level_plan,dvfs_transition,52600,59861.7,0,0,frequency transition
+task_level_plan,dvfs_transition,52600,60577.2,1,1,frequency transition
+task_level_plan,region_execution,59861.7,63545,0,0,region 0
+task_level_plan,dvfs_transition,63545,70208.1,0,3,frequency transition
+task_level_plan,transfer,63545,64222.5,1,1,A_0_0
+task_level_plan,transfer,63545,64222.5,1,6,A_0_0
+task_level_plan,region_execution,64222.5,66985.2,1,1,region 1
+task_level_plan,transfer,66985.2,67662.7,0,4,A_1_0
+task_level_plan,dvfs_transition,66985.2,73694.7,1,2,frequency transition
+task_level_plan,region_execution,70208.1,72970.8,0,3,region 3
+task_level_plan,region_execution,72970.8,75361.9,0,4,region 4
+task_level_plan,transfer,72970.8,73648.3,1,8,A_2_0
+task_level_plan,region_execution,73694.7,74761.7,1,2,region 2
+task_level_plan,dvfs_transition,74761.7,81424.8,1,6,frequency transition
+task_level_plan,dvfs_transition,75361.9,82071.4,0,5,frequency transition
+task_level_plan,region_execution,81424.8,84187.5,1,6,region 6
+task_level_plan,region_execution,82071.4,83138.4,0,5,region 5
+task_level_plan,dvfs_transition,83138.4,89801.4,0,11,frequency transition
+task_level_plan,region_execution,84187.5,86578.6,1,7,region 7
+task_level_plan,region_execution,86578.6,88969.6,1,8,region 8
+task_level_plan,dvfs_transition,88969.6,95679.1,1,9,frequency transition
+task_level_plan,region_execution,95679.1,96746.1,1,9,region 9
+task_level_plan,region_execution,96746.1,100429,1,10,region 10
+task_level_plan,transfer,100429,101107,0,11,A_1_1
+task_level_plan,dvfs_transition,100429,107092,1,13,frequency transition
+task_level_plan,region_execution,101107,103870,0,11,region 11
+task_level_plan,dvfs_transition,103870,110579,0,12,frequency transition
+task_level_plan,transfer,103870,104547,1,14,A_2_1
+task_level_plan,region_execution,107092,109855,1,13,region 13
+task_level_plan,region_execution,109855,112246,1,14,region 14
+task_level_plan,region_execution,110579,111646,0,12,region 12
+task_level_plan,region_execution,111646,115329,0,16,region 16
+task_level_plan,dvfs_transition,112246,118956,1,15,frequency transition
+task_level_plan,transfer,115329,116007,1,17,A_2_2
+task_level_plan,region_execution,118956,120023,1,15,region 15
+task_level_plan,dvfs_transition,120023,126686,1,17,frequency transition
+task_level_plan,region_execution,126686,129449,1,17,region 17
+task_level_plan,dvfs_transition,129449,136158,1,18,frequency transition
+task_level_plan,region_execution,136158,137225,1,18,region 18
+task_level_plan,region_execution,137225,140908,1,19,region 19
+task_level_plan_edp,materialization,0,52600,-1,,whole plan
+task_level_plan_edp,dvfs_transition,52600,59861.7,0,0,frequency transition
+task_level_plan_edp,dvfs_transition,52600,59887.1,1,1,frequency transition
+task_level_plan_edp,region_execution,59861.7,63545,0,0,region 0
+task_level_plan_edp,dvfs_transition,63545,69993.4,0,3,frequency transition
+task_level_plan_edp,transfer,63545,64222.5,1,1,A_0_0
+task_level_plan_edp,transfer,63545,64222.5,1,6,A_0_0
+task_level_plan_edp,region_execution,64222.5,66431.2,1,1,region 1
+task_level_plan_edp,transfer,66431.2,67108.7,0,4,A_1_0
+task_level_plan_edp,region_execution,66431.2,67390.7,1,2,region 2
+task_level_plan_edp,region_execution,67390.7,69599.5,1,6,region 6
+task_level_plan_edp,region_execution,69599.5,71508.2,1,7,region 7
+task_level_plan_edp,region_execution,69993.4,72202.1,0,3,region 3
+task_level_plan_edp,region_execution,72202.1,74110.9,0,4,region 4
+task_level_plan_edp,transfer,72202.1,72879.6,1,8,A_2_0
+task_level_plan_edp,region_execution,72879.6,74788.3,1,8,region 8
+task_level_plan_edp,region_execution,74110.9,75070.4,0,5,region 5
+task_level_plan_edp,region_execution,74788.3,75747.8,1,9,region 9
+task_level_plan_edp,dvfs_transition,75747.8,82192.2,1,10,frequency transition
+task_level_plan_edp,region_execution,82192.2,85875.6,1,10,region 10
+task_level_plan_edp,transfer,85875.6,86553,0,11,A_1_1
+task_level_plan_edp,dvfs_transition,85875.6,92323.9,1,13,frequency transition
+task_level_plan_edp,region_execution,86553,88761.8,0,11,region 11
+task_level_plan_edp,region_execution,88761.8,89721.3,0,12,region 12
+task_level_plan_edp,transfer,88761.8,89439.2,1,14,A_2_1
+task_level_plan_edp,dvfs_transition,89721.3,96165.7,0,16,frequency transition
+task_level_plan_edp,region_execution,92323.9,94532.7,1,13,region 13
+task_level_plan_edp,region_execution,94532.7,96441.4,1,14,region 14
+task_level_plan_edp,region_execution,96165.7,99849,0,16,region 16
+task_level_plan_edp,region_execution,96441.4,97400.9,1,15,region 15
+task_level_plan_edp,transfer,99849,100526,1,17,A_2_2
+task_level_plan_edp,region_execution,100526,102735,1,17,region 17
+task_level_plan_edp,region_execution,102735,103695,1,18,region 18
+task_level_plan_edp,dvfs_transition,103695,110139,1,19,frequency transition
+task_level_plan_edp,region_execution,110139,113822,1,19,region 19
+coarse_plan,materialization,0,44600,-1,,whole plan
+coarse_plan,dvfs_transition,44600,52577.2,0,0,frequency transition
+coarse_plan,region_execution,52577.2,75793.4,0,0,region 0
+coarse_plan,dvfs_transition,75793.4,82502.9,0,1,frequency transition
+coarse_plan,region_execution,82502.9,95362.2,0,1,region 1
+coarse_plan,region_execution,95362.2,102572,0,2,region 2
+coarse_plan,region_execution,102572,106256,0,3,region 3
+coarse_plan_edp,materialization,0,44600,-1,,whole plan
+coarse_plan_edp,dvfs_transition,44600,51887.1,0,0,frequency transition
+coarse_plan_edp,region_execution,51887.1,70430.8,0,0,region 0
+coarse_plan_edp,region_execution,70430.8,81988.6,0,1,region 1
+coarse_plan_edp,region_execution,81988.6,88469.5,0,2,region 2
+coarse_plan_edp,dvfs_transition,88469.5,94914,0,3,frequency transition
+coarse_plan_edp,region_execution,94914,98597.3,0,3,region 3
+intermediate_plan_tile,materialization,0,47600,-1,,whole plan
+intermediate_plan_tile,dvfs_transition,47600,54861.7,0,0,frequency transition
+intermediate_plan_tile,dvfs_transition,47600,55577.2,1,1,frequency transition
+intermediate_plan_tile,region_execution,54861.7,58545,0,0,region 0
+intermediate_plan_tile,dvfs_transition,58545,65208.1,0,3,frequency transition
+intermediate_plan_tile,transfer,58545,59222.5,1,1,A_0_0
+intermediate_plan_tile,transfer,58545,59222.5,1,6,A_0_0
+intermediate_plan_tile,region_execution,59222.5,61985.2,1,1,region 1
+intermediate_plan_tile,transfer,61985.2,62662.7,0,4,A_1_0
+intermediate_plan_tile,dvfs_transition,61985.2,68694.7,1,2,frequency transition
+intermediate_plan_tile,region_execution,65208.1,67970.8,0,3,region 3
+intermediate_plan_tile,transfer,67970.8,68648.3,1,8,A_2_0
+intermediate_plan_tile,region_execution,68694.7,73445.1,1,2,region 2
+intermediate_plan_tile,transfer,73445.1,74122.5,0,4,A_1_1
+intermediate_plan_tile,dvfs_transition,73445.1,80108.1,1,6,frequency transition
+intermediate_plan_tile,region_execution,74122.5,79276.3,0,4,region 4
+intermediate_plan_tile,dvfs_transition,79276.3,85985.8,0,5,frequency transition
+intermediate_plan_tile,transfer,79276.3,79953.7,1,8,A_2_1
+intermediate_plan_tile,region_execution,80108.1,82870.9,1,6,region 6
+intermediate_plan_tile,region_execution,82870.9,88024.7,1,7,region 7
+intermediate_plan_tile,region_execution,85985.8,91803.1,0,5,region 5
+intermediate_plan_tile,transfer,91803.1,92480.6,1,8,A_2_2
+intermediate_plan_tile,region_execution,92480.6,100025,1,8,region 8
+intermediate_plan_tile,dvfs_transition,100025,106735,1,9,frequency transition
+intermediate_plan_tile,region_execution,106735,113619,1,9,region 9
+intermediate_plan_tile_edp,materialization,0,49100,-1,,whole plan
+intermediate_plan_tile_edp,dvfs_transition,49100,56361.7,0,0,frequency transition
+intermediate_plan_tile_edp,dvfs_transition,49100,56387.1,1,1,frequency transition
+intermediate_plan_tile_edp,region_execution,56361.7,60045,0,0,region 0
+intermediate_plan_tile_edp,dvfs_transition,60045,66493.4,0,3,frequency transition
+intermediate_plan_tile_edp,transfer,60045,60722.5,1,1,A_0_0
+intermediate_plan_tile_edp,transfer,60045,60722.5,1,6,A_0_0
+intermediate_plan_tile_edp,region_execution,60722.5,62931.2,1,1,region 1
+intermediate_plan_tile_edp,transfer,62931.2,63608.7,0,4,A_1_0
+intermediate_plan_tile_edp,region_execution,62931.2,63890.7,1,2,region 2
+intermediate_plan_tile_edp,region_execution,63890.7,66099.5,1,6,region 6
+intermediate_plan_tile_edp,dvfs_transition,66099.5,72543.9,1,10,frequency transition
+intermediate_plan_tile_edp,region_execution,66493.4,68702.1,0,3,region 3
+intermediate_plan_tile_edp,transfer,68702.1,69379.6,1,8,A_2_0
+intermediate_plan_tile_edp,region_execution,72543.9,76227.3,1,10,region 10
+intermediate_plan_tile_edp,transfer,76227.3,76904.7,0,4,A_1_1
+intermediate_plan_tile_edp,dvfs_transition,76227.3,82675.6,1,7,frequency transition
+intermediate_plan_tile_edp,region_execution,76904.7,81022.2,0,4,region 4
+intermediate_plan_tile_edp,region_execution,81022.2,82941.2,0,5,region 5
+intermediate_plan_tile_edp,transfer,81022.2,81699.7,1,8,A_2_1
+intermediate_plan_tile_edp,region_execution,82675.6,86793.1,1,7,region 7
+intermediate_plan_tile_edp,dvfs_transition,82941.2,89385.6,0,11,frequency transition
+intermediate_plan_tile_edp,region_execution,89385.6,93068.9,0,11,region 11
+intermediate_plan_tile_edp,transfer,93068.9,93746.4,1,8,A_2_2
+intermediate_plan_tile_edp,region_execution,93746.4,99772.6,1,8,region 8
+intermediate_plan_tile_edp,region_execution,99772.6,102651,1,9,region 9
+intermediate_plan_tile_edp,dvfs_transition,102651,109096,1,12,frequency transition
+intermediate_plan_tile_edp,region_execution,109096,112779,1,12,region 12
+intermediate_plan_panel_gpu,materialization,0,49600,-1,,whole plan
+intermediate_plan_panel_gpu,dvfs_transition,49600,56861.7,0,0,frequency transition
+intermediate_plan_panel_gpu,dvfs_transition,49600,57577.2,1,1,frequency transition
+intermediate_plan_panel_gpu,region_execution,56861.7,60545,0,0,region 0
+intermediate_plan_panel_gpu,dvfs_transition,60545,67208.1,0,3,frequency transition
+intermediate_plan_panel_gpu,transfer,60545,61222.5,1,1,A_0_0
+intermediate_plan_panel_gpu,transfer,60545,61222.5,1,1,A_0_0
+intermediate_plan_panel_gpu,region_execution,61222.5,66748,1,1,region 1
+intermediate_plan_panel_gpu,transfer,66748,67425.4,0,4,A_1_0
+intermediate_plan_panel_gpu,region_execution,67208.1,69970.8,0,3,region 3
+intermediate_plan_panel_gpu,region_execution,69970.8,73564.1,0,4,region 4
+intermediate_plan_panel_gpu,transfer,69970.8,70648.3,1,2,A_2_0
+intermediate_plan_panel_gpu,region_execution,70648.3,77834.7,1,2,region 2
+intermediate_plan_panel_gpu,dvfs_transition,77834.7,84544.2,1,5,frequency transition
+intermediate_plan_panel_gpu,region_execution,84544.2,88227.5,1,5,region 5
+intermediate_plan_panel_gpu,transfer,88227.5,88905,0,6,A_1_1
+intermediate_plan_panel_gpu,dvfs_transition,88227.5,94890.6,1,8,frequency transition
+intermediate_plan_panel_gpu,region_execution,88905,91667.7,0,6,region 6
+intermediate_plan_panel_gpu,dvfs_transition,91667.7,98377.2,0,7,frequency transition
+intermediate_plan_panel_gpu,transfer,91667.7,92345.2,1,9,A_2_1
+intermediate_plan_panel_gpu,region_execution,94890.6,97653.3,1,8,region 8
+intermediate_plan_panel_gpu,region_execution,97653.3,101247,1,9,region 9
+intermediate_plan_panel_gpu,region_execution,98377.2,99444.2,0,7,region 7
+intermediate_plan_panel_gpu,region_execution,99444.2,103128,0,10,region 10
+intermediate_plan_panel_gpu,transfer,103128,103805,1,11,A_2_2
+intermediate_plan_panel_gpu,region_execution,103805,106568,1,11,region 11
+intermediate_plan_panel_gpu,dvfs_transition,106568,113277,1,12,frequency transition
+intermediate_plan_panel_gpu,region_execution,113277,114344,1,12,region 12
+intermediate_plan_panel_gpu,region_execution,114344,118028,1,13,region 13

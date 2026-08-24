@@ -1,0 +1,5 @@
+task_id,symbol,type,requested_exec_place
+0,T1,cuda_task,device(0)
+1,T2,cuda_task,device(0)
+2,T3,cuda_task,device(0)
+3,T4,cuda_task,device(0)

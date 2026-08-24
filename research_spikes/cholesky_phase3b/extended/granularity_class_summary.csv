@@ -1,0 +1,17 @@
+workload,ntiles,tile_size,class,candidate_plans,best_time_plan,best_time_ms,best_time_energy_mj,best_energy_plan,best_energy_mj,best_energy_time_ms,best_edp_plan,best_edp_mj_ms,best_edp_time_ms,best_edp_energy_mj
+baseline_4x4_tile1024,4,1024,monolithic,2,monolithic_high,36.774112,4415.2,monolithic_energy,4173.6,45.5000476,monolithic_high,162365.0593024,36.774112,4415.2
+baseline_4x4_tile1024,4,1024,panel-coarse,2,panel_coarse_high,38.669685900000005,4480.7,panel_coarse_high,4480.7,38.669685900000005,panel_coarse_high,173267.26161213,38.669685900000005,4480.7
+baseline_4x4_tile1024,4,1024,structured-intermediate,6,structured_panel_stage_2gpu_high,31.8366282,6933.7,structured_output_tile_2gpu_high,6838.700000000001,35.9978613,structured_panel_stage_2gpu_high,220745.62895034,31.8366282,6933.7
+baseline_4x4_tile1024,4,1024,task-level,6,task_level_4gpu_high,26.5780549,11011.6,task_level_1gpu_high,4441.6,43.226839999999996,task_level_1gpu_high,191996.332544,43.226839999999996,4441.6
+larger_6x6_tile1024,6,1024,monolithic,2,monolithic_high,92.4740697,11058.6,monolithic_energy,10810.1,113.45163540000001,monolithic_high,1022633.74718442,92.4740697,11058.6
+larger_6x6_tile1024,6,1024,panel-coarse,2,panel_coarse_high,96.833777,11930.7,panel_coarse_high,11930.7,96.833777,panel_coarse_high,1155294.7432539,96.833777,11930.7
+larger_6x6_tile1024,6,1024,structured-intermediate,6,structured_panel_stage_2gpu_high,69.484793,15581.599999999999,structured_panel_stage_2gpu_high,15581.599999999999,69.484793,structured_panel_stage_2gpu_high,1082684.2506087997,69.484793,15581.599999999999
+larger_6x6_tile1024,6,1024,task-level,6,task_level_4gpu_high,62.6102166,23475.9,task_level_1gpu_high,13816.8,112.58418710000001,task_level_2gpu_high,1291716.9887328,76.2209824,16947.0
+larger_longer_6x6_tile2048,6,2048,monolithic,2,monolithic_high,572.6047162,70483.6,monolithic_energy,65880.0,710.8854712,monolithic_high,40359241.77475432,572.6047162,70483.6
+larger_longer_6x6_tile2048,6,2048,panel-coarse,2,panel_coarse_high,581.0393434,69798.0,panel_coarse_energy,66417.4,737.8049612,panel_coarse_high,40555384.0906332,581.0393434,69798.0
+larger_longer_6x6_tile2048,6,2048,structured-intermediate,6,structured_panel_stage_2gpu_high,386.6662212,90117.8,structured_output_tile_2gpu_energy,87423.8,525.6037212,structured_panel_stage_2gpu_high,34845509.18885736,386.6662212,90117.8
+larger_longer_6x6_tile2048,6,2048,task-level,6,task_level_4gpu_high,308.9536518,128059.8,task_level_1gpu_high,73521.4,620.970607,task_level_2gpu_high,36535342.71122196,407.4776518,89662.20000000001
+longer_4x4_tile2048,4,2048,monolithic,2,monolithic_high,189.090353,22237.0,monolithic_energy,21293.8,233.8126354,monolithic_high,4204802.179661,189.090353,22237.0
+longer_4x4_tile2048,4,2048,panel-coarse,2,panel_coarse_high,193.1188982,23784.6,panel_coarse_energy,22920.0,257.9962496,panel_coarse_high,4593255.746127719,193.1188982,23784.6
+longer_4x4_tile2048,4,2048,structured-intermediate,6,structured_panel_stage_2gpu_high,144.1123576,30828.6,structured_panel_stage_2gpu_high,30828.6,144.1123576,structured_panel_stage_2gpu_high,4442782.227507359,144.1123576,30828.6
+longer_4x4_tile2048,4,2048,task-level,6,task_level_4gpu_high,127.2925094,52910.2,task_level_1gpu_high,23831.6,200.37704060000002,task_level_1gpu_high,4775305.48076296,200.37704060000002,23831.6

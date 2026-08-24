@@ -1,0 +1,3 @@
++ ninja -C /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase2d-nearby-source/cudax-cpp20 cudax.test.stf.graph.graph_ctx_low_level cudax.test.stf.graph.static_graph_ctx
++ ctest --test-dir /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase2d-nearby-source/cudax-cpp20 -R '^cudax.test.stf.graph.graph_ctx_low_level$' -V --output-on-failure
++ ctest --test-dir /data/users/chjing/cccl-cudastf-region-spike-d10a88a/build/phase2d-nearby-source/cudax-cpp20 -R '^cudax.test.stf.graph.static_graph_ctx$' -V --output-on-failure

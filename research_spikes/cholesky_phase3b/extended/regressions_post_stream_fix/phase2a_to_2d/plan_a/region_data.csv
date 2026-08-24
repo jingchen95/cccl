@@ -1,0 +1,8 @@
+region_id,data_id,data_symbol,boundary_mode,live_in,live_out,internal
+0,0,X,write,false,true,false
+1,0,X,read,true,false,false
+1,1,Y,write,false,true,false
+1,2,Z,write,false,true,false
+2,1,Y,read,true,false,false
+2,2,Z,read,true,false,false
+2,3,O,write,false,true,false

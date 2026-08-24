@@ -1,0 +1,3 @@
+cuda_logical_device,pci_bus_id,nvml_uuid,nvml_name
+0,0000:4A:00.0,GPU-6755bd3b-01b2-2c3d-ffd4-0bd39bfa5cbf,NVIDIA L40S
+1,0000:61:00.0,GPU-f86d44b5-2a98-9fec-5dfa-846305de5c6e,NVIDIA L40S

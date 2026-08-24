@@ -1,0 +1,61 @@
+digraph dot {
+subgraph cluster_98 {
+label="graph_98" graph[style="dashed"];
+"graph_98_node_0"[style="solid" shape="record" label="{
+MEM_ALLOC
+| {{ID | node handle} | {0 (topoId: 1) | 0x00005E9E240910F0}}
+| {{{poolProps | {allocType | handleTypes | {location | {type | id}}} | {PINNED | NONE | DEVICE | 0}}}}
+| {{accessDescs[0] | accessDescs[1]} | {{location | {type | id}} | flags | {location | {type | id}} | flags} | {DEVICE | 0 | READWRITE | DEVICE | 1 | READWRITE}}
+| {{bytesize | dptr} | {4224 | 0x000000306C000000}}
+}"];
+
+"graph_98_node_1"[style="solid" shape="rectangle" label="1 (topoId: 0)
+graph_102
+node handle: 0x00005E9E2408D0F0
+"];
+
+"graph_98_node_0" -> "graph_98_node_1" [headlabel=0];
+}
+subgraph cluster_102 {
+label="graph_102" graph[style="dashed"];
+"graph_102_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_103
+node handle: 0x00005E9E2408D8F0
+"];
+
+}
+subgraph cluster_103 {
+label="graph_103" graph[style="dashed"];
+"graph_103_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 3) | _Z19xxtrf4_set_info_keriPi\<\<\<1,1,0\>\>\>}
+| {{node handle | func handle} | {0x00005E9E2408E0F0 | 0x00005E9E211EB670}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_103_node_1"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {1 (topoId: 2) | 0x00005E9E2408F8F0 | 0x0000711A230A1600 | 0 | 0 | 1 | 4 | 1}}}"];
+
+"graph_103_node_2"[style="solid" style="solid" shape="record" label="{MEMSET
+| {{ID | node handle | dptr | pitch | value | elementSize | width | height} | {2 (topoId: 1) | 0x00005E9E2408A0F0 | 0x000000306C000010 | 0 | 0 | 1 | 1024 | 1}}}"];
+
+"graph_103_node_3"[style="bold" shape="record" label="{KERNEL
+| {ID | 3 (topoId: 0) | _Z6kernelI22getrf_wo_pivot_params_IdLi0ELi256ELi1ELi64ELi64ELi64ELi16ELi1ELi1EEEviiPviS2_iiiiiPi\<\<\<136,256,98304\>\>\>}
+| {{node handle | func handle} | {0x00005E9E240898F0 | 0x00005E9E215D26A0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_103_node_0" -> "graph_103_node_1" [headlabel=0];
+"graph_103_node_1" -> "graph_103_node_2" [headlabel=0];
+"graph_103_node_2" -> "graph_103_node_3" [headlabel=0];
+}
+}

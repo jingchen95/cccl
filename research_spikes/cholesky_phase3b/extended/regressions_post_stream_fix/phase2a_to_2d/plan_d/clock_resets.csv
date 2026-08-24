@@ -1,0 +1,3 @@
+cuda_device,old_frequency_mhz,observed_after_mhz,reset_started_at_ns,reset_ended_at_ns
+0,2010,2520,3140531889208025,3140531895841672
+1,2010,2520,3140531895842364,3140531904462339

@@ -1,0 +1,3 @@
+transport,plan,replay_samples,replay_makespan_median_ms,replay_energy_median_mj,replay_edp_mj_ms,deferred_peer_copies,deferred_peer_copy_bytes,verification_max_residual,graph_exec_reused,clocks_reset,time_change_vs_staged_percent,energy_change_vs_staged_percent
+DIRECT_P2P,task_level_2gpu_high,5,35.418768899999996,7754.8,274665.46906572,6,50331648,1.734723475976807e-18,true,true,1.9816594726643322,12.412843371747485
+STAGED_D2H_H2D,task_level_2gpu_high,5,34.7305281,6898.5,239588.54809785,6,50331648,1.734723475976807e-18,true,true,0.0,0.0

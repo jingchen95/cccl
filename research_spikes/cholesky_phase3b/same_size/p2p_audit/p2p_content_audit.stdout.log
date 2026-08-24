@@ -1,0 +1,13 @@
+P2P_CONTENT 0->1 PASS mismatches=0
+P2P_CONTENT 0->2 PASS mismatches=0
+P2P_CONTENT 0->3 PASS mismatches=0
+P2P_CONTENT 1->0 PASS mismatches=0
+P2P_CONTENT 1->2 PASS mismatches=0
+P2P_CONTENT 1->3 PASS mismatches=0
+P2P_CONTENT 2->0 PASS mismatches=0
+P2P_CONTENT 2->1 PASS mismatches=0
+P2P_CONTENT 2->3 PASS mismatches=0
+P2P_CONTENT 3->0 PASS mismatches=0
+P2P_CONTENT 3->1 PASS mismatches=0
+P2P_CONTENT 3->2 PASS mismatches=0
+P2P_AUDIT_STATUS=PASS

@@ -1,0 +1,44 @@
+digraph dot {
+subgraph cluster_8 {
+label="graph_8" graph[style="dashed"];
+"graph_8_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_12
+node handle: 0x00005A17FE2E16B0
+"];
+
+}
+subgraph cluster_12 {
+label="graph_12" graph[style="dashed"];
+"graph_12_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_13
+node handle: 0x00005A17FE2E0EB0
+"];
+
+}
+subgraph cluster_13 {
+label="graph_13" graph[style="dashed"];
+"graph_13_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 1) | _ZN57_GLOBAL__N__acbedb5c_28_region_planner_validation_cu_main27branch_overlap_probe_kernelEy\<\<\<1,1,0\>\>\>}
+| {{node handle | func handle} | {0x00005A17FE2E46B0 | 0x00005A17FE2B5B20}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_13_node_1"[style="bold" shape="record" label="{KERNEL
+| {ID | 1 (topoId: 0) | _ZN57_GLOBAL__N__acbedb5c_28_region_planner_validation_cu_main9t2_kernelEPKiPim\<\<\<2,128,0\>\>\>}
+| {{node handle | func handle} | {0x00005A17FE2E4EB0 | 0x00005A17FE2AD440}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+"graph_13_node_0" -> "graph_13_node_1" [headlabel=0];
+}
+}

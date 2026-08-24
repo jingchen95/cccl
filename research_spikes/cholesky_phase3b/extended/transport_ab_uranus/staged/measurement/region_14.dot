@@ -1,0 +1,38 @@
+digraph dot {
+subgraph cluster_86 {
+label="graph_86" graph[style="dashed"];
+"graph_86_node_0"[style="solid" shape="rectangle" label="0 (topoId: 1)
+EMPTY
+node handle: 0x00005EFEFE7CC460
+"];
+
+"graph_86_node_1"[style="solid" shape="rectangle" label="1 (topoId: 0)
+graph_90
+node handle: 0x00005EFEFE7DBC60
+"];
+
+"graph_86_node_0" -> "graph_86_node_1" [headlabel=0];
+}
+subgraph cluster_90 {
+label="graph_90" graph[style="dashed"];
+"graph_90_node_0"[style="solid" shape="rectangle" label="0 (topoId: 0)
+graph_91
+node handle: 0x00005EFEFE7DA460
+"];
+
+}
+subgraph cluster_91 {
+label="graph_91" graph[style="dashed"];
+"graph_91_node_0"[style="bold" shape="record" label="{KERNEL
+| {ID | 0 (topoId: 0) | _ZN7cutlass7Kernel2I49cutlass_80_tensorop_d884gemm_32x64_16x4_nt_align1EEvNT_6ParamsE\<\<\<\{128,4\},128,49152\>\>\>}
+| {{node handle | func handle} | {0x00005EFEFE7D9C60 | 0x00005EFEFE0B60B0}}
+| {accessPolicyWindow | {base_ptr | num_bytes | hitRatio | hitProp | missProp} | {0x0000000000000000 | 0 | 0.000000 | N | N}}
+| {cooperative | 0}
+| {priority | 0}
+| {cluster dim | (0,0,0)}
+| {preferred cluster dim | (0,0,0)}
+| {cluster scheduling policy preference | 1}
+}"];
+
+}
+}

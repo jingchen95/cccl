@@ -1,0 +1,3 @@
+iteration,warmup,batch_repetitions,makespan_ms,total_gpu_energy_mj,dvfs_transitions,gpu0_energy_mj,gpu1_energy_mj
+0,1,1,184.36866699999999,31557,13,15053,16504
+1,0,1,161.058921,22677,12,7238,15439
