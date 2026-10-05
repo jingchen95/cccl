@@ -121,6 +121,9 @@ struct options
   int gnn_nnz_per_row = 32;
   int gnn_spmm_features = 256;
   int gnn_gemm_output_width = 512;
+  int gnn_island_gemms = 1;
+  bool gnn_low_tail = false;
+  bool application_only = false;
 };
 
 options parse_options(const int argc, char** argv)
@@ -220,6 +223,18 @@ options parse_options(const int argc, char** argv)
     {
       result.gnn_gemm_output_width = std::stoi(argv[++index]);
     }
+    else if (argument == "--gnn-island-gemms" && index + 1 < argc)
+    {
+      result.gnn_island_gemms = std::stoi(argv[++index]);
+    }
+    else if (argument == "--gnn-low-tail")
+    {
+      result.gnn_low_tail = true;
+    }
+    else if (argument == "--application-only")
+    {
+      result.application_only = true;
+    }
     else
     {
       throw std::invalid_argument("unknown or incomplete argument: " + argument);
@@ -234,9 +249,18 @@ options parse_options(const int argc, char** argv)
     throw std::invalid_argument("repetition counts must be positive");
   }
   if (result.gnn_partitions < 1 || result.gnn_rows < 1 || result.gnn_nnz_per_row < 1
-      || result.gnn_spmm_features < 1 || result.gnn_gemm_output_width < 1)
+      || result.gnn_spmm_features < 1 || result.gnn_gemm_output_width < 1 || result.gnn_island_gemms < 1)
   {
     throw std::invalid_argument("GNN dimensions and partition count must be positive");
+  }
+  if ((result.gnn_island_gemms > 1 || result.gnn_low_tail)
+      && result.gnn_spmm_features != result.gnn_gemm_output_width)
+  {
+    throw std::invalid_argument("GNN frequency-island chains require equal input/output feature widths");
+  }
+  if (result.application_only && (result.verify || result.workload != workload_kind::gnn))
+  {
+    throw std::invalid_argument("--application-only is a GNN measurement mode, incompatible with --verify");
   }
   return result;
 }
@@ -561,6 +585,9 @@ struct gnn_config
   int nnz_per_row = 32;
   int spmm_features = 256;
   int gemm_output_width = 512;
+  int island_gemms = 1;
+  bool low_tail = false;
+  bool application_only = false;
 };
 
 class gnn_fixture final : public workload_fixture
@@ -635,8 +662,9 @@ public:
 
   void submit(stf::planned_graph_ctx& context, library_handles& handles) override
   {
-    for (int partition = 0; partition < config_.partitions; ++partition)
-    {
+    // The same real sparse aggregation is reused for the optional trailing
+    // island. Its input is the preceding MLP output, not a synthetic barrier.
+    const auto submit_spmm = [&](float_data input_data, float_data output_data, const std::string& symbol) {
       byte_data workspace = context.logical_data<unsigned char>(64 * 1024 * 1024);
       workspace.set_allocator(context.get_default_allocator());
       context
@@ -644,10 +672,10 @@ public:
           row_data_.read(),
           column_data_.read(),
           value_data_.read(),
-          input_data_.read(),
-          sparse_outputs_[partition].write(),
+          input_data.read(),
+          output_data.write(),
           workspace.write())
-        .set_symbol("GNN_SPMM_P" + std::to_string(partition))
+        .set_symbol(symbol)
         ->*[&handles,
             rows = config_.rows,
             columns = columns_,
@@ -727,35 +755,60 @@ public:
         FULL_DAG_CUSPARSE_CHECK(cusparseDestroyDnMat(dense_input));
         FULL_DAG_CUSPARSE_CHECK(cusparseDestroySpMat(sparse_matrix));
       };
+    };
 
-      context.task(sparse_outputs_[partition].read(), weight_data_.read(), dense_outputs_[partition].write())
-        .set_symbol("GNN_GEMM_P" + std::to_string(partition))
-        ->*[&handles,
-            rows = config_.rows,
-            sparse_features = config_.spmm_features,
-            dense_features = config_.gemm_output_width](cudaStream_t stream, auto input, auto weights, auto output) {
-        cublasHandle_t handle = handles.cublas();
-        FULL_DAG_CUBLAS_CHECK(cublasSetStream(handle, stream));
-        constexpr float alpha = 1.0F;
-        constexpr float beta = 0.0F;
-        FULL_DAG_CUBLAS_CHECK(cublasSgemm(
-          handle,
-          CUBLAS_OP_N,
-          CUBLAS_OP_N,
-          dense_features,
-          rows,
-          sparse_features,
-          &alpha,
-          weights.data_handle(),
-          dense_features,
-          input.data_handle(),
-          sparse_features,
-          &beta,
-          output.data_handle(),
-          dense_features));
-      };
+    for (int partition = 0; partition < config_.partitions; ++partition)
+    {
+      submit_spmm(input_data_, sparse_outputs_[partition], "GNN_SPMM_P" + std::to_string(partition));
+      float_data current = sparse_outputs_[partition];
+      for (int step = 0; step < config_.island_gemms; ++step)
+      {
+        float_data output = step == config_.island_gemms - 1 ? dense_outputs_[partition]
+                                                           : context.logical_data<float>(dense_output_elements_);
+        if (config_.island_gemms > 1)
+        {
+          output.set_symbol("GNN_DENSE_OUTPUT_P" + std::to_string(partition) + "_S" + std::to_string(step));
+        }
+        context.task(current.read(), weight_data_.read(), output.write())
+          .set_symbol("GNN_GEMM_P" + std::to_string(partition)
+                      + (config_.island_gemms == 1 ? "" : "_S" + std::to_string(step)))
+          ->*[&handles,
+              rows = config_.rows,
+              sparse_features = config_.spmm_features,
+              dense_features = config_.gemm_output_width](cudaStream_t stream, auto input, auto weights, auto output) {
+          cublasHandle_t handle = handles.cublas();
+          FULL_DAG_CUBLAS_CHECK(cublasSetStream(handle, stream));
+          constexpr float alpha = 1.0F;
+          constexpr float beta = 0.0F;
+          FULL_DAG_CUBLAS_CHECK(cublasSgemm(
+            handle,
+            CUBLAS_OP_N,
+            CUBLAS_OP_N,
+            dense_features,
+            rows,
+            sparse_features,
+            &alpha,
+            weights.data_handle(),
+            dense_features,
+            input.data_handle(),
+            sparse_features,
+            &beta,
+            output.data_handle(),
+            dense_features));
+        };
+        current = output;
+      }
+      if (config_.low_tail)
+      {
+        submit_spmm(current, sparse_outputs_[partition], "GNN_SPMM_TAIL_P" + std::to_string(partition));
+        current = sparse_outputs_[partition];
+      }
+      if (config_.application_only)
+      {
+        continue;
+      }
 
-      context.task(dense_outputs_[partition].read(), errors_[partition].write())
+      context.task(current.read(), errors_[partition].write())
         .set_symbol("GNN_OUTPUT_P" + std::to_string(partition))
         ->*[dense_output_elements = dense_output_elements_](cudaStream_t stream, auto input, auto error) {
         FULL_DAG_CUDA_CHECK(cudaMemsetAsync(error.data_handle(), 0, sizeof(unsigned int), stream));
@@ -763,6 +816,10 @@ public:
           input.data_handle(), dense_output_elements, error.data_handle());
         FULL_DAG_CUDA_CHECK(cudaGetLastError());
       };
+    }
+    if (config_.application_only)
+    {
+      return;
     }
     if (config_.partitions == 4)
     {
@@ -835,14 +892,15 @@ public:
 
   std::size_t computation_tasks() const noexcept override
   {
-    return static_cast<std::size_t>(3 * config_.partitions) + readout_task_count_;
+    return static_cast<std::size_t>((1 + config_.island_gemms + int(config_.low_tail)
+                                    + int(!config_.application_only)) * config_.partitions) + readout_task_count_;
   }
 
   std::map<std::string, std::size_t> task_type_counts() const override
   {
-    return {{"SPMM", static_cast<std::size_t>(config_.partitions)},
-            {"GEMM", static_cast<std::size_t>(config_.partitions)},
-            {"OUTPUT", static_cast<std::size_t>(config_.partitions)},
+    return {{"SPMM", static_cast<std::size_t>(config_.partitions * (1 + int(config_.low_tail)))},
+            {"GEMM", static_cast<std::size_t>(config_.partitions * config_.island_gemms)},
+            {"OUTPUT", config_.application_only ? 0 : static_cast<std::size_t>(config_.partitions)},
             {"READOUT", readout_task_count_}};
   }
 
@@ -851,7 +909,10 @@ public:
     return "partitions=" + std::to_string(config_.partitions) + ";rows=" + std::to_string(config_.rows)
          + ";columns=" + std::to_string(columns_) + ";nnz_per_row=" + std::to_string(config_.nnz_per_row)
          + ";spmm_features=" + std::to_string(config_.spmm_features)
-         + ";gemm_features=" + std::to_string(config_.gemm_output_width);
+         + ";gemm_features=" + std::to_string(config_.gemm_output_width)
+         + ";island_gemms=" + std::to_string(config_.island_gemms)
+         + ";low_tail=" + std::to_string(config_.low_tail)
+         + ";application_only=" + std::to_string(config_.application_only);
   }
 
 private:
@@ -1514,7 +1575,10 @@ int main(int argc, char** argv)
           parsed.gnn_rows,
           parsed.gnn_nnz_per_row,
           parsed.gnn_spmm_features,
-          parsed.gnn_gemm_output_width});
+          parsed.gnn_gemm_output_width,
+          parsed.gnn_island_gemms,
+          parsed.gnn_low_tail,
+          parsed.application_only});
     }
     else
     {

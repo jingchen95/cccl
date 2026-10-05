@@ -52,3 +52,11 @@ target_compile_options(
     $<$<COMPILE_LANG_AND_ID:CUDA,NVIDIA>:--expt-relaxed-constexpr>
     $<$<COMPILE_LANG_AND_ID:CUDA,NVIDIA>:--extended-lambda>
 )
+
+# Focused timing-semantics probe; it does not participate in application coherence.
+add_executable(dvfs_p2p_probe ../dvfs_break_even/p2p_probe.cu)
+target_include_directories(dvfs_p2p_probe PRIVATE ../cudastf_region_planner/test)
+target_link_libraries(dvfs_p2p_probe PRIVATE CCCL::CCCL CCCL::cudax CUDA::cudart CUDA::nvml)
+target_compile_options(dvfs_p2p_probe PRIVATE
+  $<$<COMPILE_LANG_AND_ID:CUDA,NVIDIA>:--expt-relaxed-constexpr>
+  $<$<COMPILE_LANG_AND_ID:CUDA,NVIDIA>:--extended-lambda>)
