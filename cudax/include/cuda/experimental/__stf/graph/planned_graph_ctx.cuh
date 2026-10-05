@@ -502,6 +502,8 @@ public:
     {
       ::cuda::experimental::stf::cuda_try(__status);
     }
+    ::cuda::experimental::stf::cuda_try(cudaEventCreate(&__copy_start_));
+    ::cuda::experimental::stf::cuda_try(cudaEventCreate(&__copy_end_));
   }
 
   _CCCL_HOST_API ~__region_peer_copy_state()
@@ -511,6 +513,12 @@ public:
       const exec_place_scope __scope(exec_place::device(__copy_.src_device));
       ::cuda::experimental::stf::cuda_safe_call(cudaStreamDestroy(__source_stream_));
       ::cuda::experimental::stf::cuda_safe_call(cudaEventDestroy(__source_copy_complete_));
+    }
+    if (__copy_end_ != nullptr)
+    {
+      const exec_place_scope __scope(exec_place::device(__copy_.dst_device));
+      ::cuda::experimental::stf::cuda_safe_call(cudaEventDestroy(__copy_end_));
+      ::cuda::experimental::stf::cuda_safe_call(cudaEventDestroy(__copy_start_));
     }
     if (__staging_ != nullptr)
     {
@@ -526,6 +534,8 @@ public:
   void* __staging_                    = nullptr;
   cudaStream_t __source_stream_       = nullptr;
   cudaEvent_t __source_copy_complete_ = nullptr;
+  cudaEvent_t __copy_start_          = nullptr;
+  cudaEvent_t __copy_end_            = nullptr;
 };
 
 struct __region_execution_state
@@ -557,7 +567,8 @@ struct __region_execution_state
         ::std::make_shared<__region_peer_copy_state>(::std::move(__copy), __peer_copy_mode));
     }
     const exec_place_scope __scope(__place_);
-    ::cuda::experimental::stf::cuda_try(cudaEventCreateWithFlags(&__completion_, cudaEventDisableTiming));
+    ::cuda::experimental::stf::cuda_try(cudaEventCreate(&__start_));
+    ::cuda::experimental::stf::cuda_try(cudaEventCreate(&__completion_));
   }
 
   _CCCL_HOST_API ~__region_execution_state()
@@ -571,6 +582,11 @@ struct __region_execution_state
       }
       ::cuda::experimental::stf::cuda_safe_call(cudaEventDestroy(__completion_));
     }
+    if (__start_ != nullptr)
+    {
+      const exec_place_scope __scope(__place_);
+      ::cuda::experimental::stf::cuda_safe_call(cudaEventDestroy(__start_));
+    }
   }
 
   region_id __region_;
@@ -580,6 +596,7 @@ struct __region_execution_state
   ::std::shared_ptr<__region_execution_resources> __resources_;
   ::std::vector<::std::shared_ptr<__region_peer_copy_state>> __peer_copies_;
   ::std::optional<unsigned int> __target_core_clock_mhz_;
+  cudaEvent_t __start_ = nullptr;
   cudaEvent_t __completion_ = nullptr;
   ::std::uint64_t __created_at_ns_;
   ::std::uint64_t __instantiated_at_ns_;
@@ -707,6 +724,15 @@ public:
     return true;
   }
 
+  [[nodiscard]] _CCCL_HOST_API float last_execution_ms() const
+  {
+    float __elapsed_ms = 0.0F;
+    const exec_place_scope __scope(__get_state().__place_);
+    ::cuda::experimental::stf::cuda_try(
+      cudaEventElapsedTime(&__elapsed_ms, __get_state().__start_, __get_state().__completion_));
+    return __elapsed_ms;
+  }
+
   [[nodiscard]] _CCCL_HOST_API ::std::size_t launch_count() const noexcept
   {
     return __state_ == nullptr ? 0 : __state_->__launch_count_.load();
@@ -747,6 +773,56 @@ public:
     return __bytes;
   }
 
+  struct peer_copy_timing
+  {
+    int src_device;
+    int dst_device;
+    ::std::size_t bytes;
+    cudaEvent_t start_event;
+    cudaEvent_t end_event;
+    ::std::optional<float> elapsed_ms;
+  };
+
+  // Query only after completion, before the next replay re-records these events.
+  // The recorder does not retain logical object IDs or a common GPU time origin.
+  [[nodiscard]] _CCCL_HOST_API ::std::vector<peer_copy_timing> last_peer_copy_timings() const
+  {
+    ::std::vector<peer_copy_timing> __result;
+    for (const auto& __copy : __get_state().__peer_copies_)
+    {
+      ::std::optional<float> __elapsed;
+      if (__copy->__copy_start_ != nullptr && __copy->__copy_end_ != nullptr)
+      {
+        float __ms = 0.0F;
+        const exec_place_scope __scope(__get_state().__place_);
+        ::cuda::experimental::stf::cuda_try(
+          cudaEventElapsedTime(&__ms, __copy->__copy_start_, __copy->__copy_end_));
+        __elapsed = __ms;
+      }
+      __result.push_back({__copy->__copy_.src_device, __copy->__copy_.dst_device, __copy->__copy_.bytes,
+                         __copy->__copy_start_, __copy->__copy_end_, __elapsed});
+    }
+    return __result;
+  }
+
+  [[nodiscard]] _CCCL_HOST_API float last_peer_copy_ms() const
+  {
+    float __elapsed_ms = 0.0F;
+    for (const auto& __copy : __get_state().__peer_copies_)
+    {
+      if (__copy->__copy_start_ == nullptr || __copy->__copy_end_ == nullptr)
+      {
+        continue;
+      }
+      float __copy_ms = 0.0F;
+      const exec_place_scope __scope(__get_state().__place_);
+      ::cuda::experimental::stf::cuda_try(
+        cudaEventElapsedTime(&__copy_ms, __copy->__copy_start_, __copy->__copy_end_));
+      __elapsed_ms += __copy_ms;
+    }
+    return __elapsed_ms;
+  }
+
   [[nodiscard]] _CCCL_HOST_API ::std::vector<::std::pair<int, int>> peer_copy_directions() const
   {
     ::std::vector<::std::pair<int, int>> __directions;
@@ -780,6 +856,7 @@ public:
       if (__peer_copy->__mode_ == region_peer_copy_mode::direct)
       {
         const exec_place_scope __destination_scope(exec_place::device(__peer_copy->__copy_.dst_device));
+        ::cuda::experimental::stf::cuda_try(cudaEventRecord(__peer_copy->__copy_start_, __stream));
         ::cuda::experimental::stf::cuda_try(cudaMemcpyPeerAsync(
           __peer_copy->__copy_.dst,
           __peer_copy->__copy_.dst_device,
@@ -787,6 +864,7 @@ public:
           __peer_copy->__copy_.src_device,
           __peer_copy->__copy_.bytes,
           __stream));
+        ::cuda::experimental::stf::cuda_try(cudaEventRecord(__peer_copy->__copy_end_, __stream));
         continue;
       }
       {
@@ -815,6 +893,7 @@ public:
       }
     }
     const exec_place_scope __scope(__state.__place_);
+    ::cuda::experimental::stf::cuda_try(cudaEventRecord(__state.__start_, __stream));
     ::cuda::experimental::stf::cuda_try(cudaGraphLaunch(*__state.__executable_, __stream));
     ::cuda::experimental::stf::cuda_try(cudaEventRecord(__state.__completion_, __stream));
     ++__state.__launch_count_;
@@ -842,6 +921,8 @@ struct region_launch_record
   ::std::size_t predecessor_count = 0;
   ::std::uint64_t ready_at_ns      = 0;
   ::std::uint64_t launched_at_ns   = 0;
+  float execution_ms               = 0.0F;
+  float peer_copy_ms               = 0.0F;
 };
 
 //! @brief Injectable interface for controlling and observing one CUDA device's GPU core clock.
@@ -1071,6 +1152,18 @@ public:
       {
         const exec_place_scope __scope(__regions_[__index].place());
         ::cuda::experimental::stf::cuda_try(cudaEventSynchronize(__regions_[__index].completion_event()));
+      }
+    }
+    for (const ::std::size_t __index : __order_)
+    {
+      for (auto __record = __records_.rbegin(); __record != __records_.rend(); ++__record)
+      {
+        if (__record->iteration == __iteration_ && __record->region == __regions_[__index].id())
+        {
+          __record->execution_ms = __regions_[__index].last_execution_ms();
+          __record->peer_copy_ms = __regions_[__index].last_peer_copy_ms();
+          break;
+        }
       }
     }
     for (auto& __entry : __gpu_states_)
