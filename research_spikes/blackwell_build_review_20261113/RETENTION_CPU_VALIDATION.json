@@ -1,0 +1,17 @@
+{
+  "status": "CPU_SIGTERM_RETENTION_SMOKE_PASS",
+  "tests": 1,
+  "test_command": "python3 -B research_spikes/blackwell_build_review_20261113/test_sigterm_retention.py -v",
+  "test_elapsed_seconds_observed": 0.045,
+  "test_exit_code": 0,
+  "shell_syntax_command": "bash -n research_spikes/blackwell_build_review_20261113/patched/run_chol_blackwell.sh",
+  "shell_syntax_exit_code": 0,
+  "scope": "actual patched trap extracted; only sudo/nvidia-smi mocked; own temporary CPU files; no GPU/network/job",
+  "original_runner_sha256": "1599ce19eec3dabaf8e91cf7c6c2c88938d7c3a65e36cb8ef30f0538de65513f",
+  "patched_runner_sha256": "45461fad9cb11c8826987cf0ce93c237f5a4f9b8d7819ecb5665fed7266236c4",
+  "test_source_sha256": "a8433d983a27b559bf2ce73fd54f81325acbcef0dbf3e1fc7bb9087f3459b842",
+  "diff_sha256": "a2b370c7469c640b1d04a4408fb9d41de3ff6e664acdae9f35dc8bd136009464",
+  "gpu_used": false,
+  "deployed": false,
+  "scientific_options_changed": false
+}

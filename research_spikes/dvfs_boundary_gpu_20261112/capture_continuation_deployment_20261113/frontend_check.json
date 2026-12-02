@@ -1,0 +1,42 @@
+{
+  "status": "FRONTEND_REUSED_TINY_REVALIDATED_NO_NEW_GPU",
+  "driver_binding": {
+    "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json",
+    "sha256": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089"
+  },
+  "profiler_binding": {
+    "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/profiler.json",
+    "sha256": "88b2ddf169b33a92b918ae867ebe2b6d5ecfa083132942243fbf1a35be23a6df"
+  },
+  "probe_binding": {
+    "path": "/home/jchen/g5k/boundary_node_probe_20261112_34e536046904/build/binding.json",
+    "sha256": "d5f7dc1bb5595492457994713efe9e6292257ecfbc73b73deb36059b0c08bb57"
+  },
+  "profiler_root": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/profiler_integration_20261113/runtime_v2",
+  "prior_inputs": {
+    "prior_capture_status": {
+      "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/capture_status.json",
+      "sha256": "cd4454b892ece53139454cfb9c9c778103185f4503b7ba3cba0de0bb756d0d23"
+    },
+    "prior_revalidation": {
+      "path": "/home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6/revalidation_2248600/REVALIDATION.json",
+      "sha256": "04666717ec9474ad965689793c105509a9aadf9b6c5b68511bb7b87b0484c9c3"
+    },
+    "prefix_revalidator": {
+      "path": "/home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6/revalidate_frontend.py",
+      "sha256": "75daf5f7488ae24393cacfe00f35019de05621fe83d8d83e99800e06cdf94483"
+    }
+  },
+  "new_processes": 9,
+  "reused_processes": 4,
+  "gpu_executed": false,
+  "gpu_queried": false,
+  "new_entry": {
+    "path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/capture/run_capture.py",
+    "sha256": "6b08c01a313b396d6ae794f6467df941025e010abd3a587114519eda3c926105"
+  },
+  "new_validator": {
+    "path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/runner/evidence/validate_evidence.py",
+    "sha256": "b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5"
+  }
+}

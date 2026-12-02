@@ -1,0 +1,19 @@
+{
+  "status": "SUBMITTED",
+  "job_id": 7113580,
+  "utc": "2026-12-02T09:48:36.622833+01:00",
+  "remote": "/home/jchen/g5k/blackwell_chain_20261202_driver",
+  "walltime_seconds": 25200,
+  "binary_sha256": "5378ab29ff8120373aa660195f41cb4b96f946f24f17dd6118d82c2a771f7cdc",
+  "scheduler": {
+    "state": "Waiting",
+    "queue": "p3",
+    "message": "R=64,W=7:0:0,J=B,N=bw-chol-chain,Q=p3,P=inria-bso",
+    "scheduled_start": null,
+    "assigned_network_address": [],
+    "walltime": null
+  },
+  "stdout": "# Redirecting to the 'abaca' queue (new name for the 'production' queue)\n# Setting queue to: p3\n# Warning: monitor will not be set automatically on the p3 queue. If this job needs default monitoring, add the type 'monitor=prom_.*default_metrics' explicitly in the OAR job submission.\nOAR_JOB_ID=7113580\n",
+  "stderr": "",
+  "returncode": 0
+}

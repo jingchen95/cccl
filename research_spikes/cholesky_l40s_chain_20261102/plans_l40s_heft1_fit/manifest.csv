@@ -1,0 +1,7 @@
+plan,alias,policy,k,slack_pct,pred_time_ms,pred_energy_mj,pred_switches,regions,published,splits,deadline_ms,file
+default_k4,,default,4,,26084.62,12382979,0,800,0,,,default_k4.csv
+heft1_k4_fmax,,heft1_fmax,4,,21252.72,10836774,0,816,0,,,heft1_k4_fmax.csv
+heft1_k4_uniform_s5,,heft1+uniform,4,5.0,22287.0,10152098,0,816,0,,22315.36,heft1_k4_uniform_s5.csv
+heft1_k4_uniform_s5,heft1_k4_static_s5,heft1+static,4,5.0,22287.0,10152098,0,816,0,,22315.36,
+heft1_k4_dp_s5,,heft1+dp,4,5.0,21254.91,10831330,5,816,0,,22315.36,heft1_k4_dp_s5.csv
+heft1_k4_fmax,heft1_k4_dpmean_s5,heft1+dpmean,4,5.0,21252.72,10836774,0,816,0,,22315.36,

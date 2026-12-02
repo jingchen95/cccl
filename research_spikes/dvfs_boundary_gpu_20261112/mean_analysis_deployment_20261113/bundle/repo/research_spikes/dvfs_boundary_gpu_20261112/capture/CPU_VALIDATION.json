@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "CPU_WIRING_TESTS_PASS",
+  "test_methods": 6,
+  "exit_code": 0,
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "research_spikes/dvfs_boundary_gpu_20261112/capture",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "test_output_scope": "successful actual command output retained in Codex tool transcript",
+  "gpu_execution": false,
+  "remote_actions": false,
+  "job_submitted": false,
+  "formal_result": false,
+  "source_sha256": {
+    "CRITICAL_PATH.md": "9ba47dfafde0c471e01bac8f0bb96510d66fe7c8a472879685e32b7d060d8c71",
+    "HANDOFF_TO_CODEX.md": "db72c7668bac06f0ff65d9f8bb2c250b3c9e506a6f584dc03f69405e200ba99b",
+    "README.md": "4d9bda500cb9d39a08e3055a509a192b2d984b6a32883b9641f2ee10a73264d8",
+    "run_capture.py": "ea3bcfe54dad0ba3503293f8590d4841fe19976b05f30501f464a55478e865e0",
+    "test_run_capture.py": "18077b3064f8fa61e4b292e276b7ea619525a8039d61674f5b68b539a55b3d4b"
+  }
+}

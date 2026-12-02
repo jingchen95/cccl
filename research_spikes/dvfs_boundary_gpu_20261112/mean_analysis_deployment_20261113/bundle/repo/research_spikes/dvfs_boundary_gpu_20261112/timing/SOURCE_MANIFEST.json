@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "boundary_timing_source_manifest",
+  "files": {
+    "timing/campaign.py": "0bc5c1c0ba232a0f52999de3cccb60372363a262e80145d6d21da9ac867e0240",
+    "timing/run_timing.py": "4525d7dd36bea8730306cbf5291eae4be2cddb7ff36976d357dfd37d808f2b63",
+    "timing/analyze_timing.py": "70f8a97975014ab688dc52d1eadf8af494719cb82537a68ab13a2ec2486dcf05",
+    "timing/tests/fixtures.py": "3322b379c6c76d9d437ce9fbcbb6a76915ec61858fc2dacf4f13a38b74d70e2a",
+    "timing/tests/test_timing.py": "4fa493d2ea7dbfafa5369c977dd9f0608a2e86b81c631dd6fb0c4bd1dba4388b",
+    "timing/tests/cpu_tests.log": "949874fc7b80f2850798189789300309cc9f693c023dd1b3c21aeb458b61d002",
+    "timing/README.md": "a429c05afa71dcd69a9b6048db7bef34bea70c43a8870ef61a820e6e54928c64",
+    "timing/HANDOFF_TO_CODEX.md": "5a806543ec8f45a4d9dcee721351f508f6518f45d6f90e29e978044218a147ba",
+    "timing/CPU_VALIDATION.json": "531ca637b70f4c8b7b7cd58e35af2268b3c3b1091622e0dbc4a2455063cbda9a"
+  },
+  "read_only_dependencies": {
+    "runner/process/run_contract.py": "15725c54ed13952424f91a152282566242524d57c40555c578988d566a3f241b",
+    "runner/evidence/validate_evidence.py": "f5245636cb10ac1150e9585a55b864b163005162a2f097a21da34c19fc4c50ff",
+    "analysis/paired_stats.py": "6921bb30343e0fee00b8e5f17149ae61086bbf4a1cb734ae955339c3e1109448",
+    "capture/run_capture.py": "ea3bcfe54dad0ba3503293f8590d4841fe19976b05f30501f464a55478e865e0"
+  }
+}

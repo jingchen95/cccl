@@ -1,0 +1,20 @@
+{
+  "pid": 20113,
+  "job_id": 2254496,
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/reservation_fix_20261120/watch_boundary.py",
+    "--job-id",
+    "2254496",
+    "--remote-root",
+    "/home/jchen/g5k/e4_reuse_20261130",
+    "--site",
+    "lille",
+    "--result-prefix",
+    "results_",
+    "--output",
+    "/Users/chjing/Documents/cccl/research_spikes/experiment_completion_20261120/e4_instrumentation/reuse_20261130/watch_2254496"
+  ],
+  "scope": "status and fetch only"
+}

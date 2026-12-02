@@ -1,0 +1,35 @@
+test_application_failure_not_hidden_by_cleanup_success (test_run_contract.RunnerTests) ... ok
+test_bad_node_never_launches_or_cleans (test_run_contract.RunnerTests) ... ok
+test_changed_binary_source_and_dependency_each_refused (test_run_contract.RunnerTests) ... ok
+test_child_self_signal_has_actual_negative_os_code (test_run_contract.RunnerTests) ... ok
+test_cleanup_failure_preserves_original_failure (test_run_contract.RunnerTests) ... ok
+test_cleanup_failure_turns_zero_exit_into_wrapper_failure (test_run_contract.RunnerTests) ... ok
+test_completed_process_does_not_need_original_timeout_budget_again (test_run_contract.RunnerTests) ... ok
+test_contract_cannot_forge_scheduler_environment (test_run_contract.RunnerTests) ... ok
+test_existing_directory_is_preserved (test_run_contract.RunnerTests) ... ok
+test_exit_zero_preserves_exact_argv_copy_and_pending_status (test_run_contract.RunnerTests) ... ok
+test_explicit_approved_compile_identity_is_hash_bound (test_run_contract.RunnerTests) ... ok
+test_explicit_dependency_relocation_checks_original_bytes (test_run_contract.RunnerTests) ... ok
+test_full_sha_and_duplicate_json_keys_are_required (test_run_contract.RunnerTests) ... ok
+test_ignoring_child_is_killed_after_forwarded_signal_grace (test_run_contract.RunnerTests) ... ok
+test_live_scope_checks_scheduler_host_and_expiry (test_run_contract.RunnerTests) ... ok
+test_malformed_config_and_node_shape_are_clean_rejections (test_run_contract.RunnerTests) ... ok
+test_nonzero_requested_clocks_require_actual_supported_table (test_run_contract.RunnerTests) ... ok
+test_pci_domain_width_alias_cannot_duplicate_one_device (test_run_contract.RunnerTests) ... ok
+test_plan_shape_and_order_changes_fail_before_binary (test_run_contract.RunnerTests) ... ok
+test_postflight_detects_executed_plan_mutation (test_run_contract.RunnerTests) ... ok
+test_postflight_detects_source_mutation_but_still_cleans_original_scope (test_run_contract.RunnerTests) ... ok
+test_preview_does_not_create_output_or_invoke_binary (test_run_contract.RunnerTests) ... ok
+test_real_binding_cannot_be_faked_by_changing_label (test_run_contract.RunnerTests) ... ok
+test_real_cleanup_is_restricted_to_allocated_uuids (test_run_contract.RunnerTests) ... ok
+test_synthetic_label_cannot_run_an_elf_binary (test_run_contract.RunnerTests) ... ok
+test_synthetic_requires_explicit_flag (test_run_contract.RunnerTests) ... ok
+test_timeout_terminates_owned_child_then_cleans (test_run_contract.RunnerTests) ... ok
+test_timing_requires_external_prospective_gate_and_never_formal (test_run_contract.RunnerTests) ... ok
+test_wrapper_forwards_signal_and_runs_cleanup (test_run_contract.RunnerTests) ... ok
+test_wrong_cleanup_gpu_scope_refused_before_launch (test_run_contract.RunnerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 7.056s
+
+OK

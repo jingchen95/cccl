@@ -1,0 +1,28 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# OAR night job (Lille chuc, 4 x A100, whole node): A100 QR 'uniform sweep + island controls' (run_qr_sweep_chain_g5k.sh,
+# PROTOCOL_NEXT_ROUND_20261101 §3): one pool of 14 HEFT-k4 plans (uniform 1410/1335/1275/1260/1200/1140/1005, the model's
+# per-GPU static control at 10 % = uniform 1290, dp s5/s10/s15, dpmean s5/s10/s15), verified materialisation, island
+# diagnostic + traced replays, CPU re-score / selection per deadline / freeze (--time-all), 5 timing blocks of ALL 14 plans,
+# analysis. Same binary as 2242607 (executor_g5k/build-g5k7, 77fd312a, --qr-buffers region, direct_src). PREPARED, NOT SUBMITTED.
+#   oarsub -S ./chuc_qr_sweep_night.oar      (from ~/g5k/qr_campaign_20261029; results/ must exist)
+#OAR -n qr-sweep-night
+#OAR -q default
+#OAR -t night
+#OAR -p cluster='chuc'
+#OAR -l host=1,walltime=2:30:00
+#OAR -O /home/jchen/g5k/qr_campaign_20261029/results/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/qr_campaign_20261029/results/OAR_%jobid%.err
+set -euo pipefail
+export QR_BINARY_SHA=77fd312a54d72bf141b471d320500624c13f665a371041c7226991586bd020e3  # executor_g5k/build-g5k7, the 2242607 binary
+export QR_BUFFERS=region
+study="${HOME}/g5k/qr_campaign_20261029"
+top="${study}/results/sweep_${OAR_JOB_ID}"
+echo "host=$(hostname) job=${OAR_JOB_ID} start=$(date -u +%FT%TZ)"
+nvidia-smi -L
+sudo-g5k id >/dev/null 2>&1 || { echo "sudo-g5k unavailable" >&2; exit 5; }
+module load cuda-toolkit/12.9.1
+test ! -e "${top}" || { echo "Refusing to overwrite ${top}" >&2; exit 2; }
+sha256sum "${HOME}/g5k/executor_g5k/build-g5k7/planned_cholesky"
+bash "${study}/run_qr_sweep_chain_g5k.sh" "${top}"
+echo "QR_SWEEP_JOB done=$(date -u +%FT%TZ) results=${top}"

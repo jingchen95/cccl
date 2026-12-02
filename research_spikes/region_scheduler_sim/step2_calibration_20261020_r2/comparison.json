@@ -1,0 +1,1294 @@
+{
+  "status": "simulation-only/current-model-exploratory",
+  "limitations": [
+    "serial intra-region execution model; no explicit graph submission gap",
+    "no candidate-specific materialised copy-order dependencies imported",
+    "no graph-memory capacity model; candidates are not materialised or hardware-verified",
+    "C minus B measures refinement beyond structured mappings, not superiority over an equally strong placement-refinement-then-clock search",
+    "infeasible structured starts can be refined; failure to find a feasible mapping does not prove infeasibility"
+  ],
+  "fixed_space": {
+    "platform": "A100",
+    "k": 2,
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "priority": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "clock_levels_mhz": [
+      480,
+      660,
+      840,
+      1020,
+      1200,
+      1380,
+      1410
+    ],
+    "cuts": [
+      "merged",
+      "single"
+    ],
+    "families": [
+      "heft",
+      "own"
+    ],
+    "assignments": {
+      "heft": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "own": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "reference_ms": 34.03947814187622,
+    "reference_source": "explicit --ref-ms",
+    "max_clock_fastest": {
+      "family": "heft",
+      "cut": "merged",
+      "assignment": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock_indices": [
+        6,
+        6
+      ],
+      "clocks_mhz": [
+        1410,
+        1410
+      ],
+      "time_ms": 45.36277977478027,
+      "energy_mj": 21813.325519139158,
+      "origin": "exhaustive-static"
+    }
+  },
+  "model_identity": {
+    "platform_sha256": "ff1d15a41a944dec5ef1852580b4e855ed48d000d8b330377af9c87d746be4be",
+    "source_sha256": {
+      "joint_search.py": "120daaf6dde72dd8b9137e20d53f69a254fd882ec3223a8514e91f4b8638a989",
+      "model.py": "b73e9e903674a53bae65bfaaeafa3bf543e893a533c9092724413a966ac2944c",
+      "policies.py": "90bfe7aca88db6be80d215527259f5be7f6a04b9805aa11ff8e63c17c4839479",
+      "simulator.py": "88ee621fdd114ae0fb0c346e1f8509865891bb1671e5c2f285a9b0ecda8d3469",
+      "platforms.py": "e0602315ccb1be43ace87d45137c8cb9caffbffa6a80171728b083b0fe7a0dba",
+      "workloads.py": "30a95ce18bc3b4ba8bad7b28f51ec753af4e9d673789b07f04ff148e43bcd614",
+      "compare_static_joint.py": "1eb12c50a90f7e8b12499d1e3b0fedbb94c81a647ba64b5d7b3bbe374c0980aa"
+    },
+    "region_deps": true,
+    "policy_options": {
+      "OWNER_BOUNDARIES": false,
+      "MAX_REGION_TASKS": 0,
+      "QR_OWNER": "trailing",
+      "MERGE_SAME_CLOCK": true
+    },
+    "dag_sha256": "0773ad9231f44b42ecdf5d2172e105a3117a87404ba0030f2ff7c3592d63ff70"
+  },
+  "static_optimisation": {
+    "solver": "exhaustive identical per-GPU clock grid for A and B",
+    "vectors_per_structure": 49,
+    "max_static_vectors": 1000,
+    "structures": 4,
+    "used_calls": 196,
+    "elapsed_s": 0.030233333,
+    "max_clock_selection_calls": 4,
+    "max_clock_selection_s": 0.0006840840000000015,
+    "A_calls_including_structure_selection": 52,
+    "A_clock_enumeration_s": 0.007527667000000016,
+    "B_additional_calls_after_A": 144,
+    "B_additional_s_after_A": 0.022021083999999996,
+    "accounting": "shared static tables/cache reused across slacks and seeds; B includes A"
+  },
+  "refinement": {
+    "budget_per_slack_seed": 3000,
+    "allocation_by_cut": {
+      "merged": 1500,
+      "single": 1500
+    },
+    "budget_scope": "all refinement Evaluator cache misses, including explicit start evaluations",
+    "accounting": "additional to static enumeration; each seed/cut uses a fresh cache",
+    "start_selection": "per family/cut: best feasible static vector, otherwise lowest existing penalty score from that same exhaustive table",
+    "incumbent_rule": "C always retains the best feasible B candidate, including at zero budget"
+  },
+  "results": [
+    {
+      "slack_pct": 5,
+      "deadline_ms": 35.74145204897003,
+      "A_sequential": null,
+      "B_portfolio": null,
+      "C_joint": [
+        {
+          "seed": 0,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "clock_indices": [
+              6,
+              4
+            ],
+            "clocks_mhz": [
+              1410,
+              1200
+            ],
+            "time_ms": 35.54565037503391,
+            "energy_mj": 16917.575478819286,
+            "origin": "refinement:own"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.476785833,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.239870625,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 61,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 55,
+                  "energy_mj": 18964.02169410939
+                },
+                {
+                  "calls": 63,
+                  "energy_mj": 18935.024679877944
+                },
+                {
+                  "calls": 64,
+                  "energy_mj": 18715.610105394007
+                },
+                {
+                  "calls": 66,
+                  "energy_mj": 18433.3175952446
+                },
+                {
+                  "calls": 89,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 105,
+                  "energy_mj": 18179.15750505533
+                },
+                {
+                  "calls": 120,
+                  "energy_mj": 17258.135048471122
+                },
+                {
+                  "calls": 321,
+                  "energy_mj": 17255.41478442274
+                },
+                {
+                  "calls": 1143,
+                  "energy_mj": 16917.575478819286
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.23677620800000004,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 58,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 38,
+                  "energy_mj": 18681.316259793188
+                },
+                {
+                  "calls": 45,
+                  "energy_mj": 18401.152854515505
+                },
+                {
+                  "calls": 161,
+                  "energy_mj": 18183.44724559157
+                },
+                {
+                  "calls": 490,
+                  "energy_mj": 17255.41478442274
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "clock_indices": [
+              4,
+              6
+            ],
+            "clocks_mhz": [
+              1200,
+              1410
+            ],
+            "time_ms": 35.54565037503391,
+            "energy_mj": 16917.575478819286,
+            "origin": "refinement:own"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.49151629100000005,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.24031349999999996,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 61,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 54,
+                  "energy_mj": 18681.316259793188
+                },
+                {
+                  "calls": 70,
+                  "energy_mj": 18401.152854515505
+                },
+                {
+                  "calls": 177,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 376,
+                  "energy_mj": 17881.909783887386
+                },
+                {
+                  "calls": 409,
+                  "energy_mj": 17258.135048471122
+                },
+                {
+                  "calls": 685,
+                  "energy_mj": 17255.41478442274
+                },
+                {
+                  "calls": 950,
+                  "energy_mj": 16917.575478819286
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.25105320799999997,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 56,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 50,
+                  "energy_mj": 18964.02169410939
+                },
+                {
+                  "calls": 54,
+                  "energy_mj": 18506.59125938888
+                },
+                {
+                  "calls": 60,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 224,
+                  "energy_mj": 16917.575478819286
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "clock_indices": [
+              4,
+              6
+            ],
+            "clocks_mhz": [
+              1200,
+              1410
+            ],
+            "time_ms": 35.54565037503391,
+            "energy_mj": 16917.575478819286,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.540884125,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.257411708,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 43,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 33,
+                  "energy_mj": 19160.680472114273
+                },
+                {
+                  "calls": 38,
+                  "energy_mj": 18681.316259793188
+                },
+                {
+                  "calls": 87,
+                  "energy_mj": 18401.152854515505
+                },
+                {
+                  "calls": 161,
+                  "energy_mj": 18179.15750505533
+                },
+                {
+                  "calls": 183,
+                  "energy_mj": 17258.135048471122
+                },
+                {
+                  "calls": 281,
+                  "energy_mj": 16917.575478819286
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.2833255830000001,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 37,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 44,
+                  "energy_mj": 18640.877680312085
+                },
+                {
+                  "calls": 68,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 147,
+                  "energy_mj": 18179.15750505533
+                },
+                {
+                  "calls": 169,
+                  "energy_mj": 17258.135048471126
+                },
+                {
+                  "calls": 1101,
+                  "energy_mj": 17255.41478442274
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slack_pct": 10,
+      "deadline_ms": 37.44342595606384,
+      "A_sequential": null,
+      "B_portfolio": null,
+      "C_joint": [
+        {
+          "seed": 0,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "clock_indices": [
+              5,
+              4
+            ],
+            "clocks_mhz": [
+              1380,
+              1200
+            ],
+            "time_ms": 36.93982993113878,
+            "energy_mj": 16115.288526035047,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.4658118750000002,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.22792691600000015,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 132,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 10,
+                  "energy_mj": 19406.61348885599
+                },
+                {
+                  "calls": 24,
+                  "energy_mj": 19311.805048014572
+                },
+                {
+                  "calls": 44,
+                  "energy_mj": 18401.152854515505
+                },
+                {
+                  "calls": 79,
+                  "energy_mj": 18396.44405098541
+                },
+                {
+                  "calls": 102,
+                  "energy_mj": 16795.073880095595
+                },
+                {
+                  "calls": 333,
+                  "energy_mj": 16379.854167494232
+                },
+                {
+                  "calls": 502,
+                  "energy_mj": 16115.288526035047
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.23774820799999996,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 129,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 16,
+                  "energy_mj": 19798.51290737353
+                },
+                {
+                  "calls": 26,
+                  "energy_mj": 19311.805048014572
+                },
+                {
+                  "calls": 55,
+                  "energy_mj": 18433.3175952446
+                },
+                {
+                  "calls": 73,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 81,
+                  "energy_mj": 16365.158875688085
+                },
+                {
+                  "calls": 115,
+                  "energy_mj": 16115.288526035049
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "clock_indices": [
+              5,
+              4
+            ],
+            "clocks_mhz": [
+              1380,
+              1200
+            ],
+            "time_ms": 36.93982993113878,
+            "energy_mj": 16115.288526035047,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.47256654200000003,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.23240541700000028,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 143,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 16,
+                  "energy_mj": 19897.805291137207
+                },
+                {
+                  "calls": 17,
+                  "energy_mj": 19311.805048014572
+                },
+                {
+                  "calls": 24,
+                  "energy_mj": 19038.985289774766
+                },
+                {
+                  "calls": 39,
+                  "energy_mj": 18880.517066836594
+                },
+                {
+                  "calls": 51,
+                  "energy_mj": 18401.152854515505
+                },
+                {
+                  "calls": 91,
+                  "energy_mj": 18369.186983427724
+                },
+                {
+                  "calls": 93,
+                  "energy_mj": 16795.073880095595
+                },
+                {
+                  "calls": 305,
+                  "energy_mj": 16365.158875688081
+                },
+                {
+                  "calls": 319,
+                  "energy_mj": 16115.288526035047
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.2400074590000001,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 139,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 19,
+                  "energy_mj": 19897.805291137207
+                },
+                {
+                  "calls": 22,
+                  "energy_mj": 19835.72322936963
+                },
+                {
+                  "calls": 23,
+                  "energy_mj": 19619.237031423516
+                },
+                {
+                  "calls": 26,
+                  "energy_mj": 19572.85711513721
+                },
+                {
+                  "calls": 28,
+                  "energy_mj": 19172.74438885502
+                },
+                {
+                  "calls": 34,
+                  "energy_mj": 18932.781136962865
+                },
+                {
+                  "calls": 41,
+                  "energy_mj": 18413.216771256244
+                },
+                {
+                  "calls": 60,
+                  "energy_mj": 17510.16223850658
+                },
+                {
+                  "calls": 72,
+                  "energy_mj": 16841.778998778536
+                },
+                {
+                  "calls": 106,
+                  "energy_mj": 16365.158875688081
+                },
+                {
+                  "calls": 107,
+                  "energy_mj": 16115.288526035047
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "clock_indices": [
+              4,
+              5
+            ],
+            "clocks_mhz": [
+              1200,
+              1380
+            ],
+            "time_ms": 36.93982993113878,
+            "energy_mj": 16115.288526035049,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.492052959,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.2425522080000002,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 119,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 17,
+                  "energy_mj": 19798.51290737353
+                },
+                {
+                  "calls": 23,
+                  "energy_mj": 19311.805048014572
+                },
+                {
+                  "calls": 28,
+                  "energy_mj": 18964.02169410939
+                },
+                {
+                  "calls": 37,
+                  "energy_mj": 18433.3175952446
+                },
+                {
+                  "calls": 56,
+                  "energy_mj": 16365.158875688085
+                },
+                {
+                  "calls": 75,
+                  "energy_mj": 16115.288526035049
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.24934995799999982,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 144,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 8,
+                  "energy_mj": 19798.51290737353
+                },
+                {
+                  "calls": 22,
+                  "energy_mj": 19197.50558405171
+                },
+                {
+                  "calls": 43,
+                  "energy_mj": 18304.56247485231
+                },
+                {
+                  "calls": 47,
+                  "energy_mj": 17732.034907513196
+                },
+                {
+                  "calls": 64,
+                  "energy_mj": 17258.135048471122
+                },
+                {
+                  "calls": 65,
+                  "energy_mj": 17255.41478442274
+                },
+                {
+                  "calls": 90,
+                  "energy_mj": 16808.907078449312
+                },
+                {
+                  "calls": 162,
+                  "energy_mj": 16379.854167494232
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slack_pct": 15,
+      "deadline_ms": 39.14539986315764,
+      "A_sequential": null,
+      "B_portfolio": null,
+      "C_joint": [
+        {
+          "seed": 0,
+          "selected": {
+            "family": "refined",
+            "cut": "single",
+            "assignment": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "clock_indices": [
+              4,
+              4
+            ],
+            "clocks_mhz": [
+              1200,
+              1200
+            ],
+            "time_ms": 38.86163621360609,
+            "energy_mj": 15133.172089091884,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.4707897919999997,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.23342679099999986,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 213,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 3,
+                  "energy_mj": 19561.899656911086
+                },
+                {
+                  "calls": 5,
+                  "energy_mj": 19311.805048014572
+                },
+                {
+                  "calls": 36,
+                  "energy_mj": 18433.3175952446
+                },
+                {
+                  "calls": 45,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 54,
+                  "energy_mj": 18179.15750505533
+                },
+                {
+                  "calls": 67,
+                  "energy_mj": 17258.135048471122
+                },
+                {
+                  "calls": 85,
+                  "energy_mj": 17201.330808648407
+                },
+                {
+                  "calls": 92,
+                  "energy_mj": 15133.17208909189
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.2372262909999998,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 221,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 6,
+                  "energy_mj": 20436.345342632798
+                },
+                {
+                  "calls": 7,
+                  "energy_mj": 19798.51290737353
+                },
+                {
+                  "calls": 8,
+                  "energy_mj": 19778.33398563869
+                },
+                {
+                  "calls": 29,
+                  "energy_mj": 19646.77583613668
+                },
+                {
+                  "calls": 37,
+                  "energy_mj": 19561.899656911086
+                },
+                {
+                  "calls": 38,
+                  "energy_mj": 19250.710814972266
+                },
+                {
+                  "calls": 41,
+                  "energy_mj": 19141.938116314584
+                },
+                {
+                  "calls": 56,
+                  "energy_mj": 19034.27648624467
+                },
+                {
+                  "calls": 61,
+                  "energy_mj": 18819.422833794284
+                },
+                {
+                  "calls": 83,
+                  "energy_mj": 18396.44405098541
+                },
+                {
+                  "calls": 126,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 143,
+                  "energy_mj": 16808.90707844931
+                },
+                {
+                  "calls": 160,
+                  "energy_mj": 16694.118634299397
+                },
+                {
+                  "calls": 169,
+                  "energy_mj": 15133.172089091884
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "clock_indices": [
+              4,
+              4
+            ],
+            "clocks_mhz": [
+              1200,
+              1200
+            ],
+            "time_ms": 38.86163621360609,
+            "energy_mj": 15133.172089091886,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.46746533300000026,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.2323113750000001,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 232,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 5,
+                  "energy_mj": 19798.51290737353
+                },
+                {
+                  "calls": 13,
+                  "energy_mj": 19406.61348885599
+                },
+                {
+                  "calls": 24,
+                  "energy_mj": 18964.02169410939
+                },
+                {
+                  "calls": 26,
+                  "energy_mj": 18433.3175952446
+                },
+                {
+                  "calls": 44,
+                  "energy_mj": 18398.572079539266
+                },
+                {
+                  "calls": 46,
+                  "energy_mj": 16365.158875688085
+                },
+                {
+                  "calls": 66,
+                  "energy_mj": 16115.288526035049
+                },
+                {
+                  "calls": 88,
+                  "energy_mj": 15133.172089091886
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.23500916699999985,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 247,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 4,
+                  "energy_mj": 19406.61348885599
+                },
+                {
+                  "calls": 22,
+                  "energy_mj": 19197.50558405171
+                },
+                {
+                  "calls": 26,
+                  "energy_mj": 18868.565742953324
+                },
+                {
+                  "calls": 28,
+                  "energy_mj": 18433.3175952446
+                },
+                {
+                  "calls": 40,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 41,
+                  "energy_mj": 16365.158875688085
+                },
+                {
+                  "calls": 61,
+                  "energy_mj": 16115.288526035049
+                },
+                {
+                  "calls": 81,
+                  "energy_mj": 15133.17208909189
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "selected": {
+            "family": "refined",
+            "cut": "merged",
+            "assignment": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "clock_indices": [
+              4,
+              4
+            ],
+            "clocks_mhz": [
+              1200,
+              1200
+            ],
+            "time_ms": 38.86163621360609,
+            "energy_mj": 15133.172089091884,
+            "origin": "refinement:seq"
+          },
+          "used_calls": 3000,
+          "elapsed_s": 0.46419566699999937,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.23025079199999965,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 225,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 7,
+                  "energy_mj": 20123.461083373535
+                },
+                {
+                  "calls": 8,
+                  "energy_mj": 19778.33398563869
+                },
+                {
+                  "calls": 24,
+                  "energy_mj": 19561.899656911086
+                },
+                {
+                  "calls": 31,
+                  "energy_mj": 19250.710814972266
+                },
+                {
+                  "calls": 45,
+                  "energy_mj": 19034.27648624467
+                },
+                {
+                  "calls": 81,
+                  "energy_mj": 18819.422833794284
+                },
+                {
+                  "calls": 91,
+                  "energy_mj": 18504.105681055324
+                },
+                {
+                  "calls": 101,
+                  "energy_mj": 18396.44405098541
+                },
+                {
+                  "calls": 130,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 142,
+                  "energy_mj": 17201.330808648403
+                },
+                {
+                  "calls": 143,
+                  "energy_mj": 16808.90707844931
+                },
+                {
+                  "calls": 163,
+                  "energy_mj": 16694.118634299397
+                },
+                {
+                  "calls": 165,
+                  "energy_mj": 15133.172089091884
+                }
+              ]
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 1500,
+              "elapsed_s": 0.2337983750000001,
+              "initial_starts": 2,
+              "start_feasible_count": 0,
+              "start_infeasible_count": 2,
+              "feasible_evaluated": 218,
+              "skip_reason": null,
+              "best_energy_checkpoints": [
+                {
+                  "calls": 3,
+                  "energy_mj": 19250.710814972266
+                },
+                {
+                  "calls": 42,
+                  "energy_mj": 19034.27648624467
+                },
+                {
+                  "calls": 57,
+                  "energy_mj": 18413.216771256244
+                },
+                {
+                  "calls": 72,
+                  "energy_mj": 18183.447245591567
+                },
+                {
+                  "calls": 84,
+                  "energy_mj": 17467.217995890416
+                },
+                {
+                  "calls": 95,
+                  "energy_mj": 17074.79426569132
+                },
+                {
+                  "calls": 112,
+                  "energy_mj": 16936.76516718922
+                },
+                {
+                  "calls": 114,
+                  "energy_mj": 16507.712256234143
+                },
+                {
+                  "calls": 123,
+                  "energy_mj": 16115.288526035047
+                },
+                {
+                  "calls": 133,
+                  "energy_mj": 15133.172089091884
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

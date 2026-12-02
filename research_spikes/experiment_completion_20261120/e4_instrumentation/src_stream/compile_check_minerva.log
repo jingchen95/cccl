@@ -1,0 +1,11 @@
+planned_gcn_stf_phaselog.cu(341): warning #177-D: function "<unnamed>::nvml_session::uuid" was declared but never referenced
+    const std::string& uuid(int device) const { return uuid_.at(device); }
+                       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+real	0m55.972s
+user	0m50.885s
+sys	0m2.971s
+rc=0

@@ -1,0 +1,44 @@
+verdict=SMOKE_ISSUES
+S1 ISSUE
+  - verify/G_energy: rc=134 elapsed=no residual_failure=False
+  - verify/PT_energy: rc=134 elapsed=no residual_failure=False
+  - verify/heft: rc=134 elapsed=no residual_failure=False
+  - timed/G_energy: rc=139 elapsed=yes residual_failure=False
+  - timed/PT_energy: rc=139 elapsed=yes residual_failure=False
+S2 PASS
+S3 ISSUE
+  - verify/R_e2dp: 1344 decision rows, expected 816
+  - verify/R_ed2p: 1344 decision rows, expected 816
+  - verify/R_edp: 1344 decision rows, expected 816
+  - verify/R_energy: 1344 decision rows, expected 816
+  - verify/R_time: 1344 decision rows, expected 816
+S4 ISSUE
+  - missing export
+S5 PASS
+DAG export vs paper DOT: missing export
+verify G_energy   rc=134 ELAPSED=None ms window=None E_B=None J E_A=None J residual_fail=False
+verify PT_energy  rc=134 ELAPSED=None ms window=None E_B=None J E_A=None J residual_fail=False
+verify R_e2dp     rc=0 ELAPSED=3051.38 ms window=OK E_B=1446.111 J E_A=1432.571 J residual_fail=False
+verify R_ed2p     rc=0 ELAPSED=3085.89 ms window=OK E_B=1453.680 J E_A=1433.159 J residual_fail=False
+verify R_edp      rc=0 ELAPSED=3066.73 ms window=OK E_B=1451.423 J E_A=1425.705 J residual_fail=False
+verify R_energy   rc=0 ELAPSED=2877.78 ms window=OK E_B=1376.512 J E_A=1385.564 J residual_fail=False
+verify R_time     rc=0 ELAPSED=3124.43 ms window=OK E_B=1473.131 J E_A=1462.058 J residual_fail=False
+verify heft       rc=134 ELAPSED=None ms window=None E_B=None J E_A=None J residual_fail=False
+timed  G_energy   rc=139 ELAPSED=3820.71 ms window=OK E_B=1386.725 J E_A=1380.658 J residual_fail=False
+timed  PT_energy  rc=139 ELAPSED=3849.66 ms window=OK E_B=1411.096 J E_A=1397.168 J residual_fail=False
+timed  R_edp      rc=0 ELAPSED=3079.12 ms window=OK E_B=1452.877 J E_A=1458.772 J residual_fail=False
+timed  R_energy   rc=0 ELAPSED=3108.98 ms window=OK E_B=1448.449 J E_A=1441.127 J residual_fail=False
+timed  heft       rc=0 ELAPSED=3623.01 ms window=OK E_B=1330.517 J E_A=1323.304 J residual_fail=False
+decisions verify/R_e2dp: rows=1344 cap_active=390 ready[min,med,max]=[1, 1.0, 22] zero_slack=986 rej_cap=27785 rej_slack=168619 at2520=1.000 chosen={2520: 1344}
+decisions verify/R_ed2p: rows=1344 cap_active=390 ready[min,med,max]=[1, 1.0, 22] zero_slack=986 rej_cap=27785 rej_slack=168619 at2520=1.000 chosen={2520: 1344}
+decisions verify/R_edp: rows=1344 cap_active=390 ready[min,med,max]=[1, 1.0, 22] zero_slack=986 rej_cap=27785 rej_slack=168619 at2520=1.000 chosen={2520: 1344}
+decisions verify/R_energy: rows=1344 cap_active=379 ready[min,med,max]=[1, 1.0, 26] zero_slack=986 rej_cap=26561 rej_slack=168619 at2520=0.913 chosen={2415: 92, 2475: 25, 2520: 1227}
+decisions verify/R_time: rows=1344 cap_active=390 ready[min,med,max]=[1, 1.0, 22] zero_slack=986 rej_cap=27785 rej_slack=168619 at2520=1.000 chosen={2520: 1344}
+decisions timed/R_edp: rows=816 cap_active=719 ready[min,med,max]=[1, 11.0, 39] zero_slack=228 rej_cap=54599 rej_slack=61789 at2520=1.000 chosen={2520: 816}
+decisions timed/R_energy: rows=816 cap_active=713 ready[min,med,max]=[1, 11.0, 39] zero_slack=228 rej_cap=54242 rej_slack=61789 at2520=0.947 chosen={2415: 36, 2475: 6, 2490: 1, 2520: 773}
+oracle verify/G_energy: {'schedule_csv': 'missing'}
+oracle verify/PT_energy: {'schedule_csv': 'missing'}
+oracle timed/G_energy: {'schedule_csv': 'missing'}
+oracle timed/PT_energy: {'schedule_csv': 'missing'}
+ours verify: {'rc': '0', 'status': 'PASS', 'stamped_windows': 2, 'makespan_ms': 3157.507888, 'window_status': 'OK', 'energy_B_j': '1488.5186146850588', 'energy_A_j': '1503.802', 'native_counter_j': 1503.802}
+ours timed: {'rc': '0', 'status': 'PASS', 'stamped_windows': 2, 'makespan_ms': 3062.106455, 'window_status': 'OK', 'energy_B_j': '1451.3884590148928', 'energy_A_j': '1467.2030784301758', 'native_counter_j': 1467.76}

@@ -1,0 +1,47 @@
+{
+ "repository": "/Users/chjing/Documents/cccl",
+ "git_head": "445a52eb12e274d01ad71aafdeefcf73a2e97f4b",
+ "clean_tree_required": false,
+ "layout": {
+  "src/planned_cholesky.cu": "/Users/chjing/Documents/cccl/research_spikes/cholesky_phase3b/src/planned_cholesky.cu",
+  "local_include": "/Users/chjing/Documents/cccl/research_spikes/cudastf_region_planner/test",
+  "cccl/cudax/include": "/Users/chjing/Documents/cccl/cudax/include",
+  "cccl/libcudacxx/include": "/Users/chjing/Documents/cccl/libcudacxx/include",
+  "cccl/cub/cub": "/Users/chjing/Documents/cccl/cub/cub",
+  "cccl/thrust/thrust": "/Users/chjing/Documents/cccl/thrust/thrust"
+ },
+ "working_tree_differences_in_snapshot_origins": {
+  "cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh": {
+   "git_status": "M",
+   "head_blob_sha256": "04376f1688d7868336702013f585f6946058932a6353d491e4ccd6ae0738188b",
+   "working_sha256": "e8021ad2b554c3450fe9ef35789b9c1be4f0e77d9c6f252c49f8d64976aa62b8",
+   "diff": {
+    "path": "provenance/diffs/cudax__include__cuda__experimental____stf__graph__planned_graph_ctx.cuh.diff",
+    "sha256": "98f8d64893a163642db6e1013d63517d7f940ff9af1d45f676f5578897e64404"
+   }
+  },
+  "research_spikes/cholesky_phase3b/src/planned_cholesky.cu": {
+   "git_status": "M",
+   "head_blob_sha256": "b106f45f87c4377275672866a40f2256c2aa681e8758930f7185ffd23cdb61db",
+   "working_sha256": "1984182719a93cde803f858841f8d1d924e29d855eb60c5c999a5f11d0fa552a",
+   "diff": {
+    "path": "provenance/diffs/research_spikes__cholesky_phase3b__src__planned_cholesky.cu.diff",
+    "sha256": "42cae4647106217787e4963c55e1b352235878225f445bc5066c6b09fe4f8618"
+   }
+  },
+  "research_spikes/cudastf_region_planner/test/nvml_clock_controller.cuh": {
+   "git_status": "M",
+   "head_blob_sha256": "30b1a3cecd050de6c672f5b6f878c3d1bbd05c6eb3db5baf37c4c5115b5b6fa6",
+   "working_sha256": "31906bc2f1653055d3f6bc60e483139491f4a5932214ac89fa249c1e53b9c9be",
+   "diff": {
+    "path": "provenance/diffs/research_spikes__cudastf_region_planner__test__nvml_clock_controller.cuh.diff",
+    "sha256": "31d39daf04bc7873a375e28ead327ef773d75c0d70e58ae3ed69ec6b48f7d359"
+   }
+  },
+  "research_spikes/cudastf_region_planner/test/early_publish_completion_validation.cu": {
+   "git_status": "??"
+  }
+ },
+ "snapshot_identity_sha256": "220cac43d0bbf55bdf871308ebfaa47311309b786d4b694e253a3b28bd8a9aef",
+ "note": "identity is the copied bytes; git HEAD and diffs are provenance only"
+}

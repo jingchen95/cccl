@@ -1,0 +1,126 @@
+--- ../blackwell_cholesky_20261112_cpu/tools/campaign.py	2026-11-12 15:49:01
++++ tools/campaign.py	2026-11-12 21:06:17
+@@ -3,15 +3,22 @@
+ tool of this directory so that generation, admission, calibration, freeze, analysis and the runner agree on one declaration.
+ Changing a value here is a new protocol revision, not a tuning step. The transport is bound end to end: the runner passes
+ --transport staged and writes transport=staged; every summary must say STAGED_D2H_H2D; the freeze records it and the analyser
+-rejects anything else (the shared freeze_qr/analyze_qr hard-code DIRECT_P2P_SRC_STREAM)."""
++rejects anything else (the shared freeze_qr/analyze_qr hard-code DIRECT_P2P_SRC_STREAM).
++v2 (2026-11-12, Codex review of v1): every cost file platforms.blackwell reads is bound (cost_input_hashes), together with
++the platform's derived values (platform_fingerprint); BW_CPU_TREE selects the CPU tree (on the node: the shipped
++research_spikes copy), whose simulator / cost / input hashes the generation records and the snapshot gate compare."""
+ import hashlib
+ import json
+ import math
++import os
+ import sys
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+-SPIKES = HERE.parent.parent  # research_spikes (read-only shared simulator, inputs and profiles)
++STUDY = HERE.parent
++VERSION = "v2"
++# research_spikes holding the shared simulator, inputs and profiles (read only); default: the tree around this directory
++SPIKES = Path(os.environ["BW_CPU_TREE"]).resolve() if os.environ.get("BW_CPU_TREE") else HERE.parent.parent
+ SIM = SPIKES / "region_scheduler_sim"
+ if str(SIM) not in sys.path:
+     sys.path.insert(0, str(SIM))
+@@ -25,6 +32,7 @@
+ TASKS = 816
+ KS = (1, 2)
+ FAMILIES = ("heft", "own")  # HEFT main family, owner-balanced control family
++CONTROL_FAMILY = "ctl"  # v2: per-cut clock controls generated after calibration, before materialization (gen_controls.py)
+ CALIBRATION_FAMILY = "heft1"
+ CALIBRATION_PLAN = "heft1_k2_fmax"
+ REFERENCE = "heft_k2_fmax"
+@@ -43,6 +51,14 @@
+ MEMORY = {"margin_gib": 2.0, "workspace_mib": 128.0, "region_buffers": True}  # the declared estimator of the L40S chain
+ PROFILE_DIR = SPIKES / "cholesky_phase3b" / "extended" / "profiles_granite_tile4096_full_6981528"
+ TRANSFER_DIR = SPIKES / "operator_curves_g5k" / "results" / "nancy" / "transfers_6981700" / "p2p"
++SHAPES_DIR = SPIKES / "gnn_shape_headroom" / "results" / "nancy" / "shapes_6981635" / "workers"
++OPS_DIR = SPIKES / "operator_curves_g5k" / "results" / "nancy" / "ops_6981636"
++# every file platforms.blackwell() reads (directory globs as the loaders apply them): GCN shape / operator workers (the grid
++# comes from spmm_n2m_d64_f512), idle power at default and locked clocks, staged transfers, and every granite Cholesky
++# profile directory (load_cholesky_profiles scans them all and keeps the newest job per tile and variant)
++COST_INPUT_GLOBS = ((SHAPES_DIR, "*.csv"), (OPS_DIR / "workers", "*.csv"), (OPS_DIR, "idle_default_clocks.csv"),
++                    (OPS_DIR, "idle_locked_max.csv"), (TRANSFER_DIR, "staged_*.csv"),
++                    (SPIKES / "cholesky_phase3b" / "extended", "profiles_granite_tile*/task_frequency_summary.csv"))
+ SIM_SOURCES = ("model.py", "simulator.py", "policies.py", "platforms.py", "workloads.py", "executor_structure.py")
+ 
+ # per-step replay identity the runner must declare (summary.txt and raw_runs.csv)
+@@ -91,13 +107,62 @@
+ 
+ 
+ def cost_input_hashes():
+-    """Every cost file the Blackwell platform object reads for this campaign: the 4096 Cholesky profile and the staged transfers."""
+-    out = {str((PROFILE_DIR / "task_frequency_summary.csv").relative_to(SPIKES)): sha(PROFILE_DIR / "task_frequency_summary.csv")}
+-    for f in sorted(TRANSFER_DIR.glob("staged_*.csv")):
+-        out[str(f.relative_to(SPIKES))] = sha(f)
++    """Every cost file the Blackwell platform object reads (COST_INPUT_GLOBS); a missing group is recorded as missing."""
++    out = {}
++    for d, pattern in COST_INPUT_GLOBS:
++        files = sorted(d.glob(pattern))
++        if not files:
++            out[f"{d.relative_to(SPIKES)}/{pattern}"] = "MISSING"
++        for f in files:
++            out[str(f.relative_to(SPIKES))] = sha(f)
+     return out
+ 
+ 
++def platform_fingerprint(p):
++    """Values derived from the cost files that the selection depends on (a changed file shows up here even if a loader
++    change hid it from the hashes): idle / switch / launch constants, the transfer fit and every curve point."""
++    curves = {k: sorted((f, list(v)) for f, v in c.points.items()) for k, c in sorted(p.curves.items())}
++    return {"grid": list(p.grid), "idle_default_w": p.idle_default_w, "idle_locked_w": p.idle_locked_w, "switch_ms": p.switch_ms,
++            "switch_mj": p.switch_mj, "launch_ms": p.launch_ms, "task_overhead_ms": p.task_overhead_ms,
++            "transfer": [p.transfer.latency_ms, p.transfer.gb_per_s, p.transfer.mj_per_gb, p.transfer.source],
++            "curves_sha256": hashlib.sha256(json.dumps(curves, sort_keys=True).encode()).hexdigest()}
++
++
++def tree_identity(p=None):
++    """The CPU-tree identity a generation record carries and every later step re-derives (STOP on any difference)."""
++    p = p or platform()
++    return {"simulator_sha256": sim_source_hashes(), "cost_inputs_sha256": cost_input_hashes(), "input_sha256": input_hashes(),
++            "platform_fingerprint": platform_fingerprint(p)}
++
++
++def tree_differences(record, p=None):
++    now = tree_identity(p)
++    return [k for k in now if record.get(k) != now[k]]
++
++
++def cut_fingerprint(plan_csv):
++    """Placement / order / region membership of an executor plan without its clocks: (task, symbol, region, gpu) rows.
++    Per-GPU launch order is the region-id order in planned_cholesky, so equal fingerprints mean the same tasks, regions,
++    lanes and order; only frequencies may differ."""
++    import csv
++    rows = sorted((int(r["task_id"]), r["symbol"], int(r["region_id"]), int(r["gpu"])) for r in csv.DictReader(open(plan_csv)))
++    return hashlib.sha256(json.dumps(rows).encode()).hexdigest()
++
++
++def clock_pattern(plan_csv):
++    """'uniform' (one clock), 'static' (one clock per GPU), 'island' (otherwise), 'unlocked' (clock 0 anywhere)."""
++    import csv
++    by_gpu = {}
++    for r in csv.DictReader(open(plan_csv)):
++        by_gpu.setdefault(int(r["gpu"]), set()).add(int(r["frequency_mhz"]))
++    allc = set().union(*by_gpu.values())
++    if 0 in allc:
++        return "unlocked"
++    if len(allc) == 1:
++        return "uniform"
++    return "static" if all(len(v) == 1 for v in by_gpu.values()) else "island"
++
++
+ def input_hashes():
+     d = SPIKES / "cost_calibration" / "inputs" / INPUT
+     return {f.name: sha(f) for f in sorted(d.glob("*.csv"))}
+@@ -131,7 +196,7 @@
+             "ks": list(KS), "families": list(FAMILIES), "calibration_plan": CALIBRATION_PLAN, "reference": REFERENCE, "f_max": F_MAX,
+             "grid": list(GRID), "slacks": list(SLACKS), "margin": MARGIN, "tolerance": TOLERANCE, "blocks": BLOCKS,
+             "transport": TRANSPORT, "transport_summary": TRANSPORT_SUMMARY, "switch_mode": SWITCH_MODE, "capture": CAPTURE,
+-            "publish": PUBLISH, "memory_estimator": MEMORY}
++            "publish": PUBLISH, "memory_estimator": MEMORY, "version": VERSION}
+ 
+ 
+ def dump(path, doc):

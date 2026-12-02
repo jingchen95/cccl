@@ -1,0 +1,10 @@
+step,exit_code,utc
+snapshot,0,2026-12-02T08:49:05Z
+admission,0,2026-12-02T08:49:05Z
+reference,0,2026-12-02T08:50:47Z
+calibration,0,2026-12-02T08:54:19Z
+controls,0,2026-12-02T08:54:27Z
+materialize,0,2026-12-02T09:34:20Z
+freeze,0,2026-12-02T09:34:23Z
+timing,0,2026-12-02T10:29:04Z
+analysis,0,2026-12-02T10:29:05Z

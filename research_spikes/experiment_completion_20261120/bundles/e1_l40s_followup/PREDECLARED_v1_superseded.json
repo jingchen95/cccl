@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "stage": "prospective_formal (declared before any timing); the selections themselves are retrospective re-scores of the frozen 281794 pool",
+ "question": "E1 on L40S Cholesky 16x16x4096: the logical-structure model (L_cal) and the executor-feedback model (F_cal) select different plans at 5/10/15% from the same frozen pool with identical calibration. F_cal's picks were timed in 281794 (5/10% late, 15% strict); L_cal's picks were never timed. This job times both sets against a NEW paired reference in the same blocks.",
+ "source_campaign": {
+  "job": "Slurm 281794",
+  "frozen_predictions_sha256": "see cholesky_l40s_chain_20261102/results/chain_281794/freeze/frozen.sha256",
+  "binary_sha256": "392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e"
+ },
+ "selections": {
+  "L_cal": {
+   "5": "heft_k4_uniform_s5",
+   "10": "heft_k4_uniform_s10",
+   "15": "heft_k4_uniform_s10"
+  },
+  "F_cal": {
+   "5": "own_k4_dp_s10",
+   "10": "own_k4_dp_s15",
+   "15": "own_k4_dp_s15"
+  }
+ },
+ "reference": "heft_k4_fmax",
+ "timed_plans": [
+  "heft_k4_fmax",
+  "heft_k4_uniform_s5",
+  "heft_k4_uniform_s10",
+  "own_k4_dp_s10",
+  "own_k4_dp_s15"
+ ],
+ "plan_sha256": {
+  "heft_k4_fmax": "9b46b81d85732744bc2a7f413c4f80ccbabda63475a1e7b32545e3672bb4eb8e",
+  "heft_k4_uniform_s5": "bc9775b55931f2e9fba35afcf12253acfe0bc14290863d9ab38d0a6232157d15",
+  "heft_k4_uniform_s10": "fe381e91af84726072935d6a24e854ce187498db010ddb933582a18e7fee0d15",
+  "own_k4_dp_s10": "5ea45f7b8ae13da5e63ef974e90e32ba17cdff59053a8c84af93e19a2fdeea4b",
+  "own_k4_dp_s15": "fd681796d448366e7a95eb9b526f094f2b21925c73c355ecef04a8e636e01184"
+ },
+ "protocol": {
+  "blocks": 5,
+  "per_block": "one run_chol_minerva.sh invocation over the 5 plans, order shuf with SHUF_SEED=block, 1 warm-up + 1 measured replay, drain, locked clocks per plan, direct_src, inline capture, device-resident input",
+  "verify_first": "one VERIFY=1 pass of all 5 plans (2 measured replays) before block 1; any verification failure stops the job"
+ },
+ "analysis": {
+  "script": "analyze_e1_l40s.py",
+  "deadline": "(1+s) x median measured T(heft_k4_fmax) over the same 5 blocks",
+  "strict": "median T <= deadline before rounding",
+  "saving": "100(1-E/E_ref), strict only",
+  "regret": "vs best measured strict among the 5 timed plans (finite timed pool)",
+  "paired": "all 3125 block-index resamples; statistic median(T_p) - (1+s) median(T_ref) on resampled blocks",
+  "tolerance": "1% reported separately, never feasibility"
+ },
+ "stop_rule": "complete the 5 blocks, analyse, report whichever variant wins, including both late; no extra blocks, no new plans",
+ "known_caveats": [
+  "the heft-family plans (incl. the reference) fail the copy-source check (115/595 regions differ in source GPU, totals identical); the L40S transfer model prices all pairs equally, so their predictions are unaffected in price, but ordering/contention effects are not modelled",
+  "a new reference is timed: the 281794 reference is not reused"
+ ]
+}

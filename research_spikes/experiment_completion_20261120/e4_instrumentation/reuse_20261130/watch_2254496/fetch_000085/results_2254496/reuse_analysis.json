@@ -1,0 +1,2376 @@
+{
+  "status": "REUSE_MEASUREMENTS_COMPLETE",
+  "groups": [
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "measured_replays_per_process": 1,
+      "blocks": 2,
+      "legacy_time_ms": 13145.0637525,
+      "legacy_gpu_energy_j": 17098.1835,
+      "process_wall_ms": 29769.6684925,
+      "wall_time_outside_phase_edges_ms": 1825.5923094999998,
+      "setup": {
+        "time_ms": 955.5535485,
+        "gpu_energy_counter_j": 387.7785
+      },
+      "warmup": {
+        "time_ms": 13573.8951835,
+        "gpu_energy_counter_j": 17036.220500000003
+      },
+      "recurring": {
+        "time_ms": 13361.603899,
+        "gpu_energy_counter_j": 17236.281499999997
+      },
+      "recurring_total": {
+        "time_ms": 13361.603899,
+        "gpu_energy_counter_j": 17236.281499999997
+      },
+      "recorded_cleanup": {
+        "time_ms": 53.023552,
+        "gpu_energy_counter_j": 49.367
+      },
+      "recorded_total_gpu_energy_counter_j": 34709.64750000001
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "measured_replays_per_process": 10,
+      "blocks": 2,
+      "legacy_time_ms": 13167.9089432,
+      "legacy_gpu_energy_j": 17304.9401,
+      "process_wall_ms": 150774.36266,
+      "wall_time_outside_phase_edges_ms": 1809.0122990000236,
+      "setup": {
+        "time_ms": 978.8305605,
+        "gpu_energy_counter_j": 403.1115
+      },
+      "warmup": {
+        "time_ms": 13683.21095,
+        "gpu_energy_counter_j": 17496.449500000002
+      },
+      "recurring": {
+        "time_ms": 13420.47703815,
+        "gpu_energy_counter_j": 17453.67155
+      },
+      "recurring_total": {
+        "time_ms": 134204.7703815,
+        "gpu_energy_counter_j": 174536.7155
+      },
+      "recorded_cleanup": {
+        "time_ms": 98.538469,
+        "gpu_energy_counter_j": 68.5775
+      },
+      "recorded_total_gpu_energy_counter_j": 192504.854
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "measured_replays_per_process": 1,
+      "blocks": 2,
+      "legacy_time_ms": 13918.5396795,
+      "legacy_gpu_energy_j": 12118.478500000001,
+      "process_wall_ms": 31317.690664,
+      "wall_time_outside_phase_edges_ms": 1733.4514025000008,
+      "setup": {
+        "time_ms": 1021.2074480000001,
+        "gpu_energy_counter_j": 414.2545
+      },
+      "warmup": {
+        "time_ms": 14389.6130805,
+        "gpu_energy_counter_j": 12221.6675
+      },
+      "recurring": {
+        "time_ms": 14112.071146499999,
+        "gpu_energy_counter_j": 12182.786
+      },
+      "recurring_total": {
+        "time_ms": 14112.071146499999,
+        "gpu_energy_counter_j": 12182.786
+      },
+      "recorded_cleanup": {
+        "time_ms": 61.3475865,
+        "gpu_energy_counter_j": 33.729
+      },
+      "recorded_total_gpu_energy_counter_j": 24852.436999999998
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "measured_replays_per_process": 10,
+      "blocks": 2,
+      "legacy_time_ms": 13921.51142345,
+      "legacy_gpu_energy_j": 12201.38235,
+      "process_wall_ms": 158286.436556,
+      "wall_time_outside_phase_edges_ms": 1740.3937854999967,
+      "setup": {
+        "time_ms": 984.65221,
+        "gpu_energy_counter_j": 386.61249999999995
+      },
+      "warmup": {
+        "time_ms": 14418.203751000001,
+        "gpu_energy_counter_j": 12240.382000000001
+      },
+      "recurring": {
+        "time_ms": 14108.816380149998,
+        "gpu_energy_counter_j": 12277.39225
+      },
+      "recurring_total": {
+        "time_ms": 141088.1638015,
+        "gpu_energy_counter_j": 122773.9225
+      },
+      "recorded_cleanup": {
+        "time_ms": 55.023008000000004,
+        "gpu_energy_counter_j": 21.3975
+      },
+      "recorded_total_gpu_energy_counter_j": 135422.3145
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "measured_replays_per_process": 1,
+      "blocks": 2,
+      "legacy_time_ms": 7084.4942495,
+      "legacy_gpu_energy_j": 6794.7695,
+      "process_wall_ms": 39336.2952445,
+      "wall_time_outside_phase_edges_ms": 5447.528717999998,
+      "setup": {
+        "time_ms": 19483.445925,
+        "gpu_energy_counter_j": 6509.266
+      },
+      "warmup": {
+        "time_ms": 7164.9107,
+        "gpu_energy_counter_j": 6776.178
+      },
+      "recurring": {
+        "time_ms": 7156.9423959999995,
+        "gpu_energy_counter_j": 6825.7985
+      },
+      "recurring_total": {
+        "time_ms": 7156.9423959999995,
+        "gpu_energy_counter_j": 6825.7985
+      },
+      "recorded_cleanup": {
+        "time_ms": 83.4675055,
+        "gpu_energy_counter_j": 25.3465
+      },
+      "recorded_total_gpu_energy_counter_j": 20136.589
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "measured_replays_per_process": 10,
+      "blocks": 2,
+      "legacy_time_ms": 7083.8327569,
+      "legacy_gpu_energy_j": 6861.9511999999995,
+      "process_wall_ms": 103946.825347,
+      "wall_time_outside_phase_edges_ms": 5436.421171000002,
+      "setup": {
+        "time_ms": 19522.581424999997,
+        "gpu_energy_counter_j": 6591.778
+      },
+      "warmup": {
+        "time_ms": 7181.729482,
+        "gpu_energy_counter_j": 6832.259
+      },
+      "recurring": {
+        "time_ms": 7175.0405866,
+        "gpu_energy_counter_j": 6895.2947
+      },
+      "recurring_total": {
+        "time_ms": 71750.405866,
+        "gpu_energy_counter_j": 68952.947
+      },
+      "recorded_cleanup": {
+        "time_ms": 55.687403,
+        "gpu_energy_counter_j": 33.0975
+      },
+      "recorded_total_gpu_energy_counter_j": 82410.0815
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "measured_replays_per_process": 1,
+      "blocks": 2,
+      "legacy_time_ms": 6500.3523375,
+      "legacy_gpu_energy_j": 8515.596,
+      "process_wall_ms": 38233.722315000006,
+      "wall_time_outside_phase_edges_ms": 5409.363585000003,
+      "setup": {
+        "time_ms": 19526.098886,
+        "gpu_energy_counter_j": 6533.880499999999
+      },
+      "warmup": {
+        "time_ms": 6626.6034005,
+        "gpu_energy_counter_j": 8471.071
+      },
+      "recurring": {
+        "time_ms": 6575.7215755,
+        "gpu_energy_counter_j": 8547.679
+      },
+      "recurring_total": {
+        "time_ms": 6575.7215755,
+        "gpu_energy_counter_j": 8547.679
+      },
+      "recorded_cleanup": {
+        "time_ms": 95.934868,
+        "gpu_energy_counter_j": 65.0
+      },
+      "recorded_total_gpu_energy_counter_j": 23617.6305
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "measured_replays_per_process": 10,
+      "blocks": 2,
+      "legacy_time_ms": 6502.79677135,
+      "legacy_gpu_energy_j": 8512.1835,
+      "process_wall_ms": 97947.06986399999,
+      "wall_time_outside_phase_edges_ms": 5381.848112,
+      "setup": {
+        "time_ms": 19567.744940999997,
+        "gpu_energy_counter_j": 6589.422500000001
+      },
+      "warmup": {
+        "time_ms": 6583.1308389999995,
+        "gpu_energy_counter_j": 8464.791000000001
+      },
+      "recurring": {
+        "time_ms": 6628.85240955,
+        "gpu_energy_counter_j": 8569.8259
+      },
+      "recurring_total": {
+        "time_ms": 66288.5240955,
+        "gpu_energy_counter_j": 85698.25899999999
+      },
+      "recorded_cleanup": {
+        "time_ms": 125.8218765,
+        "gpu_energy_counter_j": 62.6005
+      },
+      "recorded_total_gpu_energy_counter_j": 100815.073
+    }
+  ],
+  "limits": "Allocated-GPU counter energy on logged phase boundaries only. CPU and offline energy, process launch and teardown energy, and full-system break-even are outside this measurement. Individual short-phase energy is diagnostic. Independent observations are paired process blocks.",
+  "invocations": [
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "cycle": "verify",
+      "phase_log": false,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1410.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_verify_heft_k4_uniform_1410_off",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--verify"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:30:21.902913+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 56868.757963,
+      "legacy_time_ms": 6722.628467,
+      "legacy_gpu_energy_j": 8184.229
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "cycle": "verify",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1410.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_verify_heft_k4_uniform_1410_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--verify",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:31:20.365007+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 55767.200301,
+      "legacy_time_ms": 6718.565091,
+      "legacy_gpu_energy_j": 8208.766,
+      "phases": {
+        "setup": {
+          "time_ms": 32508.911819,
+          "gpu_energy_counter_j": 10011.473
+        },
+        "warmup": {
+          "time_ms": 8094.767685,
+          "gpu_energy_counter_j": 8552.16
+        },
+        "recurring": {
+          "time_ms": 8064.9815579999995,
+          "gpu_energy_counter_j": 8833.336
+        },
+        "recurring_total": {
+          "time_ms": 8064.9815579999995,
+          "gpu_energy_counter_j": 8833.336
+        },
+        "recorded_cleanup": {
+          "time_ms": 79.281159,
+          "gpu_energy_counter_j": 23.793
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 1067.528665,
+          "window": 6784.34754,
+          "drain_after_window": 9.356938,
+          "bookkeeping_and_verification_after_window": 203.748415
+        },
+        "recurring_extra_ms": 1346.416466999999,
+        "recorded_total_ms": 48747.942221,
+        "recorded_total_gpu_energy_counter_j": 27420.762
+      },
+      "wall_time_outside_phase_edges_ms": 7019.25808
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "cycle": "verify",
+      "phase_log": false,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1260.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_verify_heft_k4_uniform_1260_off",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--verify"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:32:16.825740+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 56668.122844,
+      "legacy_time_ms": 7320.814833,
+      "legacy_gpu_energy_j": 6652.385
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "cycle": "verify",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1260.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_verify_heft_k4_uniform_1260_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--verify",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:33:14.163346+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 57320.62849,
+      "legacy_time_ms": 7323.70552,
+      "legacy_gpu_energy_j": 6719.439,
+      "phases": {
+        "setup": {
+          "time_ms": 32127.988672,
+          "gpu_energy_counter_j": 10031.996
+        },
+        "warmup": {
+          "time_ms": 8657.684417,
+          "gpu_energy_counter_j": 7078.197
+        },
+        "recurring": {
+          "time_ms": 8726.744725999999,
+          "gpu_energy_counter_j": 7230.714
+        },
+        "recurring_total": {
+          "time_ms": 8726.744725999999,
+          "gpu_energy_counter_j": 7230.714
+        },
+        "recorded_cleanup": {
+          "time_ms": 53.312548,
+          "gpu_energy_counter_j": 9.581
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 1139.137951,
+          "window": 7371.191953,
+          "drain_after_window": 9.391923,
+          "bookkeeping_and_verification_after_window": 207.022899
+        },
+        "recurring_extra_ms": 1403.0392059999986,
+        "recorded_total_ms": 49565.730363,
+        "recorded_total_gpu_energy_counter_j": 24350.487999999998
+      },
+      "wall_time_outside_phase_edges_ms": 7754.898127
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "cycle": "verify",
+      "phase_log": false,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/default_k4.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_verify_default_k4_off",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--checksum"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:34:12.203026+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 29969.059185,
+      "legacy_time_ms": 13201.926073,
+      "legacy_gpu_energy_j": 16719.75
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "cycle": "verify",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/default_k4.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_verify_default_k4_on",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--checksum",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:34:42.851669+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 29860.425408,
+      "legacy_time_ms": 13203.422838,
+      "legacy_gpu_energy_j": 16752.605,
+      "phases": {
+        "setup": {
+          "time_ms": 873.497781,
+          "gpu_energy_counter_j": 411.185
+        },
+        "warmup": {
+          "time_ms": 13687.424885,
+          "gpu_energy_counter_j": 16894.514
+        },
+        "recurring": {
+          "time_ms": 13389.179623999999,
+          "gpu_energy_counter_j": 16857.98
+        },
+        "recurring_total": {
+          "time_ms": 13389.179623999999,
+          "gpu_energy_counter_j": 16857.98
+        },
+        "recorded_cleanup": {
+          "time_ms": 47.291368,
+          "gpu_energy_counter_j": 42.326
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 136.202725,
+          "checksum_reset_context_and_registration": 9.692064,
+          "window": 13233.32938,
+          "post_window_readback": 9.955455
+        },
+        "recurring_extra_ms": 185.7567859999981,
+        "recorded_total_ms": 27997.393658,
+        "recorded_total_gpu_energy_counter_j": 34206.005
+      },
+      "wall_time_outside_phase_edges_ms": 1863.0317499999983
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "cycle": "verify",
+      "phase_log": false,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1140.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_verify_heft_k4_uniform_1140_off",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--checksum"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:35:13.399716+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 31061.96633,
+      "legacy_time_ms": 13978.615074,
+      "legacy_gpu_energy_j": 12060.964
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "cycle": "verify",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1140.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_verify_heft_k4_uniform_1140_on",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--checksum",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:35:45.134382+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 31221.406166,
+      "legacy_time_ms": 13977.989887,
+      "legacy_gpu_energy_j": 12191.591,
+      "phases": {
+        "setup": {
+          "time_ms": 818.359184,
+          "gpu_energy_counter_j": 394.18
+        },
+        "warmup": {
+          "time_ms": 14502.510809000001,
+          "gpu_energy_counter_j": 12300.272
+        },
+        "recurring": {
+          "time_ms": 14169.758006,
+          "gpu_energy_counter_j": 12259.166000000001
+        },
+        "recurring_total": {
+          "time_ms": 14169.758006,
+          "gpu_energy_counter_j": 12259.166000000001
+        },
+        "recorded_cleanup": {
+          "time_ms": 61.332802,
+          "gpu_energy_counter_j": 21.708
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 134.013107,
+          "checksum_reset_context_and_registration": 11.722064,
+          "window": 14013.934712,
+          "post_window_readback": 10.088123
+        },
+        "recurring_extra_ms": 191.7681190000003,
+        "recorded_total_ms": 29551.960801,
+        "recorded_total_gpu_energy_counter_j": 24975.326
+      },
+      "wall_time_outside_phase_edges_ms": 1669.4453649999996
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "cycle": "reuse1_1",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1410.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse1_1_heft_k4_uniform_1410_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:36:17.138805+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 38281.548385,
+      "legacy_time_ms": 6499.174535,
+      "legacy_gpu_energy_j": 8511.087,
+      "phases": {
+        "setup": {
+          "time_ms": 19498.541011999998,
+          "gpu_energy_counter_j": 6608.847
+        },
+        "warmup": {
+          "time_ms": 6682.748456,
+          "gpu_energy_counter_j": 8511.143
+        },
+        "recurring": {
+          "time_ms": 6577.52167,
+          "gpu_energy_counter_j": 8550.721
+        },
+        "recurring_total": {
+          "time_ms": 6577.52167,
+          "gpu_energy_counter_j": 8550.721
+        },
+        "recorded_cleanup": {
+          "time_ms": 135.889751,
+          "gpu_energy_counter_j": 78.922
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 20.675459,
+          "window": 6537.091091,
+          "drain_after_window": 10.669508,
+          "bookkeeping_and_verification_after_window": 9.085612
+        },
+        "recurring_extra_ms": 78.34713499999998,
+        "recorded_total_ms": 32894.700889,
+        "recorded_total_gpu_energy_counter_j": 23749.632999999998
+      },
+      "wall_time_outside_phase_edges_ms": 5386.847496000002
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "cycle": "reuse1_1",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1260.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse1_1_heft_k4_uniform_1260_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:36:56.139153+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 39636.60838,
+      "legacy_time_ms": 7084.256707,
+      "legacy_gpu_energy_j": 6792.542,
+      "phases": {
+        "setup": {
+          "time_ms": 19672.641399,
+          "gpu_energy_counter_j": 6437.3859999999995
+        },
+        "warmup": {
+          "time_ms": 7164.936486,
+          "gpu_energy_counter_j": 6766.051
+        },
+        "recurring": {
+          "time_ms": 7155.4704759999995,
+          "gpu_energy_counter_j": 6817.375999999999
+        },
+        "recurring_total": {
+          "time_ms": 7155.4704759999995,
+          "gpu_energy_counter_j": 6817.375999999999
+        },
+        "recorded_cleanup": {
+          "time_ms": 45.770658,
+          "gpu_energy_counter_j": 9.498
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 17.2585,
+          "window": 7117.010745,
+          "drain_after_window": 9.473747,
+          "bookkeeping_and_verification_after_window": 11.727484
+        },
+        "recurring_extra_ms": 71.21376899999996,
+        "recorded_total_ms": 34038.819019,
+        "recorded_total_gpu_energy_counter_j": 20030.310999999998
+      },
+      "wall_time_outside_phase_edges_ms": 5597.789360999996
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "cycle": "reuse1_1",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/default_k4.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse1_1_default_k4_on",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:37:36.448145+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 29869.896532,
+      "legacy_time_ms": 13144.23861,
+      "legacy_gpu_energy_j": 17089.81,
+      "phases": {
+        "setup": {
+          "time_ms": 984.324532,
+          "gpu_energy_counter_j": 324.58500000000004
+        },
+        "warmup": {
+          "time_ms": 13574.512551999998,
+          "gpu_energy_counter_j": 16877.734
+        },
+        "recurring": {
+          "time_ms": 13385.793935,
+          "gpu_energy_counter_j": 17213.46
+        },
+        "recurring_total": {
+          "time_ms": 13385.793935,
+          "gpu_energy_counter_j": 17213.46
+        },
+        "recorded_cleanup": {
+          "time_ms": 60.250832,
+          "gpu_energy_counter_j": 73.047
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 137.447138,
+          "checksum_reset_context_and_registration": 10.439369,
+          "window": 13223.435521,
+          "post_window_readback": 14.471907
+        },
+        "recurring_extra_ms": 241.55532499999936,
+        "recorded_total_ms": 28004.881851,
+        "recorded_total_gpu_energy_counter_j": 34488.826
+      },
+      "wall_time_outside_phase_edges_ms": 1865.0146810000006
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "cycle": "reuse1_1",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1140.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse1_1_heft_k4_uniform_1140_on",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:38:06.980568+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 31213.361081,
+      "legacy_time_ms": 13919.884482,
+      "legacy_gpu_energy_j": 12061.815,
+      "phases": {
+        "setup": {
+          "time_ms": 969.789617,
+          "gpu_energy_counter_j": 469.224
+        },
+        "warmup": {
+          "time_ms": 14382.457474,
+          "gpu_energy_counter_j": 12202.835
+        },
+        "recurring": {
+          "time_ms": 14111.446197,
+          "gpu_energy_counter_j": 12128.451000000001
+        },
+        "recurring_total": {
+          "time_ms": 14111.446197,
+          "gpu_energy_counter_j": 12128.451000000001
+        },
+        "recorded_cleanup": {
+          "time_ms": 55.667795,
+          "gpu_energy_counter_j": 34.82
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 132.53064,
+          "checksum_reset_context_and_registration": 10.826051,
+          "window": 13958.307594,
+          "post_window_readback": 9.781912
+        },
+        "recurring_extra_ms": 191.56171499999982,
+        "recorded_total_ms": 29519.361083,
+        "recorded_total_gpu_energy_counter_j": 24835.329999999998
+      },
+      "wall_time_outside_phase_edges_ms": 1693.9999979999993
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "cycle": "reuse10_1",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1410.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse10_1_heft_k4_uniform_1410_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "10",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:38:38.874575+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 97696.632063,
+      "legacy_time_ms": 6501.134893,
+      "legacy_gpu_energy_j": 8494.3705,
+      "phases": {
+        "setup": {
+          "time_ms": 19320.80385,
+          "gpu_energy_counter_j": 6551.501
+        },
+        "warmup": {
+          "time_ms": 6565.063091,
+          "gpu_energy_counter_j": 8422.789
+        },
+        "recurring": {
+          "time_ms": 6640.3372043,
+          "gpu_energy_counter_j": 8563.194099999999
+        },
+        "recurring_total": {
+          "time_ms": 66403.372043,
+          "gpu_energy_counter_j": 85631.94099999999
+        },
+        "recorded_cleanup": {
+          "time_ms": 154.076222,
+          "gpu_energy_counter_j": 70.726
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 20.2775104,
+          "window": 6564.7469072,
+          "drain_after_window": 29.287016299999998,
+          "bookkeeping_and_verification_after_window": 26.0257704
+        },
+        "recurring_extra_ms": 139.20231129999956,
+        "recorded_total_ms": 92443.315206,
+        "recorded_total_gpu_energy_counter_j": 100676.957
+      },
+      "wall_time_outside_phase_edges_ms": 5253.316856999998
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "cycle": "reuse10_1",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1260.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse10_1_heft_k4_uniform_1260_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "10",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:40:17.256894+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 104185.133831,
+      "legacy_time_ms": 7084.266547000001,
+      "legacy_gpu_energy_j": 6814.416499999999,
+      "phases": {
+        "setup": {
+          "time_ms": 19699.404104999998,
+          "gpu_energy_counter_j": 6368.054
+        },
+        "warmup": {
+          "time_ms": 7181.965561999999,
+          "gpu_energy_counter_j": 6739.12
+        },
+        "recurring": {
+          "time_ms": 7178.0670751,
+          "gpu_energy_counter_j": 6848.9079
+        },
+        "recurring_total": {
+          "time_ms": 71780.670751,
+          "gpu_energy_counter_j": 68489.079
+        },
+        "recorded_cleanup": {
+          "time_ms": 56.110838,
+          "gpu_energy_counter_j": 33.756
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 19.5379838,
+          "window": 7127.800534800001,
+          "drain_after_window": 14.0741218,
+          "bookkeeping_and_verification_after_window": 16.6544347
+        },
+        "recurring_extra_ms": 93.80052809999907,
+        "recorded_total_ms": 98718.151256,
+        "recorded_total_gpu_energy_counter_j": 81630.009
+      },
+      "wall_time_outside_phase_edges_ms": 5466.982575000002
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "cycle": "reuse10_1",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/default_k4.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse10_1_default_k4_on",
+        "--repeats",
+        "10",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:42:02.111613+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 150201.140382,
+      "legacy_time_ms": 13151.590189800001,
+      "legacy_gpu_energy_j": 17170.762,
+      "phases": {
+        "setup": {
+          "time_ms": 1064.6702930000001,
+          "gpu_energy_counter_j": 342.469
+        },
+        "warmup": {
+          "time_ms": 13570.071258,
+          "gpu_energy_counter_j": 17186.834000000003
+        },
+        "recurring": {
+          "time_ms": 13364.318073600001,
+          "gpu_energy_counter_j": 17299.4215
+        },
+        "recurring_total": {
+          "time_ms": 133643.180736,
+          "gpu_energy_counter_j": 172994.215
+        },
+        "recorded_cleanup": {
+          "time_ms": 46.029608999999994,
+          "gpu_energy_counter_j": 40.274
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 137.2315052,
+          "checksum_reset_context_and_registration": 25.3789017,
+          "window": 13191.141543900001,
+          "post_window_readback": 10.566122799999999
+        },
+        "recurring_extra_ms": 212.72788379999983,
+        "recorded_total_ms": 148323.95189599998,
+        "recorded_total_gpu_energy_counter_j": 190563.79200000002
+      },
+      "wall_time_outside_phase_edges_ms": 1877.1884860000282
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "cycle": "reuse10_1",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1140.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse10_1_heft_k4_uniform_1140_on",
+        "--repeats",
+        "10",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:44:33.015787+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 158161.763406,
+      "legacy_time_ms": 13920.3191868,
+      "legacy_gpu_energy_j": 12232.039,
+      "phases": {
+        "setup": {
+          "time_ms": 871.8886180000001,
+          "gpu_energy_counter_j": 424.69
+        },
+        "warmup": {
+          "time_ms": 14453.873622000001,
+          "gpu_energy_counter_j": 12323.725
+        },
+        "recurring": {
+          "time_ms": 14110.638839199999,
+          "gpu_energy_counter_j": 12310.6052
+        },
+        "recurring_total": {
+          "time_ms": 141106.388392,
+          "gpu_energy_counter_j": 123106.052
+        },
+        "recorded_cleanup": {
+          "time_ms": 56.977687,
+          "gpu_energy_counter_j": 16.078
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 130.7058433,
+          "checksum_reset_context_and_registration": 11.1639979,
+          "window": 13958.0589403,
+          "post_window_readback": 10.7100577
+        },
+        "recurring_extra_ms": 190.3196523999999,
+        "recorded_total_ms": 156489.128319,
+        "recorded_total_gpu_energy_counter_j": 135870.545
+      },
+      "wall_time_outside_phase_edges_ms": 1672.6350870000024
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "cycle": "reuse10_2",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1260.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse10_2_heft_k4_uniform_1260_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "10",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:47:11.830004+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 103708.516863,
+      "legacy_time_ms": 7083.3989667999995,
+      "legacy_gpu_energy_j": 6909.4859,
+      "phases": {
+        "setup": {
+          "time_ms": 19345.758745,
+          "gpu_energy_counter_j": 6815.502
+        },
+        "warmup": {
+          "time_ms": 7181.493402,
+          "gpu_energy_counter_j": 6925.398
+        },
+        "recurring": {
+          "time_ms": 7172.0140981,
+          "gpu_energy_counter_j": 6941.681500000001
+        },
+        "recurring_total": {
+          "time_ms": 71720.140981,
+          "gpu_energy_counter_j": 69416.815
+        },
+        "recorded_cleanup": {
+          "time_ms": 55.263968,
+          "gpu_energy_counter_j": 32.439
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 25.754085300000003,
+          "window": 7122.0374595,
+          "drain_after_window": 12.8769411,
+          "bookkeeping_and_verification_after_window": 11.3456122
+        },
+        "recurring_extra_ms": 88.61513130000094,
+        "recorded_total_ms": 98302.657096,
+        "recorded_total_gpu_energy_counter_j": 83190.154
+      },
+      "wall_time_outside_phase_edges_ms": 5405.859767000002
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "cycle": "reuse10_2",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1410.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse10_2_heft_k4_uniform_1410_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "10",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:48:56.201731+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 98197.507665,
+      "legacy_time_ms": 6504.4586497,
+      "legacy_gpu_energy_j": 8529.9965,
+      "phases": {
+        "setup": {
+          "time_ms": 19814.686031999998,
+          "gpu_energy_counter_j": 6627.344
+        },
+        "warmup": {
+          "time_ms": 6601.198587,
+          "gpu_energy_counter_j": 8506.793
+        },
+        "recurring": {
+          "time_ms": 6617.3676147999995,
+          "gpu_energy_counter_j": 8576.4577
+        },
+        "recurring_total": {
+          "time_ms": 66173.676148,
+          "gpu_energy_counter_j": 85764.577
+        },
+        "recorded_cleanup": {
+          "time_ms": 97.567531,
+          "gpu_energy_counter_j": 54.475
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 28.8170426,
+          "window": 6553.554714899999,
+          "drain_after_window": 19.9677936,
+          "bookkeeping_and_verification_after_window": 15.0280637
+        },
+        "recurring_extra_ms": 112.90896509999948,
+        "recorded_total_ms": 92687.128298,
+        "recorded_total_gpu_energy_counter_j": 100953.189
+      },
+      "wall_time_outside_phase_edges_ms": 5510.379367000001
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "cycle": "reuse10_2",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1140.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse10_2_heft_k4_uniform_1140_on",
+        "--repeats",
+        "10",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:50:35.069850+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 158411.109706,
+      "legacy_time_ms": 13922.7036601,
+      "legacy_gpu_energy_j": 12170.725699999999,
+      "phases": {
+        "setup": {
+          "time_ms": 1097.415802,
+          "gpu_energy_counter_j": 348.53499999999997
+        },
+        "warmup": {
+          "time_ms": 14382.533879999999,
+          "gpu_energy_counter_j": 12157.039
+        },
+        "recurring": {
+          "time_ms": 14106.993921099998,
+          "gpu_energy_counter_j": 12244.1793
+        },
+        "recurring_total": {
+          "time_ms": 141069.939211,
+          "gpu_energy_counter_j": 122441.793
+        },
+        "recorded_cleanup": {
+          "time_ms": 53.068329000000006,
+          "gpu_energy_counter_j": 26.717
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 130.17862580000002,
+          "checksum_reset_context_and_registration": 10.788896900000001,
+          "window": 13955.1237583,
+          "post_window_readback": 10.9026401
+        },
+        "recurring_extra_ms": 184.29026099999902,
+        "recorded_total_ms": 156602.957222,
+        "recorded_total_gpu_energy_counter_j": 134974.084
+      },
+      "wall_time_outside_phase_edges_ms": 1808.152483999991
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "cycle": "reuse10_2",
+      "phase_log": true,
+      "measured_repeats": 10,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "335s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/default_k4.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse10_2_default_k4_on",
+        "--repeats",
+        "10",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:53:14.148957+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 151347.584938,
+      "legacy_time_ms": 13184.2276966,
+      "legacy_gpu_energy_j": 17439.1182,
+      "phases": {
+        "setup": {
+          "time_ms": 892.9908280000001,
+          "gpu_energy_counter_j": 463.754
+        },
+        "warmup": {
+          "time_ms": 13796.350642000001,
+          "gpu_energy_counter_j": 17806.065000000002
+        },
+        "recurring": {
+          "time_ms": 13476.6360027,
+          "gpu_energy_counter_j": 17607.921599999998
+        },
+        "recurring_total": {
+          "time_ms": 134766.360027,
+          "gpu_energy_counter_j": 176079.216
+        },
+        "recorded_cleanup": {
+          "time_ms": 151.04732900000002,
+          "gpu_energy_counter_j": 96.881
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 170.3907995,
+          "checksum_reset_context_and_registration": 32.671422899999996,
+          "window": 13261.940775399999,
+          "post_window_readback": 11.6330049
+        },
+        "recurring_extra_ms": 292.4083060999983,
+        "recorded_total_ms": 149606.748826,
+        "recorded_total_gpu_energy_counter_j": 194445.916
+      },
+      "wall_time_outside_phase_edges_ms": 1740.836112000019
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1260",
+      "cycle": "reuse1_2",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1260.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse1_2_heft_k4_uniform_1260_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:55:46.172832+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 39035.982109,
+      "legacy_time_ms": 7084.731792,
+      "legacy_gpu_energy_j": 6796.997,
+      "phases": {
+        "setup": {
+          "time_ms": 19294.250451,
+          "gpu_energy_counter_j": 6581.146
+        },
+        "warmup": {
+          "time_ms": 7164.884914,
+          "gpu_energy_counter_j": 6786.305
+        },
+        "recurring": {
+          "time_ms": 7158.414315999999,
+          "gpu_energy_counter_j": 6834.2210000000005
+        },
+        "recurring_total": {
+          "time_ms": 7158.414315999999,
+          "gpu_energy_counter_j": 6834.2210000000005
+        },
+        "recorded_cleanup": {
+          "time_ms": 121.164353,
+          "gpu_energy_counter_j": 41.195
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 17.704802,
+          "window": 7117.139603,
+          "drain_after_window": 13.36496,
+          "bookkeeping_and_verification_after_window": 10.204951
+        },
+        "recurring_extra_ms": 73.68252399999983,
+        "recorded_total_ms": 33738.714034,
+        "recorded_total_gpu_energy_counter_j": 20242.867
+      },
+      "wall_time_outside_phase_edges_ms": 5297.268075
+    },
+    {
+      "backend": "qr",
+      "plan": "heft_k4_uniform_1410",
+      "cycle": "reuse1_2",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/qr_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1410.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--results-dir",
+        "/tmp/e4_phase_probe_0381imi4/qr_reuse1_2_heft_k4_uniform_1410_on",
+        "--factorization",
+        "qr",
+        "--ntiles",
+        "12",
+        "--tile-size",
+        "4096",
+        "--qr-buffers",
+        "region",
+        "--transport",
+        "direct_src",
+        "--inline-capture",
+        "1",
+        "--publish",
+        "none",
+        "--repetitions",
+        "1",
+        "--energy-batch-repetitions",
+        "1",
+        "--skip-graph-dot",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:56:25.876032+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 38185.896245,
+      "legacy_time_ms": 6501.53014,
+      "legacy_gpu_energy_j": 8520.105,
+      "phases": {
+        "setup": {
+          "time_ms": 19553.65676,
+          "gpu_energy_counter_j": 6458.914
+        },
+        "warmup": {
+          "time_ms": 6570.458345,
+          "gpu_energy_counter_j": 8430.999
+        },
+        "recurring": {
+          "time_ms": 6573.921481,
+          "gpu_energy_counter_j": 8544.636999999999
+        },
+        "recurring_total": {
+          "time_ms": 6573.921481,
+          "gpu_energy_counter_j": 8544.636999999999
+        },
+        "recorded_cleanup": {
+          "time_ms": 55.979985,
+          "gpu_energy_counter_j": 51.077999999999996
+        },
+        "measured_phases_ms": {
+          "restore_before_window": 18.990362,
+          "window": 6536.636767,
+          "drain_after_window": 9.181611,
+          "bookkeeping_and_verification_after_window": 9.112741
+        },
+        "recurring_extra_ms": 72.39134100000047,
+        "recorded_total_ms": 32754.016571,
+        "recorded_total_gpu_energy_counter_j": 23485.628
+      },
+      "wall_time_outside_phase_edges_ms": 5431.879674000003
+    },
+    {
+      "backend": "gcn",
+      "plan": "heft_k4_uniform_1140",
+      "cycle": "reuse1_2",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/heft_k4_uniform_1140.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse1_2_heft_k4_uniform_1140_on",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:57:04.736618+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 31422.020247,
+      "legacy_time_ms": 13917.194877,
+      "legacy_gpu_energy_j": 12175.142,
+      "phases": {
+        "setup": {
+          "time_ms": 1072.625279,
+          "gpu_energy_counter_j": 359.285
+        },
+        "warmup": {
+          "time_ms": 14396.768687,
+          "gpu_energy_counter_j": 12240.5
+        },
+        "recurring": {
+          "time_ms": 14112.696096,
+          "gpu_energy_counter_j": 12237.121000000001
+        },
+        "recurring_total": {
+          "time_ms": 14112.696096,
+          "gpu_energy_counter_j": 12237.121000000001
+        },
+        "recorded_cleanup": {
+          "time_ms": 67.027378,
+          "gpu_energy_counter_j": 32.638
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 139.49279,
+          "checksum_reset_context_and_registration": 10.52612,
+          "window": 13952.173327,
+          "post_window_readback": 10.503859
+        },
+        "recurring_extra_ms": 195.50121899999976,
+        "recorded_total_ms": 29649.117439999998,
+        "recorded_total_gpu_energy_counter_j": 24869.544
+      },
+      "wall_time_outside_phase_edges_ms": 1772.9028070000022
+    },
+    {
+      "backend": "gcn",
+      "plan": "default_k4",
+      "cycle": "reuse1_2",
+      "phase_log": true,
+      "measured_repeats": 1,
+      "argv": [
+        "sudo-g5k",
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "env",
+        "-u",
+        "CUDA_LAUNCH_BLOCKING",
+        "-u",
+        "CUDA_DEVICE_MAX_CONNECTIONS",
+        "-u",
+        "CUDASTF_SERIALIZE",
+        "-u",
+        "STF_SERIALIZE",
+        "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES=GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH=/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64",
+        "/tmp/e4_phase_probe_0381imi4/gcn_phase_probe",
+        "--plan",
+        "/tmp/e4_phase_probe_0381imi4/plans/default_k4.csv",
+        "--warmup",
+        "1",
+        "--switch-mode",
+        "drain",
+        "--output",
+        "/tmp/e4_phase_probe_0381imi4/gcn_reuse1_2_default_k4_on",
+        "--repeats",
+        "1",
+        "--input-mode",
+        "batch-reset",
+        "--shared-home",
+        "gpu",
+        "--rows",
+        "2097152",
+        "--nnz-per-row",
+        "64",
+        "--features",
+        "512",
+        "--inflight",
+        "8",
+        "--phase-log"
+      ],
+      "environment": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "CUDA_VISIBLE_DEVICES": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6,GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6,GPU-b4a24c79-9706-c54e-90e9-6de330e89874,GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+        "LD_LIBRARY_PATH": "/tmp/e4_phase_probe_0381imi4/lib:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64"
+      },
+      "started_utc": "2026-12-01T04:57:36.813361+00:00",
+      "exit_code": 0,
+      "process_wall_ms": 29669.440453,
+      "legacy_time_ms": 13145.888895,
+      "legacy_gpu_energy_j": 17106.557,
+      "phases": {
+        "setup": {
+          "time_ms": 926.782565,
+          "gpu_energy_counter_j": 450.972
+        },
+        "warmup": {
+          "time_ms": 13573.277815000001,
+          "gpu_energy_counter_j": 17194.707000000002
+        },
+        "recurring": {
+          "time_ms": 13337.413863,
+          "gpu_energy_counter_j": 17259.103
+        },
+        "recurring_total": {
+          "time_ms": 13337.413863,
+          "gpu_energy_counter_j": 17259.103
+        },
+        "recorded_cleanup": {
+          "time_ms": 45.796272,
+          "gpu_energy_counter_j": 25.687
+        },
+        "measured_phases_ms": {
+          "clock_set_and_settle": 140.188283,
+          "checksum_reset_context_and_registration": 11.86529,
+          "window": 13176.017869,
+          "post_window_readback": 9.342421
+        },
+        "recurring_extra_ms": 191.52496799999972,
+        "recorded_total_ms": 27883.270515,
+        "recorded_total_gpu_energy_counter_j": 34930.469000000005
+      },
+      "wall_time_outside_phase_edges_ms": 1786.169937999999
+    }
+  ]
+}

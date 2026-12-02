@@ -1,0 +1,14 @@
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/bundles/.e3_codex_review_20261129.jB2y4o/update.tar.gz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.decmpfs'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.decmpfs'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.decmpfs'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.decmpfs'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.decmpfs'
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/bundles/e3_deft_r_formal/BUNDLE_MANIFEST.sha256: OK
+case 1: PASS native_best@5=D_R_energy pool_best@5=D_PT_energy
+case 2: PASS D_R_energy invalid_blocks=[3]
+2/2 pass
+eafaca10887229b6e16df18e5d4a3e5d2889e6a951975bb148efd1c9dc8e5f80  /data/users/chjing/DEFT_paper_071de88/cudax/examples/stf/linear_algebra/07-cholesky.cu
+backup=/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/bundles/.e3_codex_review_20261129.jB2y4o/before
+305518
+E3_SLURM_JOB_ID=305518

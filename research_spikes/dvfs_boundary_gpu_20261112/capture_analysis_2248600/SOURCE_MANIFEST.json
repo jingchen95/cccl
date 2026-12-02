@@ -1,0 +1,6 @@
+{
+  "validate_evidence_rounded.py": "b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5",
+  "revalidate_frontend.py": "75daf5f7488ae24393cacfe00f35019de05621fe83d8d83e99800e06cdf94483",
+  "test_switch_rounding.py": "f48e0dfeb746b89fccab153fe4fd3e8d7f421c5cda64ee3fff608162703269c3",
+  "validator_rounding.diff": "618fe3e5327e9b8f8d65288396b6f371d173e135ad3a69b3a7fc9faeddc46ac3"
+}

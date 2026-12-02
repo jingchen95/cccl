@@ -1,0 +1,242 @@
+{
+ "schema_version": 2,
+ "supersedes": "PREDECLARED_v1_superseded.json (never submitted; its five plans came from a copied subset and its order used the runner's shuf)",
+ "stage": "prospective_formal timing of selections fixed before timing; the selections are retrospective re-scores (E1) of the frozen 281794 pool",
+ "question": "Where the logical model (L_cal) and the executor-feedback model (F_cal) select different plans from the same frozen L40S Cholesky pool with identical calibration, which selections meet the deadline and at what energy, against one NEW paired reference?",
+ "source_campaign": {
+  "job": "Slurm 281794",
+  "frozen_predictions": "cholesky_l40s_chain_20261102/results/chain_281794/freeze/frozen_predictions.json",
+  "frozen_predictions_sha256": "089a7294ffdc0fc906ea3064293ddf730a3ef5351d6faefb4da3df744b7c0dcc",
+  "binary_sha256": "392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e",
+  "calibration": "frozen calibration.json of 281794 (predictions only; timing uses none)"
+ },
+ "e1_records": {
+  "path": "experiment_completion_20261120/e1_feedback_ablation/cholesky_l40s_281794/selection_records.json",
+  "sha256": "b2093057d93faf29dea23ba98e2be2af4601fae4923bdbe0679d840e728a1497",
+  "plans_csv_sha256": "88c49df47c46e8c11b343d68796d3a704bbe14066ad790f87accfe9b8bcc3e9e",
+  "e1_script_sha256": "17093c4226a9ee2c6391f0fd80386a2f9bd4167ef85dc0758ea2fce9d21c1488"
+ },
+ "reference": "heft_k4_fmax",
+ "roles": [
+  {
+   "role": "L_cal_s5",
+   "variant": "L_cal",
+   "slack_pct": 5.0,
+   "plan": "heft_k4_uniform_s5",
+   "predicted_time_ms": 22291.156993035627,
+   "predicted_energy_j": 10154.11296951117,
+   "predicted_reference_time_ms": 21256.667684257955,
+   "predicted_reference_energy_j": 10839.067776907095,
+   "predicted_deadline_ms": 22319.501068470854,
+   "predicted_headroom_pct": 0.12699242401643662,
+   "predicted_relative_time": 1.0486665795478274,
+   "timed_in_281794": false
+  },
+  {
+   "role": "L_cal_s10",
+   "variant": "L_cal",
+   "slack_pct": 10.0,
+   "plan": "heft_k4_uniform_s10",
+   "predicted_time_ms": 23325.64630181313,
+   "predicted_energy_j": 9480.269981566908,
+   "predicted_reference_time_ms": 21256.667684257955,
+   "predicted_reference_energy_j": 10839.067776907095,
+   "predicted_deadline_ms": 23382.334452683754,
+   "predicted_headroom_pct": 0.24244008221393498,
+   "predicted_relative_time": 1.0973331590956468,
+   "timed_in_281794": false
+  },
+  {
+   "role": "L_cal_s15",
+   "variant": "L_cal",
+   "slack_pct": 15.0,
+   "plan": "heft_k4_uniform_s10",
+   "predicted_time_ms": 23325.64630181313,
+   "predicted_energy_j": 9480.269981566908,
+   "predicted_reference_time_ms": 21256.667684257955,
+   "predicted_reference_energy_j": 10839.067776907095,
+   "predicted_deadline_ms": 24445.167836896646,
+   "predicted_headroom_pct": 4.579725296030701,
+   "predicted_relative_time": 1.0973331590956468,
+   "timed_in_281794": false
+  },
+  {
+   "role": "F_cal_s5",
+   "variant": "F_cal",
+   "slack_pct": 5.0,
+   "plan": "own_k4_dp_s10",
+   "predicted_time_ms": 23267.41523573499,
+   "predicted_energy_j": 9979.538867905709,
+   "predicted_reference_time_ms": 22249.816328083685,
+   "predicted_reference_energy_j": 11156.87534293131,
+   "predicted_deadline_ms": 23362.30714448787,
+   "predicted_headroom_pct": 0.40617524701651586,
+   "predicted_relative_time": 1.0457351599063265,
+   "timed_in_281794": true
+  },
+  {
+   "role": "F_cal_s10",
+   "variant": "F_cal",
+   "slack_pct": 10.0,
+   "plan": "own_k4_dp_s15",
+   "predicted_time_ms": 24390.43461551565,
+   "predicted_energy_j": 9750.556067229816,
+   "predicted_reference_time_ms": 22249.816328083685,
+   "predicted_reference_energy_j": 11156.87534293131,
+   "predicted_deadline_ms": 24474.797960892054,
+   "predicted_headroom_pct": 0.34469475707709085,
+   "predicted_relative_time": 1.096208357672152,
+   "timed_in_281794": true
+  },
+  {
+   "role": "F_cal_s15",
+   "variant": "F_cal",
+   "slack_pct": 15.0,
+   "plan": "own_k4_dp_s15",
+   "predicted_time_ms": 24390.43461551565,
+   "predicted_energy_j": 9750.556067229816,
+   "predicted_reference_time_ms": 22249.816328083685,
+   "predicted_reference_energy_j": 11156.87534293131,
+   "predicted_deadline_ms": 25587.288777296235,
+   "predicted_headroom_pct": 4.677534115465032,
+   "predicted_relative_time": 1.096208357672152,
+   "timed_in_281794": true
+  }
+ ],
+ "physical_plans": [
+  "heft_k4_fmax",
+  "heft_k4_uniform_s10",
+  "heft_k4_uniform_s5",
+  "own_k4_dp_s10",
+  "own_k4_dp_s15"
+ ],
+ "physical_plan_count_note": "the reference is included; L_cal 10% and 15% alias one plan, F_cal 10% and 15% alias one plan",
+ "aliases": {
+  "heft_k4_fmax": [
+   "reference"
+  ],
+  "heft_k4_uniform_s10": [
+   "L_cal_s10",
+   "L_cal_s15"
+  ],
+  "heft_k4_uniform_s5": [
+   "L_cal_s5"
+  ],
+  "own_k4_dp_s10": [
+   "F_cal_s5"
+  ],
+  "own_k4_dp_s15": [
+   "F_cal_s10",
+   "F_cal_s15"
+  ]
+ },
+ "plan_files": {
+  "heft_k4_fmax": {
+   "family": "heft",
+   "pool_file": "cholesky_l40s_chain_20261102/plans_l40s_heft/heft_k4_fmax.csv",
+   "timed_from_dir": "cholesky_l40s_chain_20261102/plans_l40s_heft_fit",
+   "sha256": "9b46b81d85732744bc2a7f413c4f80ccbabda63475a1e7b32545e3672bb4eb8e",
+   "structure_sha256": "a5a49c1b35c88bc4eeebf1df259a5f8ea24f849162717982e01613d2d7dc0f32",
+   "pool_member": true,
+   "materialized_in_281794": true
+  },
+  "heft_k4_uniform_s10": {
+   "family": "heft",
+   "pool_file": "cholesky_l40s_chain_20261102/plans_l40s_heft/heft_k4_uniform_s10.csv",
+   "timed_from_dir": "cholesky_l40s_chain_20261102/plans_l40s_heft_fit",
+   "sha256": "fe381e91af84726072935d6a24e854ce187498db010ddb933582a18e7fee0d15",
+   "structure_sha256": "a5a49c1b35c88bc4eeebf1df259a5f8ea24f849162717982e01613d2d7dc0f32",
+   "pool_member": true,
+   "materialized_in_281794": true
+  },
+  "heft_k4_uniform_s5": {
+   "family": "heft",
+   "pool_file": "cholesky_l40s_chain_20261102/plans_l40s_heft/heft_k4_uniform_s5.csv",
+   "timed_from_dir": "cholesky_l40s_chain_20261102/plans_l40s_heft_fit",
+   "sha256": "bc9775b55931f2e9fba35afcf12253acfe0bc14290863d9ab38d0a6232157d15",
+   "structure_sha256": "a5a49c1b35c88bc4eeebf1df259a5f8ea24f849162717982e01613d2d7dc0f32",
+   "pool_member": true,
+   "materialized_in_281794": true
+  },
+  "own_k4_dp_s10": {
+   "family": "own",
+   "pool_file": "cholesky_l40s_chain_20261102/plans_l40s_own/own_k4_dp_s10.csv",
+   "timed_from_dir": "cholesky_l40s_chain_20261102/plans_l40s_own_fit",
+   "sha256": "5ea45f7b8ae13da5e63ef974e90e32ba17cdff59053a8c84af93e19a2fdeea4b",
+   "structure_sha256": "2f38ef8427802b90384c66dc1b9e6d3b5aea9bc5b10b17ba0a3bb1113e8ebf3d",
+   "pool_member": true,
+   "materialized_in_281794": true
+  },
+  "own_k4_dp_s15": {
+   "family": "own",
+   "pool_file": "cholesky_l40s_chain_20261102/plans_l40s_own/own_k4_dp_s15.csv",
+   "timed_from_dir": "cholesky_l40s_chain_20261102/plans_l40s_own_fit",
+   "sha256": "fd681796d448366e7a95eb9b526f094f2b21925c73c355ecef04a8e636e01184",
+   "structure_sha256": "2f38ef8427802b90384c66dc1b9e6d3b5aea9bc5b10b17ba0a3bb1113e8ebf3d",
+   "pool_member": true,
+   "materialized_in_281794": true
+  }
+ },
+ "block_orders": {
+  "1": [
+   "heft_k4_uniform_s10",
+   "own_k4_dp_s15",
+   "own_k4_dp_s10",
+   "heft_k4_uniform_s5",
+   "heft_k4_fmax"
+  ],
+  "2": [
+   "own_k4_dp_s10",
+   "heft_k4_uniform_s5",
+   "heft_k4_fmax",
+   "heft_k4_uniform_s10",
+   "own_k4_dp_s15"
+  ],
+  "3": [
+   "heft_k4_uniform_s5",
+   "heft_k4_fmax",
+   "heft_k4_uniform_s10",
+   "own_k4_dp_s15",
+   "own_k4_dp_s10"
+  ],
+  "4": [
+   "own_k4_dp_s15",
+   "own_k4_dp_s10",
+   "heft_k4_uniform_s5",
+   "heft_k4_fmax",
+   "heft_k4_uniform_s10"
+  ],
+  "5": [
+   "heft_k4_fmax",
+   "heft_k4_uniform_s10",
+   "own_k4_dp_s15",
+   "own_k4_dp_s10",
+   "heft_k4_uniform_s5"
+  ]
+ },
+ "order_rule": "randomised Latin square, random.Random(20261120): base shuffle, cyclic shifts, rows shuffled. Deviation from 281794 (which ran the heft family then the own family in each block, shuffling within family): family-sequential order would put every L_cal pick before every F_cal pick in every block, so the variant would be confounded with position",
+ "protocol": {
+  "blocks": 5,
+  "per_plan_process": "run_chol_minerva.sh with PLAN_FILTER = exact basename, plan dir = the 281794 timing dir plans_l40s_<family>_fit, repetitions 1 (1 warm-up + 1 measured replay in one process), SWITCH_MODE drain, ENERGY_BATCH_REPS 1, no EXTRA_ARGS -- the 281794 step-4 settings",
+  "verify_first": "VERIFY=1, 2 measured replays per physical plan before block 1; any failure stops the job (no timing read)",
+  "executor": "build-minerva-qr, sha 392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e (281794); runner run_chol_minerva.sh sha 9cdf22113ef0e0d8... (checked equal on Minerva 2026-11-20)",
+  "window": "executor replay window; energy = executor NVML counter over the allocated 4 GPUs; input device-resident, restored outside the window (281794 contract)",
+  "no_patches": "no executor/model change in this follow-up; a required correctness fix stops the freeze and is versioned separately"
+ },
+ "analysis": {
+  "script": "analyze_e1_l40s.py",
+  "deadline": "(1+s) x unrounded median measured T(reference) over the 5 NEW blocks; never the 281794 medians",
+  "strict": "median T <= deadline before rounding; paired strict count T_b(p) <= (1+s) T_b(ref)",
+  "saving": "100(1 - E/E_ref), allocated-GPU energy, credited only when strict",
+  "energy_comparison": "logical vs feedback energy compared only when both selections are strict at that budget",
+  "regret": "only for a strict selection, against the best strict plan in the MEASURED UNION of this job (5 plans); not an oracle over the 18-plan pool",
+  "prediction_errors": "candidate absolute error T_hat_p/T_p - 1, reference absolute error T_hat_ref/T_ref - 1 (per variant), relative-runtime error (T_hat_p/T_hat_ref)/(T_p/T_ref) - 1 = (1+e_p)/(1+e_ref) - 1",
+  "paired_interval": "all 3125 block-index resamples of median(T_p) - (1+s) median(T_ref)",
+  "tolerance": "1% reported separately, never feasibility"
+ },
+ "estimated_wall": "verify ~8 min + 25 per-plan processes x ~70 s (281794 stamps) ~= 40 min; limit 1:30",
+ "stop_rule": "complete 5 blocks, analyse, report every outcome including both-late, zero or harmful; no extra blocks or plans; keep 281794 results unchanged even if classifications differ",
+ "known_caveats": [
+  "heft-family plans (incl. the reference) fail the copy-source check: 115/595 regions read another source GPU, totals equal; the L40S transfer model is pair-uniform, so priced costs are unaffected; ordering/contention effects are not modelled (e5_audit/AUDIT.md)"
+ ]
+}

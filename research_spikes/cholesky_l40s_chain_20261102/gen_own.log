@@ -1,0 +1,16 @@
+platform L40S: trsm factor 1.0, staging 0.0 GB/s, copies 14.3 GB/s
+L40S cholesky dft_16x16_tile4096: 14 candidates, 14 distinct plans -> ../cholesky_l40s_chain_20261102/plans_l40s_own (default k4: 26084.6 ms, 12382.98 J; deadline reference 21252.7 ms)
+  default_k4                   k=4 slack=   - regions=800 T= 26084.6 E=12382.98 J sw=0
+  own_k4_fmax                  k=4 slack=   - regions=221 T= 22019.1 E=11082.00 J sw=0
+  own_k4_uniform_s5            k=4 slack= 5.0 regions=221 T= 22019.1 E=11082.00 J sw=0
+  own_k4_static_s5             k=4 slack= 5.0 regions=221 T= 22303.0 E=10919.92 J sw=0
+  own_k4_dp_s5                 k=4 slack= 5.0 regions=221 T= 22277.7 E=10365.91 J sw=54
+  own_k4_dpmean_s5             k=4 slack= 5.0 regions=221 T= 22940.8 E=10490.52 J sw=0
+  own_k4_uniform_s10           k=4 slack=10.0 regions=221 T= 23136.7 E=10424.01 J sw=0
+  own_k4_static_s10            k=4 slack=10.0 regions=221 T= 23370.9 E=10249.13 J sw=0
+  own_k4_dp_s10                k=4 slack=10.0 regions=221 T= 23262.5 E=9977.46 J sw=32
+  own_k4_dpmean_s10            k=4 slack=10.0 regions=221 T= 23850.1 E=10024.50 J sw=0
+  own_k4_uniform_s15           k=4 slack=15.0 regions=221 T= 24254.4 E=9777.12 J sw=0
+  own_k4_static_s15            k=4 slack=15.0 regions=221 T= 24347.8 E=9759.21 J sw=0
+  own_k4_dp_s15                k=4 slack=15.0 regions=221 T= 24385.7 E=9748.63 J sw=4
+  own_k4_dpmean_s15            k=4 slack=15.0 regions=221 T= 24420.2 E=9782.56 J sw=0

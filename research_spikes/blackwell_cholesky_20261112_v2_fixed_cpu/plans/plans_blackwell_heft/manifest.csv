@@ -1,0 +1,17 @@
+plan,alias,policy,k,slack_pct,pred_time_ms,pred_energy_mj,pred_switches,regions,published,splits,deadline_ms,file
+default_k1,,default,1,,60534.18,9534470,0,1,0,,,default_k1.csv
+default_k2,,default,2,,34567.63,11001560,0,800,0,,,default_k2.csv
+heft_k1_fmax,,heft_fmax,1,,60534.18,9534470,0,1,0,,,heft_k1_fmax.csv
+heft_k2_fmax,,heft_fmax,2,,31411.81,10204095,0,762,0,,,heft_k2_fmax.csv
+heft_k2_fmax,heft_k2_uniform_s5,heft+uniform,2,5.0,31411.81,10204095,0,762,0,,32982.4,
+heft_k2_fmax,heft_k2_static_s5,heft+static,2,5.0,31411.81,10204095,0,762,0,,32982.4,
+heft_k2_dp_s5,,heft+dp,2,5.0,32819.01,10043898,53,768,0,,32982.4,heft_k2_dp_s5.csv
+heft_k2_dpmean_s5,,heft+dpmean,2,5.0,31411.81,10204095,0,768,0,,32982.4,heft_k2_dpmean_s5.csv
+heft_k2_fmax,heft_k2_uniform_s10,heft+uniform,2,10.0,31411.81,10204095,0,762,0,,34552.99,
+heft_k2_fmax,heft_k2_static_s10,heft+static,2,10.0,31411.81,10204095,0,762,0,,34552.99,
+heft_k2_dp_s5,heft_k2_dp_s10,heft+dp,2,10.0,32819.01,10043898,53,768,0,,34552.99,
+heft_k2_dpmean_s5,heft_k2_dpmean_s10,heft+dpmean,2,10.0,31411.81,10204095,0,768,0,,34552.99,
+heft_k2_uniform_s15,,heft+uniform,2,15.0,34852.25,9897085,0,762,0,,36123.58,heft_k2_uniform_s15.csv
+heft_k2_uniform_s15,heft_k2_static_s15,heft+static,2,15.0,34852.25,9897085,0,762,0,,36123.58,
+heft_k2_dp_s5,heft_k2_dp_s15,heft+dp,2,15.0,32819.01,10043898,53,768,0,,36123.58,
+heft_k2_dpmean_s5,heft_k2_dpmean_s15,heft+dpmean,2,15.0,31411.81,10204095,0,768,0,,36123.58,

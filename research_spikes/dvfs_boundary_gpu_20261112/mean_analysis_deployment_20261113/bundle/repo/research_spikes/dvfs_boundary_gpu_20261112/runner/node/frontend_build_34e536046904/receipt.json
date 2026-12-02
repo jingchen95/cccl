@@ -1,0 +1,25 @@
+{
+  "status": "COMPILED_ONLY_NOT_QUERIED",
+  "remote": "/home/jchen/g5k/boundary_node_probe_20261112_34e536046904",
+  "source_sha256": "54807a928a2a084ac335df50331480eef9d96765857864c7badeac135209ea61",
+  "build_script_sha256": "9a69aa5b9ee974dd0bfdd28fb919af460299a1aa57a1c61b2976a3ed03210f2b",
+  "gpu_queries": false,
+  "gpu_kernels": false,
+  "init.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upload.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile.log": {
+    "exit_code": 0,
+    "sha256": "2cfcf94732dd400dc8b3e58dca9d4638abb38183768f46fa39faace9e1e24e22"
+  },
+  "fetch.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_unchanged": true
+}

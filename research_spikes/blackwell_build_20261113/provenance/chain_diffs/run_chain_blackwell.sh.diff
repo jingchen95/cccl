@@ -1,0 +1,20 @@
+--- ../../blackwell_cholesky_20261112_v2_fixed_cpu/scripts/run_chain_blackwell.sh	2026-11-12 21:09:12
++++ scripts/run_chain_blackwell.sh	2026-11-13 12:59:39
+@@ -14,7 +14,7 @@
+ #   4  five blocks, each ONE runner call over the frozen cross-family order, 1 warm-up + 1 measured, batch 1
+ #   5  analysis (integrity, including the actual run order, before numbers)
+ #   usage: run_chain_blackwell.sh OUTPUT_TOP
+-#   env: PLANNED_CHOLESKY_BINARY, BINARY_SHA (64 hex), BUILD_MANIFEST, BW_CPU_TREE (research_spikes copy holding the simulator,
++#   env: PLANNED_CHOLESKY_BINARY, BINARY_SHA (64 hex), BUILD_MANIFEST + BUILD_MANIFEST_SHA (64 hex; blackwell_build_20261113), BW_CPU_TREE (research_spikes copy holding the simulator,
+ #        inputs and cost files; default: the tree around this directory), SYNTHETIC=1 (CPU self-test only)
+ set -euo pipefail
+ top=$1
+@@ -32,7 +32,7 @@
+ has_plans() { awk -F, 'NR > 1 && $13 != "" {n++} END {exit n ? 0 : 1}' "$1/manifest.csv"; }
+ 
+ log "step S: entry snapshot (sources, CPU tree ${BW_CPU_TREE}, binary)"
+-py snapshot.py verify --binary "${PLANNED_CHOLESKY_BINARY}" --binary-sha "${BINARY_SHA}" ${BUILD_MANIFEST:+--build-manifest "${BUILD_MANIFEST}"} \
++py snapshot.py verify --binary "${PLANNED_CHOLESKY_BINARY}" --binary-sha "${BINARY_SHA}" ${BUILD_MANIFEST:+--build-manifest "${BUILD_MANIFEST}" --build-manifest-sha "${BUILD_MANIFEST_SHA:-}"} \
+    --out "${top}/snapshot.json" ${synth} || stop snapshot 8 "entry snapshot refused"
+ step snapshot 0
+ snap="${top}/snapshot.json"

@@ -1,0 +1,21 @@
+{
+  "formal_result": false,
+  "job_id": 2248649,
+  "last_poll": {
+    "stockholm": "2026-11-14T18:18:52.774545+01:00",
+    "utc": "2026-11-14T17:18:52.774545+00:00"
+  },
+  "operations": "query and retrieve only; no submit/resubmit/cancel/analyze",
+  "poll_count": 183,
+  "query_errors": 1,
+  "remote_root": "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f",
+  "schema_version": 1,
+  "started": {
+    "stockholm": "2026-11-13T14:38:24.710348+01:00",
+    "utc": "2026-11-13T13:38:24.710348+00:00"
+  },
+  "state": "Waiting",
+  "status": "WATCHING",
+  "terminal": false,
+  "watcher_pid": 90942
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "CPU_SYNTHETIC_TESTS_PASS",
+  "formal_result": false,
+  "gpu_used": false,
+  "network_used": false,
+  "test_methods": 33,
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/evidence",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "recorded_utc": "2026-11-12T21:17:10.442873+00:00",
+  "python_version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "validator_sha256": "f5245636cb10ac1150e9585a55b864b163005162a2f097a21da34c19fc4c50ff",
+  "tests_sha256": "e64bfbca14bf33698598668939c6163234c657e9b4359bfa9686388400eb711f",
+  "independent_reference_sha256": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+  "test_log_sha256": "67a6d342cc8523b8f15b15565df3fda13dae2f7c5b1d3d2defd68eeef6cf5d6b",
+  "scope": "Synthetic CPU fixtures only; no physical GPU, clock/drain behavior, or formal campaign validated."
+}

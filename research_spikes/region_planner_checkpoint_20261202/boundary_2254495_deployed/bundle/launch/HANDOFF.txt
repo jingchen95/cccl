@@ -1,0 +1,71 @@
+Boundary actual timing launch preparation, 2026-11-13
+Status: template only; syntax checked. No network/upload/build/GPU/query/job/freeze/submission.
+Only actual_timing_launch_20261113/ was written. Existing sources and all capture outputs unchanged.
+
+Delivered
+- run_allocation.py: default preview; --execute requires real OAR allocation and actual FROZEN non-synthetic file.
+  Verifies caller freeze SHA, unchanged approved source52d89838/binary5bd6eaae and rounded validatorb79688f6.
+  Uses existing node producer/check_binding/make_receipt, then startup diagnostic, timing_integration run_timing.py --execute and analyzer.
+  Raw node probe, each command stdout/stderr, exact return codes and allocation_status.json are retained.
+  Nonzero timing stops before analysis; nonzero analysis remains a failed command. It does not declare formal success.
+- run_oar_entry.sh: Grid'5000 job-body template with module cuda-toolkit/12.9.1, sudo-g5k and existing library paths.
+  No OAR queue/walltime/header is guessed. Root wraps/submits only after real model/freeze/budget are accepted.
+  No temporary output deletion. EXIT/INT/TERM leave data and chmod readable when possible.
+
+Validation performed
+- Python AST parse PASS (no import/program invocation).
+- bash -n PASS.
+No synthetic/real chain run or added regression suite.
+
+Required caller inputs
+BOUNDARY_ROOT = new immutable deployed boundary CPU source tree containing the unchanged timing_integration/, timing/,
+runner/, capture/, analysis/ and all files referenced by the actual freeze/model/receipts. Copy bytes, do not rewrite
+old queued/capture paths. Frozen absolute raw/source/binary/reference paths must remain reachable on Lille.
+FREEZE_PATH and FREEZE_SHA = real final freeze; not draft/preview.
+TIMING_BUDGET_SECONDS = <= frozen ceiling, covers actual corrected work and process overhead.
+ALLOCATION_DEADLINE_UTC = actual scheduler allocation END timestamp (timezone-aware ISO8601).
+  Do NOT set it to now + a fresh nominal walltime after preparation. Parent supplies/extracts actual OAR deadline.
+OUTPUT_ROOT = fresh retained output root.
+PROBE_BINDING = /home/jchen/g5k/boundary_node_probe_20261112_34e536046904/build/binding.json
+PROBE_BINDING_SHA = d5f7dc1bb5595492457994713efe9e6292257ecfbc73b73deb36059b0c08bb57
+PROCESS_TIMEOUT_SECONDS = optional, default600; existing timing clips each process to remaining campaign/receipt time.
+
+Node TTL is computed AFTER the actual helper query using allocation_end - current_time, minus1s, capped at existing8h.
+This prevents a fresh receipt from extending the real allocation by query time. Before timing, existing glue requires
+budget + existing8s cleanup grace to fit remaining receipt lifetime. Both stages preserve prior behavior/semantics.
+
+Existing interface issue for root budget decision
+The current node receipt producer caps TTL at8h and timing glue requires one receipt to cover the ENTIRE five-block
+budget. If the corrected model/runtime budget exceeds8h, current one-allocation timing API is not launchable as-is.
+Root subsequently corrected CSV submission order (wave -> step -> GPU, unchanged per-GPU sequence) and selected timing budget24100s within7h allocation. The failed GPU-major diagnostic remains preserved. Startup checks below test the correction before timing; no fit or re-selection follows those checks.
+No change to the receipt cap, block design, plan pool or scientific protocol was made here.
+
+Budget-only command after the real draft exists (no GPU, no prediction fitting)
+python3 - /ABS/model_draft.json <<'PY'
+import json,sys
+x=json.load(open(sys.argv[1])); p=x['plans']; n=len(p)
+t=sum(v['prediction']['time_ms'] for v in p)/1000
+print({'physical_plans':n,'processes':5*n,'replays':10*n,
+       'predicted_replay_seconds':10*t,'initial_wait_seconds':n,
+       'predicted_lower_bound_seconds':10*t+n,
+       'excluded':'startup/allocation/setup/cleanup/validation/I/O; not walltime guarantee'})
+PY
+Prefer the already exported frozen timing_budget field once composed. Runtime mismatch must be resolved BEFORE freeze.
+
+No science/model/selection changes; no new permission or acceptance gates. Parent owns actual data/model/freeze and
+final deployment manifest/identity, budget, allocation type and submission.
+
+
+Startup amendment requested by root
+- startup_diagnostic.py runs frozen locked1410 references K8 and K32 only; each warmup1/repeats1/traceTrue, stage diagnostic.
+- Existing process.make_contract/run_contract plus the explicitly bound rounded validator validate actual raw evidence,
+  in-load sampling and same-K tiny reference gates. Source/binary/config/plan identities and actual/model values are saved.
+- The frozen reference CSVs are used unchanged. No global ordering, plan, binary, math, score, selection or pool changes.
+- For BOTH warmup and measured replay: first init start and first own batch final-task end are translated to host
+  brackets using that SAME GPU's trace_origins begin/end. Require latest init UPPER < earliest completion LOWER.
+  This proves all4 GPUs begin within the first batch; it does not infer GPU occupancy or exact cross-GPU alignment.
+- Failure retains raw results/proof receipt and stops before any formal timing block. Model-vs-actual runtime is
+  printed for information only, with no MAPE/gain threshold, fitting, or re-selection.
+- Startup timeouts reserve the entire frozen timing budget plus cleanup inside the original node receipt. The budget
+  clock for five formal blocks starts only afterward; no lease renewal or node TTL extension.
+- Syntax passed; one self-contained CPU bracket-arithmetic check passed (parallel vs late-start cases). No GPU run.

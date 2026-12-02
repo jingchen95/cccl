@@ -1,0 +1,9 @@
+{
+  "remote": "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f",
+  "manifest_sha256": "648191a8e59f33a5057404f68ae506aafa1c0f8f98640ed8c545650736898e95",
+  "archive_sha256": "fd7ecbbf5573e6b768178853553865bd0f102b484d1683a2bea45870e6980eea",
+  "files": 6,
+  "walltime_seconds": 25200,
+  "core_hour_ceiling": 224,
+  "gpu_executed": false
+}

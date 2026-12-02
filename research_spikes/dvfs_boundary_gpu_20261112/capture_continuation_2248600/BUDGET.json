@@ -1,0 +1,24 @@
+{
+  "status": "CPU_PREPARATION_NOT_DEPLOYED",
+  "new_application_processes": 9,
+  "reused_prior_tiny_processes": 4,
+  "new_driver_processes": 8,
+  "new_driver_replays": 24,
+  "operator_frequency_units_with_unlocked": 192,
+  "operator_measured_windows": 576,
+  "per_process_timeout_ceiling_seconds": 6120,
+  "allocation_budget_example_seconds": 7100,
+  "allocation_walltime_example_seconds": 7200,
+  "walltime_is_not_predicted_guarantee": true,
+  "stages": [
+    "driver_tiny_k16_static",
+    "driver_tiny_k16_dynamic",
+    "driver_tiny_k32_static",
+    "driver_tiny_k32_dynamic",
+    "operator_full_grid",
+    "reference_trace_k8",
+    "reference_trace_k16",
+    "reference_trace_k32",
+    "dynamic_trace_k8"
+  ]
+}

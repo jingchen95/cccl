@@ -1,0 +1,9 @@
+{
+  "remote": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d",
+  "manifest_sha256": "0acd8f3cef3dfa02cd1b3cac76b027d4942d6fcf03f46081aa52509a1817eaa0",
+  "archive_sha256": "84b633203deffc6771b5a4fbc9d620b9c8013ec50074ad718e1650cdea89e09c",
+  "files": 346,
+  "gpu_executed": false,
+  "supersedes_unrun_freeze": "746873fb",
+  "supersedes_cancelled_job": 2248645
+}

@@ -1,0 +1,28 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# OAR night job (Lille chuc, 4 x A100): MATERIALIZATION of the A100 tiled-QR 12x12 x 4096 candidate sets (qr_campaign_20261029):
+# every plan replayed with --verify (1 warm-up + 2 measured verified replays), region_edges.csv per plan (copy-order structure
+# for the structure-aware freeze), binary d5ac498e (fair snapshot executor, direct_src). Timings of this job are not read as
+# results; the freeze (import structure, predict, declare deadlines) follows only if every plan verifies. NOT SUBMITTED YET:
+# prepared 2026-10-29 for the next GPU window (user order: QR verification and measurement later).
+#   oarsub -S ./chuc_qr_materialize_night.oar      (from ~/g5k/qr_campaign_20261029; results/ must exist)
+#OAR -n qr-materialize-night
+#OAR -q default
+#OAR -t night
+#OAR -p cluster='chuc'
+#OAR -l host=1,walltime=3:00:00
+#OAR -O /home/jchen/g5k/qr_campaign_20261029/results/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/qr_campaign_20261029/results/OAR_%jobid%.err
+set -euo pipefail
+study="${HOME}/g5k/qr_campaign_20261029"
+out="${study}/results/materialize_${OAR_JOB_ID}"
+echo "host=$(hostname) job=${OAR_JOB_ID} start=$(date -u +%FT%TZ)"
+nvidia-smi -L
+sudo-g5k id >/dev/null 2>&1 || { echo "sudo-g5k unavailable" >&2; exit 5; }
+module load cuda-toolkit/12.9.1
+test ! -e "${out}" || { echo "Refusing to overwrite ${out}" >&2; exit 2; }
+for fam in heft ownc ownc1; do
+  echo "=== family ${fam} $(date -u +%FT%TZ)"
+  VERIFY=1 bash "${study}/run_qr_g5k.sh" "${out}/${fam}" "${study}/plans_a100_${fam}" 2
+done
+echo "QR_MATERIALIZE done=$(date -u +%FT%TZ) results=${out}"

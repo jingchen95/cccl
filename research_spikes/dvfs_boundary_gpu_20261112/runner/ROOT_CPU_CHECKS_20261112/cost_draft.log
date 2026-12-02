@@ -1,0 +1,33 @@
+test_archived_idle_requires_explicit_compatibility (test_contract.CostContractTests) ... ok
+test_auxiliary_control_costs_cannot_inherit_another_driver (test_contract.CostContractTests) ... ok
+test_boolean_clock_and_numeric_overflow_do_not_produce_draft_scores (test_contract.CostContractTests) ... ok
+test_canonical_raw_recomputation_and_short_warmup (test_contract.CostContractTests) ... ok
+test_cheaper_but_late_mean_does_not_disqualify_strict_dynamic (test_contract.CostContractTests) ... ok
+test_clock_direction_without_raw_or_matching_workpoint_blocks (test_contract.CostContractTests) ... ok
+test_common_phase_search_is_bounded_and_retains_no_feasible_choice (test_contract.CostContractTests) ... ok
+test_cost_or_plan_mismatch_stops_before_output_creation (test_contract.CostContractTests) ... ok
+test_draft_is_synthetic_fresh_and_hash_bound (test_contract.CostContractTests) ... ok
+test_duplicate_clock_trial_identity_blocks (test_contract.CostContractTests) ... ok
+test_duplicate_iteration_or_changing_operations_blocks (test_contract.CostContractTests) ... ok
+test_duplicate_source_names_or_partial_unlocked_blocks (test_contract.CostContractTests) ... ok
+test_exact_static_matches_small_cartesian_enumeration (test_contract.CostContractTests) ... ok
+test_feasible_dynamic_loser_is_kept_without_a_gain_gate (test_contract.CostContractTests) ... ok
+test_hardware_or_software_identity_missing_blocks (test_contract.CostContractTests) ... ok
+test_hidden_legacy_energy_scale_is_not_accepted (test_contract.CostContractTests) ... ok
+test_idle_charged_once_to_global_completion (test_contract.CostContractTests) ... ok
+test_lag_not_instant_and_diagnostics_must_match (test_contract.CostContractTests) ... ok
+test_margin_changes_selection_limit_not_hardware_deadline (test_contract.CostContractTests) ... ok
+test_missing_bound_file_after_loading_blocks (test_contract.CostContractTests) ... ok
+test_missing_frequency_or_init_has_no_nominal_fallback (test_contract.CostContractTests) ... ok
+test_missing_per_gpu_pull_or_switch_direction_blocks (test_contract.CostContractTests) ... ok
+test_missing_unlocked_is_not_assumed_equal_to_fmax (test_contract.CostContractTests) ... ok
+test_nonfinite_or_short_operator_window_blocks (test_contract.CostContractTests) ... ok
+test_raw_or_original_receipt_mutation_blocks (test_contract.CostContractTests) ... ok
+test_synthetic_requires_explicit_allowance (test_contract.CostContractTests) ... ok
+test_unsupported_clock_blocks (test_contract.CostContractTests) ... ok
+test_wrong_math_or_units_blocks (test_contract.CostContractTests) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.324s
+
+OK

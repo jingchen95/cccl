@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-20T15:26:54.771440+00:00",
+  "pid": 909,
+  "scope": "local read-only observer; frontend timer is independent",
+  "script": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/reservation_fix_20261120/watch_deferred.py"
+}

@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-20T15:19:36.081192+00:00",
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=20",
+    "-J",
+    "jchen@access.grid5000.fr",
+    "jchen@lille.grid5000.fr",
+    "python3 -B -c 'import subprocess,json\nfrom datetime import datetime\nfrom zoneinfo import ZoneInfo\nz=ZoneInfo('\"'\"'Europe/Stockholm'\"'\"')\nn=json.loads(subprocess.run(['\"'\"'oarnodes'\"'\"','\"'\"'--sql'\"'\"',\"cluster='\"'\"'chuc'\"'\"'\",'\"'\"'-J'\"'\"'],capture_output=True,text=True,check=True,timeout=45).stdout)\nhealth={}\nfor r in n.values() if isinstance(n,dict) else n:\n h=r.get('\"'\"'network_address'\"'\"',r.get('\"'\"'host'\"'\"'));health.setdefault(h,set()).add(r.get('\"'\"'state'\"'\"'))\ng=json.loads(subprocess.run(['\"'\"'oarstat'\"'\"','\"'\"'--gantt'\"'\"','\"'\"'2026-11-23 09:00:00, 2026-11-23 19:00:00'\"'\"','\"'\"'-J'\"'\"'],capture_output=True,text=True,check=True,timeout=60).stdout)\nitems=[]\na=datetime(2026,11,23,9,30,tzinfo=z).timestamp();b=a+25200\nfor r in g['\"'\"'jobs'\"'\"'].values():\n hs=[h for h in r.get('\"'\"'network_address'\"'\"',[]) if h.startswith('\"'\"'chuc-'\"'\"')];s=int(r.get('\"'\"'start_time'\"'\"') or 0);e=int(r.get('\"'\"'stop_time'\"'\"') or 0)\n if not hs or e<=a or s>=b:continue\n be=r.get('\"'\"'queue_name'\"'\"')=='\"'\"'besteffort'\"'\"' or '\"'\"'besteffort'\"'\"' in r.get('\"'\"'types'\"'\"',[])\n hard=not be and (r.get('\"'\"'reservation'\"'\"')=='\"'\"'Scheduled'\"'\"' or r.get('\"'\"'state'\"'\"') in ['\"'\"'Running'\"'\"','\"'\"'Launching'\"'\"','\"'\"'Finishing'\"'\"'])\n items.append(dict(job=r.get('\"'\"'id'\"'\"'),state=r.get('\"'\"'state'\"'\"'),reservation=r.get('\"'\"'reservation'\"'\"'),queue=r.get('\"'\"'queue_name'\"'\"'),types=r.get('\"'\"'types'\"'\"'),hosts=hs,start=datetime.fromtimestamp(s,z).isoformat(),end=datetime.fromtimestamp(e,z).isoformat(),hardblock=hard))\nprint(json.dumps(dict(queried=datetime.now(z).isoformat(),node_health={h:sorted(s) for h,s in health.items()},target_start='\"'\"'2026-11-23 09:30:00+01:00'\"'\"',target_end='\"'\"'2026-11-23 16:30:00+01:00'\"'\"',overlapping_jobs=items),indent=2))\n'"
+  ],
+  "returncode": 255,
+  "stdout": "",
+  "stderr": "ssh: Could not resolve hostname access.grid5000.fr: -65563\nConnection closed by UNKNOWN port 65535\n"
+}

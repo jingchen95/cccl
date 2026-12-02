@@ -1,0 +1,14 @@
+{
+  "status": "AUXILIARY_READER_ACCEPTED_CPU_INTEGRATED_NO_GPU_DATA",
+  "original_reader_sha256": "687cb2860985b3bb95c595d3e88d0f49b12a80e3c5ccbe2a5f26aebded2989b5",
+  "delivered_tests": 30,
+  "additional_targeted_integration_tests": 4,
+  "real_gpu_outputs_read": false,
+  "queued_capture_unchanged": 2248600,
+  "timestamp_note": "quantization companion retained; rounding-aware CPU revalidation if actual records trigger old validator false rejection",
+  "next_parallel_work": {
+    "root": "model_v2 score/select/freeze from observed+explicit assumed terms",
+    "claude_task_prepared": "research_spikes/CLAUDE_BOUNDARY_TIMING_TASK_20261113.txt",
+    "claude_next_start_confirmed": false
+  }
+}

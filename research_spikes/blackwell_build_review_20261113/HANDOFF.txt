@@ -1,0 +1,9 @@
+Completed and stopped. Only blackwell_build_review_20261113/ was written; original Blackwell build/deployment/chain and scientific protocol unchanged. No network, GPU, compile, job or deployment.
+
+Concrete original defect: run_chol_blackwell.sh installed the same cleanup function for EXIT/INT/TERM, deleting temporary_dir before line82 copied evidence. A walltime/SIGTERM could therefore erase partial and already completed results in that runner call.
+
+Private patch: patched/run_chol_blackwell.sh. The EXIT trap captures and returns the original status; INT exits130 and TERM143, invoking EXIT cleanup. Cleanup preserves temporary outputs into output_dir/runs before removal. The normal copy uses the same preservation helper and sets a completion flag, avoiding a second copy on normal EXIT. A failed copy/chmod is reported and temporary evidence remains; cleanup does not retry and delete it. Clock reset behavior is retained. Scientific argv, plan order, clocks, data, success/failure classification and normal status checks are unchanged.
+
+One focused CPU shell smoke passed (0.045s): extracted the ACTUAL patched trap, mocked only sudo/nvidia-smi reset, sent SIGTERM, checked exit143, byte-exact copied partial.log and partial.csv, and removal only after successful retention. bash -n passed. INT130 and copy-failure branches are source-reviewed, not additional tested cases. No other suites rerun.
+
+Use interruption_retention.diff and RETENTION_CPU_VALIDATION.json for hashes. Root may integrate this runner into a new chain/snapshot/deploy identity later; regenerate applicable chain/deploy/runner hashes. Nothing here should become another GPU gate or invalidate normal completed data. Original7h request remains root's policy/resource decision.

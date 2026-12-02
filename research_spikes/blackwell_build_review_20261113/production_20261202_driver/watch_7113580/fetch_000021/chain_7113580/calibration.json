@@ -1,0 +1,83 @@
+{
+ "status": "CALIBRATED from the singleton replay",
+ "binary_sha256": "5378ab29ff8120373aa660195f41cb4b96f946f24f17dd6118d82c2a771f7cdc",
+ "runner_sha256": "45461fad9cb11c8826987cf0ce93c237f5a4f9b8d7819ecb5665fed7266236c4",
+ "plan": "heft1_k2_fmax.csv",
+ "transport": "STAGED_D2H_H2D",
+ "measured_iterations": "2",
+ "region_rows": 1632,
+ "rule": "factor = median measured / curve at the plan clock, applied to time and energy at every clock (declared approximation)",
+ "kinds": {
+  "POTRF_4096": {
+   "clock_mhz": 2430,
+   "n": 32,
+   "measured_median_ms": 18.24015995,
+   "curve_ms": 18.23846435546875,
+   "factor": 1.0000929680535708,
+   "applied": true
+  },
+  "TRSM_4096": {
+   "clock_mhz": 2430,
+   "n": 240,
+   "measured_median_ms": 49.958704,
+   "curve_ms": 50.065406799316406,
+   "factor": 0.9978687320020365,
+   "applied": true
+  },
+  "SYRK_4096": {
+   "clock_mhz": 2430,
+   "n": 240,
+   "measured_median_ms": 47.43761635,
+   "curve_ms": 47.35897445678711,
+   "factor": 1.001660548905776,
+   "applied": true
+  },
+  "GEMM_4096": {
+   "clock_mhz": 2430,
+   "n": 1120,
+   "measured_median_ms": 86.7372131,
+   "curve_ms": 86.69900512695312,
+   "factor": 1.000440696787592,
+   "applied": true
+  }
+ },
+ "receipt": {
+  "plan": {
+   "path": "admitted/plans_blackwell_heft1/heft1_k2_fmax.csv",
+   "sha256": "d09a334acf38213723806e6f0c56be10e562e812c00a4ca5ad6dba8d3a5c8832"
+  },
+  "used_plan": {
+   "path": "step1b_calibration/plans/heft1_k2_fmax.csv",
+   "sha256": "d09a334acf38213723806e6f0c56be10e562e812c00a4ca5ad6dba8d3a5c8832"
+  },
+  "summary": {
+   "path": "step1b_calibration/runs/heft1_k2_fmax/summary.txt",
+   "sha256": "a5b5b7baa66353138da909f83a0b6c7cca69429c087d306ea8f789b2dc794c24"
+  },
+  "raw_runs": {
+   "path": "step1b_calibration/runs/heft1_k2_fmax/raw_runs.csv",
+   "sha256": "6de67c9405f9118990934a6e55ae9e1242fc633b03a4db3befcbdc59be0f59ee"
+  },
+  "region_runs": {
+   "path": "step1b_calibration/runs/heft1_k2_fmax/region_runs.csv",
+   "sha256": "9d7accad05ae9a74312e1cd901df0ac2cf8122bd7a6c08e2f0c258677e73e005"
+  },
+  "logical_tasks": {
+   "path": "step1b_calibration/runs/heft1_k2_fmax/logical_tasks.csv",
+   "sha256": "6190002718bb982a2311f2a7159a552e50b8be5ca7026d443eb4922d8f01944c"
+  },
+  "task_regions": {
+   "path": "step1b_calibration/runs/heft1_k2_fmax/task_regions.csv",
+   "sha256": "121fe163c6ff86c3ad46e3d010aabd10a09307623d1481a06061556b87ce21d1"
+  },
+  "environment": {
+   "path": "step1b_calibration/environment.txt",
+   "sha256": "5a39c5906e6f60fefc8b72b0008575dcfe43a11b7ff3370dfcdfd0a82eef4cbb"
+  },
+  "run_log": {
+   "path": "step1b_calibration/run_log.csv",
+   "sha256": "3f0e696ae08f47e27e0c1cefd55119d7a725f17c9a412d740392a2ccb1e796aa"
+  }
+ },
+ "snapshot_sha256": "24bd2a82755b2cd3d7ccd70903d8d110f00dcbdb3b344d20d07ffe6645f77f1d"
+}

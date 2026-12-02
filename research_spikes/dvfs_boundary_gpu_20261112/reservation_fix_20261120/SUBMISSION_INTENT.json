@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-20T15:22:32.431788+00:00",
+  "remote_root": "/home/jchen/g5k/boundary_fixed_end_20261120_acce7d559fe5",
+  "reservation_start_cet": "2026-11-23 09:30:00",
+  "reservation_end_cet": "2026-11-23 16:30:00",
+  "files": {
+    "reservation_deadline.py": "acce7d559fe5a162a24b67512f16300bb5513d16e8d7283ea2b16072082e3466",
+    "timing_nov23_0930.oar": "f541e948045e9d11c0f708293725985f6f090eb21a74689756b28d3a778fd26a"
+  }
+}

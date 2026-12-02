@@ -1,0 +1,2823 @@
+{
+  "backend": "CUDASTF stream_ctx; task dependencies, not whole-region completion",
+  "batches": 64,
+  "candidate_scope": "batch-local/no-migration/no-SM-split; default/fmax/uniform/per-GPU-static only",
+  "clock_search": "common measured profile grid; static coordinate descent from uniform, not exhaustive",
+  "executor_required_args": [
+    "--rows",
+    "2097152",
+    "--nnz-per-row",
+    "64",
+    "--features",
+    "512",
+    "--switch-mode",
+    "drain"
+  ],
+  "features_contract": "CSV features is metadata ignored by current executor; --features is REQUIRED",
+  "frozen": false,
+  "generation_args": {
+    "batches": 64,
+    "candidate_set": "batch-static",
+    "explicit_shape": true,
+    "features": 512,
+    "inflight": 2,
+    "ks": [
+      1,
+      2,
+      4
+    ],
+    "layers": 3,
+    "nnz_per_row": 64,
+    "out": "/Users/chjing/Documents/cccl/research_spikes/region_scheduler_sim/gcn_large_cpu_20261021_zs0ehmhi/l40s",
+    "platform": "L40S",
+    "profile_set": "large",
+    "ref_ms": null,
+    "rows": 2097152,
+    "slacks": [
+      5.0,
+      10.0,
+      15.0
+    ],
+    "switch_latency": 15.0,
+    "switch_mode": "drain",
+    "workload": "gcn"
+  },
+  "gpu_verified": false,
+  "layers": 3,
+  "limitations": [
+    "isolated profiles have not been calibrated against this large-shape multi-batch executor",
+    "default/unlocked execution is modelled with the max-clock curve, not a new unlocked profile",
+    "slot inputs are initially resident where first used; CSR/weight startup replication is not represented by DAG data edges",
+    "current executor checksum runs initialize each batch input; timing runs reuse slot contents",
+    "no measured deadline feasibility, correctness, memory capacity or realized energy claims"
+  ],
+  "manifest": {
+    "path": "manifest.csv",
+    "sha256": "12fb6bea29012d7375bdc051c15eeae240412ac40c35c6861471f6e3ebc330fe"
+  },
+  "model": {
+    "curves": {
+      "gemm_m2m_k512_n512": {
+        "name": "gemm_m2m_k512_n512",
+        "points": {
+          "210": [
+            203.0950469970703,
+            22638.0
+          ],
+          "465": [
+            91.74630737304688,
+            15117.636363636364
+          ],
+          "720": [
+            59.19424057006836,
+            12444.235294117647
+          ],
+          "975": [
+            43.77382278442383,
+            11135.434782608696
+          ],
+          "1230": [
+            34.80064010620117,
+            10212.827586206897
+          ],
+          "1500": [
+            28.601343154907227,
+            10015.42857142857
+          ],
+          "1755": [
+            27.493375778198242,
+            10372.45945945946
+          ],
+          "2010": [
+            27.99715232849121,
+            10635.111111111111
+          ],
+          "2265": [
+            27.98204803466797,
+            9706.75
+          ],
+          "2520": [
+            28.265472412109375,
+            10630.027777777777
+          ]
+        }
+      },
+      "spmm_n2m_d64_f512": {
+        "name": "spmm_n2m_d64_f512",
+        "points": {
+          "210": [
+            451.0431213378906,
+            81960.66666666667
+          ],
+          "465": [
+            416.3450927734375,
+            79616.0
+          ],
+          "720": [
+            416.2959289550781,
+            80090.33333333333
+          ],
+          "975": [
+            416.2784423828125,
+            75439.66666666667
+          ],
+          "1230": [
+            416.3541564941406,
+            82077.66666666667
+          ],
+          "1500": [
+            416.294921875,
+            83463.33333333333
+          ],
+          "1755": [
+            416.1863708496094,
+            78039.0
+          ],
+          "2010": [
+            416.02252197265625,
+            85605.66666666667
+          ],
+          "2265": [
+            415.9373779296875,
+            83782.66666666667
+          ],
+          "2520": [
+            415.84344482421875,
+            106349.33333333333
+          ]
+        }
+      }
+    },
+    "energy_scale": {},
+    "fine_floor": 210,
+    "fine_step": 60,
+    "grid": [
+      210,
+      465,
+      720,
+      975,
+      1230,
+      1500,
+      1755,
+      2010,
+      2265,
+      2520
+    ],
+    "h2d_aggregate_gb_s": 0.0,
+    "h2d_gb_s_per_gpu": 0.0,
+    "h2d_mj_per_gb": 0.0,
+    "h2d_overlap": false,
+    "idle_default_w": 32.0,
+    "idle_locked_w": 80.0,
+    "kind_time_factor": {},
+    "launch_ms": 0.3,
+    "max_gpus": 4,
+    "name": "L40S",
+    "switch_latency_ms": 0.0,
+    "switch_mj": 1300.0,
+    "switch_ms": 11.3,
+    "task_overhead_ms": 0.2,
+    "transfer": {
+      "direct_mj_per_gb": 0.0,
+      "gb_per_s": 14.29510662315295,
+      "latency_ms": 0.012721,
+      "mj_per_gb": 8538.103940194113,
+      "source": "measured uranus PCIe (gnn_dlrm_full_dag/p2p_curve)"
+    }
+  },
+  "plans": [
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 0
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 2,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 1,
+          "8": 0,
+          "9": 1,
+          "10": 0,
+          "11": 1,
+          "12": 0,
+          "13": 1,
+          "14": 0,
+          "15": 1,
+          "16": 0,
+          "17": 1,
+          "18": 0,
+          "19": 1,
+          "20": 0,
+          "21": 1,
+          "22": 0,
+          "23": 1,
+          "24": 0,
+          "25": 1,
+          "26": 0,
+          "27": 1,
+          "28": 0,
+          "29": 1,
+          "30": 0,
+          "31": 1,
+          "32": 0,
+          "33": 1,
+          "34": 0,
+          "35": 1,
+          "36": 0,
+          "37": 1,
+          "38": 0,
+          "39": 1,
+          "40": 0,
+          "41": 1,
+          "42": 0,
+          "43": 1,
+          "44": 0,
+          "45": 1,
+          "46": 0,
+          "47": 1,
+          "48": 0,
+          "49": 1,
+          "50": 0,
+          "51": 1,
+          "52": 0,
+          "53": 1,
+          "54": 0,
+          "55": 1,
+          "56": 0,
+          "57": 1,
+          "58": 0,
+          "59": 1,
+          "60": 0,
+          "61": 1,
+          "62": 0,
+          "63": 1
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            12
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            29,
+            36
+          ],
+          [
+            35,
+            42
+          ],
+          [
+            41,
+            48
+          ],
+          [
+            47,
+            54
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            59,
+            66
+          ],
+          [
+            65,
+            72
+          ],
+          [
+            71,
+            78
+          ],
+          [
+            77,
+            84
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            89,
+            96
+          ],
+          [
+            95,
+            102
+          ],
+          [
+            101,
+            108
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            113,
+            120
+          ],
+          [
+            119,
+            126
+          ],
+          [
+            125,
+            132
+          ],
+          [
+            131,
+            138
+          ],
+          [
+            137,
+            144
+          ],
+          [
+            143,
+            150
+          ],
+          [
+            149,
+            156
+          ],
+          [
+            155,
+            162
+          ],
+          [
+            161,
+            168
+          ],
+          [
+            167,
+            174
+          ],
+          [
+            173,
+            180
+          ],
+          [
+            179,
+            186
+          ],
+          [
+            185,
+            192
+          ],
+          [
+            191,
+            198
+          ],
+          [
+            197,
+            204
+          ],
+          [
+            203,
+            210
+          ],
+          [
+            209,
+            216
+          ],
+          [
+            215,
+            222
+          ],
+          [
+            221,
+            228
+          ],
+          [
+            227,
+            234
+          ],
+          [
+            233,
+            240
+          ],
+          [
+            239,
+            246
+          ],
+          [
+            245,
+            252
+          ],
+          [
+            251,
+            258
+          ],
+          [
+            257,
+            264
+          ],
+          [
+            263,
+            270
+          ],
+          [
+            269,
+            276
+          ],
+          [
+            275,
+            282
+          ],
+          [
+            281,
+            288
+          ],
+          [
+            287,
+            294
+          ],
+          [
+            293,
+            300
+          ],
+          [
+            299,
+            306
+          ],
+          [
+            305,
+            312
+          ],
+          [
+            311,
+            318
+          ],
+          [
+            317,
+            324
+          ],
+          [
+            323,
+            330
+          ],
+          [
+            329,
+            336
+          ],
+          [
+            335,
+            342
+          ],
+          [
+            341,
+            348
+          ],
+          [
+            347,
+            354
+          ],
+          [
+            353,
+            360
+          ],
+          [
+            359,
+            366
+          ],
+          [
+            365,
+            372
+          ],
+          [
+            371,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "default_k1.csv",
+        "sha256": "7cbcdf704b8a66f163570484e59a29c72397e863216224f7348fa1ebfd3bc493"
+      },
+      "k": 1,
+      "name": "default_k1",
+      "policy": "default",
+      "prediction": {
+        "energy_mj": 22462494.93333319,
+        "switches": 0,
+        "time_ms": 85345.71210937439
+      },
+      "slack_pct": null
+    },
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 0,
+          "1": 0
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "1": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 4,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 2,
+          "2": 1,
+          "3": 3,
+          "4": 0,
+          "5": 2,
+          "6": 1,
+          "7": 3,
+          "8": 0,
+          "9": 2,
+          "10": 1,
+          "11": 3,
+          "12": 0,
+          "13": 2,
+          "14": 1,
+          "15": 3,
+          "16": 0,
+          "17": 2,
+          "18": 1,
+          "19": 3,
+          "20": 0,
+          "21": 2,
+          "22": 1,
+          "23": 3,
+          "24": 0,
+          "25": 2,
+          "26": 1,
+          "27": 3,
+          "28": 0,
+          "29": 2,
+          "30": 1,
+          "31": 3,
+          "32": 0,
+          "33": 2,
+          "34": 1,
+          "35": 3,
+          "36": 0,
+          "37": 2,
+          "38": 1,
+          "39": 3,
+          "40": 0,
+          "41": 2,
+          "42": 1,
+          "43": 3,
+          "44": 0,
+          "45": 2,
+          "46": 1,
+          "47": 3,
+          "48": 0,
+          "49": 2,
+          "50": 1,
+          "51": 3,
+          "52": 0,
+          "53": 2,
+          "54": 1,
+          "55": 3,
+          "56": 0,
+          "57": 2,
+          "58": 1,
+          "59": 3,
+          "60": 0,
+          "61": 2,
+          "62": 1,
+          "63": 3
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            24
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            17,
+            36
+          ],
+          [
+            23,
+            42
+          ],
+          [
+            29,
+            48
+          ],
+          [
+            35,
+            54
+          ],
+          [
+            41,
+            60
+          ],
+          [
+            47,
+            66
+          ],
+          [
+            53,
+            72
+          ],
+          [
+            59,
+            78
+          ],
+          [
+            65,
+            84
+          ],
+          [
+            71,
+            90
+          ],
+          [
+            77,
+            96
+          ],
+          [
+            83,
+            102
+          ],
+          [
+            89,
+            108
+          ],
+          [
+            95,
+            114
+          ],
+          [
+            101,
+            120
+          ],
+          [
+            107,
+            126
+          ],
+          [
+            113,
+            132
+          ],
+          [
+            119,
+            138
+          ],
+          [
+            125,
+            144
+          ],
+          [
+            131,
+            150
+          ],
+          [
+            137,
+            156
+          ],
+          [
+            143,
+            162
+          ],
+          [
+            149,
+            168
+          ],
+          [
+            155,
+            174
+          ],
+          [
+            161,
+            180
+          ],
+          [
+            167,
+            186
+          ],
+          [
+            173,
+            192
+          ],
+          [
+            179,
+            198
+          ],
+          [
+            185,
+            204
+          ],
+          [
+            191,
+            210
+          ],
+          [
+            197,
+            216
+          ],
+          [
+            203,
+            222
+          ],
+          [
+            209,
+            228
+          ],
+          [
+            215,
+            234
+          ],
+          [
+            221,
+            240
+          ],
+          [
+            227,
+            246
+          ],
+          [
+            233,
+            252
+          ],
+          [
+            239,
+            258
+          ],
+          [
+            245,
+            264
+          ],
+          [
+            251,
+            270
+          ],
+          [
+            257,
+            276
+          ],
+          [
+            263,
+            282
+          ],
+          [
+            269,
+            288
+          ],
+          [
+            275,
+            294
+          ],
+          [
+            281,
+            300
+          ],
+          [
+            287,
+            306
+          ],
+          [
+            293,
+            312
+          ],
+          [
+            299,
+            318
+          ],
+          [
+            305,
+            324
+          ],
+          [
+            311,
+            330
+          ],
+          [
+            317,
+            336
+          ],
+          [
+            323,
+            342
+          ],
+          [
+            329,
+            348
+          ],
+          [
+            335,
+            354
+          ],
+          [
+            341,
+            360
+          ],
+          [
+            347,
+            366
+          ],
+          [
+            353,
+            372
+          ],
+          [
+            359,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "default_k2.csv",
+        "sha256": "01636d92c55a7e1e7ad7d3068405368d3d1f0c5f016ffcd3bb05e82b96d06c53"
+      },
+      "k": 2,
+      "name": "default_k2",
+      "policy": "default",
+      "prediction": {
+        "energy_mj": 22462494.933333185,
+        "switches": 0,
+        "time_ms": 42672.85605468744
+      },
+      "slack_pct": null
+    },
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "1": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "2": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "3": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 8,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 1,
+          "5": 3,
+          "6": 5,
+          "7": 7,
+          "8": 0,
+          "9": 2,
+          "10": 4,
+          "11": 6,
+          "12": 1,
+          "13": 3,
+          "14": 5,
+          "15": 7,
+          "16": 0,
+          "17": 2,
+          "18": 4,
+          "19": 6,
+          "20": 1,
+          "21": 3,
+          "22": 5,
+          "23": 7,
+          "24": 0,
+          "25": 2,
+          "26": 4,
+          "27": 6,
+          "28": 1,
+          "29": 3,
+          "30": 5,
+          "31": 7,
+          "32": 0,
+          "33": 2,
+          "34": 4,
+          "35": 6,
+          "36": 1,
+          "37": 3,
+          "38": 5,
+          "39": 7,
+          "40": 0,
+          "41": 2,
+          "42": 4,
+          "43": 6,
+          "44": 1,
+          "45": 3,
+          "46": 5,
+          "47": 7,
+          "48": 0,
+          "49": 2,
+          "50": 4,
+          "51": 6,
+          "52": 1,
+          "53": 3,
+          "54": 5,
+          "55": 7,
+          "56": 0,
+          "57": 2,
+          "58": 4,
+          "59": 6,
+          "60": 1,
+          "61": 3,
+          "62": 5,
+          "63": 7
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            48
+          ],
+          [
+            11,
+            54
+          ],
+          [
+            17,
+            60
+          ],
+          [
+            23,
+            66
+          ],
+          [
+            29,
+            72
+          ],
+          [
+            35,
+            78
+          ],
+          [
+            41,
+            84
+          ],
+          [
+            47,
+            90
+          ],
+          [
+            53,
+            96
+          ],
+          [
+            59,
+            102
+          ],
+          [
+            65,
+            108
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            77,
+            120
+          ],
+          [
+            83,
+            126
+          ],
+          [
+            89,
+            132
+          ],
+          [
+            95,
+            138
+          ],
+          [
+            101,
+            144
+          ],
+          [
+            107,
+            150
+          ],
+          [
+            113,
+            156
+          ],
+          [
+            119,
+            162
+          ],
+          [
+            125,
+            168
+          ],
+          [
+            131,
+            174
+          ],
+          [
+            137,
+            180
+          ],
+          [
+            143,
+            186
+          ],
+          [
+            149,
+            192
+          ],
+          [
+            155,
+            198
+          ],
+          [
+            161,
+            204
+          ],
+          [
+            167,
+            210
+          ],
+          [
+            173,
+            216
+          ],
+          [
+            179,
+            222
+          ],
+          [
+            185,
+            228
+          ],
+          [
+            191,
+            234
+          ],
+          [
+            197,
+            240
+          ],
+          [
+            203,
+            246
+          ],
+          [
+            209,
+            252
+          ],
+          [
+            215,
+            258
+          ],
+          [
+            221,
+            264
+          ],
+          [
+            227,
+            270
+          ],
+          [
+            233,
+            276
+          ],
+          [
+            239,
+            282
+          ],
+          [
+            245,
+            288
+          ],
+          [
+            251,
+            294
+          ],
+          [
+            257,
+            300
+          ],
+          [
+            263,
+            306
+          ],
+          [
+            269,
+            312
+          ],
+          [
+            275,
+            318
+          ],
+          [
+            281,
+            324
+          ],
+          [
+            287,
+            330
+          ],
+          [
+            293,
+            336
+          ],
+          [
+            299,
+            342
+          ],
+          [
+            305,
+            348
+          ],
+          [
+            311,
+            354
+          ],
+          [
+            317,
+            360
+          ],
+          [
+            323,
+            366
+          ],
+          [
+            329,
+            372
+          ],
+          [
+            335,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "default_k4.csv",
+        "sha256": "5ca10dd64f4f230f27086cf90fc2d38d4a5999b99d107f4fe77a6f55e195d7e8"
+      },
+      "k": 4,
+      "name": "default_k4",
+      "policy": "default",
+      "prediction": {
+        "energy_mj": 22462494.933333185,
+        "switches": 0,
+        "time_ms": 21336.428027343787
+      },
+      "slack_pct": null
+    },
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 2520
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 2,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 1,
+          "8": 0,
+          "9": 1,
+          "10": 0,
+          "11": 1,
+          "12": 0,
+          "13": 1,
+          "14": 0,
+          "15": 1,
+          "16": 0,
+          "17": 1,
+          "18": 0,
+          "19": 1,
+          "20": 0,
+          "21": 1,
+          "22": 0,
+          "23": 1,
+          "24": 0,
+          "25": 1,
+          "26": 0,
+          "27": 1,
+          "28": 0,
+          "29": 1,
+          "30": 0,
+          "31": 1,
+          "32": 0,
+          "33": 1,
+          "34": 0,
+          "35": 1,
+          "36": 0,
+          "37": 1,
+          "38": 0,
+          "39": 1,
+          "40": 0,
+          "41": 1,
+          "42": 0,
+          "43": 1,
+          "44": 0,
+          "45": 1,
+          "46": 0,
+          "47": 1,
+          "48": 0,
+          "49": 1,
+          "50": 0,
+          "51": 1,
+          "52": 0,
+          "53": 1,
+          "54": 0,
+          "55": 1,
+          "56": 0,
+          "57": 1,
+          "58": 0,
+          "59": 1,
+          "60": 0,
+          "61": 1,
+          "62": 0,
+          "63": 1
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            12
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            29,
+            36
+          ],
+          [
+            35,
+            42
+          ],
+          [
+            41,
+            48
+          ],
+          [
+            47,
+            54
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            59,
+            66
+          ],
+          [
+            65,
+            72
+          ],
+          [
+            71,
+            78
+          ],
+          [
+            77,
+            84
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            89,
+            96
+          ],
+          [
+            95,
+            102
+          ],
+          [
+            101,
+            108
+          ],
+          [
+            107,
+            114
+          ],
+          [
+            113,
+            120
+          ],
+          [
+            119,
+            126
+          ],
+          [
+            125,
+            132
+          ],
+          [
+            131,
+            138
+          ],
+          [
+            137,
+            144
+          ],
+          [
+            143,
+            150
+          ],
+          [
+            149,
+            156
+          ],
+          [
+            155,
+            162
+          ],
+          [
+            161,
+            168
+          ],
+          [
+            167,
+            174
+          ],
+          [
+            173,
+            180
+          ],
+          [
+            179,
+            186
+          ],
+          [
+            185,
+            192
+          ],
+          [
+            191,
+            198
+          ],
+          [
+            197,
+            204
+          ],
+          [
+            203,
+            210
+          ],
+          [
+            209,
+            216
+          ],
+          [
+            215,
+            222
+          ],
+          [
+            221,
+            228
+          ],
+          [
+            227,
+            234
+          ],
+          [
+            233,
+            240
+          ],
+          [
+            239,
+            246
+          ],
+          [
+            245,
+            252
+          ],
+          [
+            251,
+            258
+          ],
+          [
+            257,
+            264
+          ],
+          [
+            263,
+            270
+          ],
+          [
+            269,
+            276
+          ],
+          [
+            275,
+            282
+          ],
+          [
+            281,
+            288
+          ],
+          [
+            287,
+            294
+          ],
+          [
+            293,
+            300
+          ],
+          [
+            299,
+            306
+          ],
+          [
+            305,
+            312
+          ],
+          [
+            311,
+            318
+          ],
+          [
+            317,
+            324
+          ],
+          [
+            323,
+            330
+          ],
+          [
+            329,
+            336
+          ],
+          [
+            335,
+            342
+          ],
+          [
+            341,
+            348
+          ],
+          [
+            347,
+            354
+          ],
+          [
+            353,
+            360
+          ],
+          [
+            359,
+            366
+          ],
+          [
+            365,
+            372
+          ],
+          [
+            371,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "heft_k1_fmax.csv",
+        "sha256": "9aeaf0902b378bae22a7d70ba80596cdc78045e8051b95076102607d01312e9d"
+      },
+      "k": 1,
+      "name": "heft_k1_fmax",
+      "policy": "heft_fmax",
+      "prediction": {
+        "energy_mj": 22466205.333333254,
+        "switches": 0,
+        "time_ms": 85346.01210937438
+      },
+      "slack_pct": null
+    },
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 2520,
+          "1": 2520
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "1": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 4,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 2,
+          "2": 1,
+          "3": 3,
+          "4": 0,
+          "5": 2,
+          "6": 1,
+          "7": 3,
+          "8": 0,
+          "9": 2,
+          "10": 1,
+          "11": 3,
+          "12": 0,
+          "13": 2,
+          "14": 1,
+          "15": 3,
+          "16": 0,
+          "17": 2,
+          "18": 1,
+          "19": 3,
+          "20": 0,
+          "21": 2,
+          "22": 1,
+          "23": 3,
+          "24": 0,
+          "25": 2,
+          "26": 1,
+          "27": 3,
+          "28": 0,
+          "29": 2,
+          "30": 1,
+          "31": 3,
+          "32": 0,
+          "33": 2,
+          "34": 1,
+          "35": 3,
+          "36": 0,
+          "37": 2,
+          "38": 1,
+          "39": 3,
+          "40": 0,
+          "41": 2,
+          "42": 1,
+          "43": 3,
+          "44": 0,
+          "45": 2,
+          "46": 1,
+          "47": 3,
+          "48": 0,
+          "49": 2,
+          "50": 1,
+          "51": 3,
+          "52": 0,
+          "53": 2,
+          "54": 1,
+          "55": 3,
+          "56": 0,
+          "57": 2,
+          "58": 1,
+          "59": 3,
+          "60": 0,
+          "61": 2,
+          "62": 1,
+          "63": 3
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            24
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            17,
+            36
+          ],
+          [
+            23,
+            42
+          ],
+          [
+            29,
+            48
+          ],
+          [
+            35,
+            54
+          ],
+          [
+            41,
+            60
+          ],
+          [
+            47,
+            66
+          ],
+          [
+            53,
+            72
+          ],
+          [
+            59,
+            78
+          ],
+          [
+            65,
+            84
+          ],
+          [
+            71,
+            90
+          ],
+          [
+            77,
+            96
+          ],
+          [
+            83,
+            102
+          ],
+          [
+            89,
+            108
+          ],
+          [
+            95,
+            114
+          ],
+          [
+            101,
+            120
+          ],
+          [
+            107,
+            126
+          ],
+          [
+            113,
+            132
+          ],
+          [
+            119,
+            138
+          ],
+          [
+            125,
+            144
+          ],
+          [
+            131,
+            150
+          ],
+          [
+            137,
+            156
+          ],
+          [
+            143,
+            162
+          ],
+          [
+            149,
+            168
+          ],
+          [
+            155,
+            174
+          ],
+          [
+            161,
+            180
+          ],
+          [
+            167,
+            186
+          ],
+          [
+            173,
+            192
+          ],
+          [
+            179,
+            198
+          ],
+          [
+            185,
+            204
+          ],
+          [
+            191,
+            210
+          ],
+          [
+            197,
+            216
+          ],
+          [
+            203,
+            222
+          ],
+          [
+            209,
+            228
+          ],
+          [
+            215,
+            234
+          ],
+          [
+            221,
+            240
+          ],
+          [
+            227,
+            246
+          ],
+          [
+            233,
+            252
+          ],
+          [
+            239,
+            258
+          ],
+          [
+            245,
+            264
+          ],
+          [
+            251,
+            270
+          ],
+          [
+            257,
+            276
+          ],
+          [
+            263,
+            282
+          ],
+          [
+            269,
+            288
+          ],
+          [
+            275,
+            294
+          ],
+          [
+            281,
+            300
+          ],
+          [
+            287,
+            306
+          ],
+          [
+            293,
+            312
+          ],
+          [
+            299,
+            318
+          ],
+          [
+            305,
+            324
+          ],
+          [
+            311,
+            330
+          ],
+          [
+            317,
+            336
+          ],
+          [
+            323,
+            342
+          ],
+          [
+            329,
+            348
+          ],
+          [
+            335,
+            354
+          ],
+          [
+            341,
+            360
+          ],
+          [
+            347,
+            366
+          ],
+          [
+            353,
+            372
+          ],
+          [
+            359,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "heft_k2_fmax.csv",
+        "sha256": "1351d2f8458547d3e1349864720ccf5148d12424b311d24829d83861d03e29f9"
+      },
+      "k": 2,
+      "name": "heft_k2_fmax",
+      "policy": "heft_fmax",
+      "prediction": {
+        "energy_mj": 22466229.333333254,
+        "switches": 0,
+        "time_ms": 42673.156054687446
+      },
+      "slack_pct": null
+    },
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 2520,
+          "1": 2520,
+          "2": 2520,
+          "3": 2520
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "1": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "2": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "3": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 8,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 1,
+          "5": 3,
+          "6": 5,
+          "7": 7,
+          "8": 0,
+          "9": 2,
+          "10": 4,
+          "11": 6,
+          "12": 1,
+          "13": 3,
+          "14": 5,
+          "15": 7,
+          "16": 0,
+          "17": 2,
+          "18": 4,
+          "19": 6,
+          "20": 1,
+          "21": 3,
+          "22": 5,
+          "23": 7,
+          "24": 0,
+          "25": 2,
+          "26": 4,
+          "27": 6,
+          "28": 1,
+          "29": 3,
+          "30": 5,
+          "31": 7,
+          "32": 0,
+          "33": 2,
+          "34": 4,
+          "35": 6,
+          "36": 1,
+          "37": 3,
+          "38": 5,
+          "39": 7,
+          "40": 0,
+          "41": 2,
+          "42": 4,
+          "43": 6,
+          "44": 1,
+          "45": 3,
+          "46": 5,
+          "47": 7,
+          "48": 0,
+          "49": 2,
+          "50": 4,
+          "51": 6,
+          "52": 1,
+          "53": 3,
+          "54": 5,
+          "55": 7,
+          "56": 0,
+          "57": 2,
+          "58": 4,
+          "59": 6,
+          "60": 1,
+          "61": 3,
+          "62": 5,
+          "63": 7
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            48
+          ],
+          [
+            11,
+            54
+          ],
+          [
+            17,
+            60
+          ],
+          [
+            23,
+            66
+          ],
+          [
+            29,
+            72
+          ],
+          [
+            35,
+            78
+          ],
+          [
+            41,
+            84
+          ],
+          [
+            47,
+            90
+          ],
+          [
+            53,
+            96
+          ],
+          [
+            59,
+            102
+          ],
+          [
+            65,
+            108
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            77,
+            120
+          ],
+          [
+            83,
+            126
+          ],
+          [
+            89,
+            132
+          ],
+          [
+            95,
+            138
+          ],
+          [
+            101,
+            144
+          ],
+          [
+            107,
+            150
+          ],
+          [
+            113,
+            156
+          ],
+          [
+            119,
+            162
+          ],
+          [
+            125,
+            168
+          ],
+          [
+            131,
+            174
+          ],
+          [
+            137,
+            180
+          ],
+          [
+            143,
+            186
+          ],
+          [
+            149,
+            192
+          ],
+          [
+            155,
+            198
+          ],
+          [
+            161,
+            204
+          ],
+          [
+            167,
+            210
+          ],
+          [
+            173,
+            216
+          ],
+          [
+            179,
+            222
+          ],
+          [
+            185,
+            228
+          ],
+          [
+            191,
+            234
+          ],
+          [
+            197,
+            240
+          ],
+          [
+            203,
+            246
+          ],
+          [
+            209,
+            252
+          ],
+          [
+            215,
+            258
+          ],
+          [
+            221,
+            264
+          ],
+          [
+            227,
+            270
+          ],
+          [
+            233,
+            276
+          ],
+          [
+            239,
+            282
+          ],
+          [
+            245,
+            288
+          ],
+          [
+            251,
+            294
+          ],
+          [
+            257,
+            300
+          ],
+          [
+            263,
+            306
+          ],
+          [
+            269,
+            312
+          ],
+          [
+            275,
+            318
+          ],
+          [
+            281,
+            324
+          ],
+          [
+            287,
+            330
+          ],
+          [
+            293,
+            336
+          ],
+          [
+            299,
+            342
+          ],
+          [
+            305,
+            348
+          ],
+          [
+            311,
+            354
+          ],
+          [
+            317,
+            360
+          ],
+          [
+            323,
+            366
+          ],
+          [
+            329,
+            372
+          ],
+          [
+            335,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "heft_k4_fmax.csv",
+        "sha256": "dd21f919faccc5da372a25a6d1bb51fd77900d428a68e096b54e912677f76b80"
+      },
+      "k": 4,
+      "name": "heft_k4_fmax",
+      "policy": "heft_fmax",
+      "prediction": {
+        "energy_mj": 22466277.333333254,
+        "switches": 0,
+        "time_ms": 21336.72802734379
+      },
+      "slack_pct": null
+    },
+    {
+      "audit": {
+        "batch_local": true,
+        "clocks_mhz": {
+          "0": 975,
+          "1": 975,
+          "2": 975,
+          "3": 975
+        },
+        "memory": {
+          "capacity_verified": false,
+          "caveat": "workspace per global slot per GPU plus runtime/library allocations are unmeasured; +1 GiB is only the executor's existing allowance",
+          "csr_and_weight_replica_bytes_per_gpu": 1083179012,
+          "dense_buffer_bytes": 4294967296,
+          "per_gpu": {
+            "0": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "1": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "2": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            },
+            "3": {
+              "dense_csr_weight_lower_bound_bytes": 26852982788,
+              "executor_preflight_estimate_bytes": 27926724612,
+              "slots_touched": 2
+            }
+          },
+          "three_dense_buffers_per_slot_bytes": 12884901888,
+          "workspace_allocations_per_gpu": 8,
+          "workspace_size_bytes": null
+        },
+        "slot_of_batch": {
+          "0": 0,
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 1,
+          "5": 3,
+          "6": 5,
+          "7": 7,
+          "8": 0,
+          "9": 2,
+          "10": 4,
+          "11": 6,
+          "12": 1,
+          "13": 3,
+          "14": 5,
+          "15": 7,
+          "16": 0,
+          "17": 2,
+          "18": 4,
+          "19": 6,
+          "20": 1,
+          "21": 3,
+          "22": 5,
+          "23": 7,
+          "24": 0,
+          "25": 2,
+          "26": 4,
+          "27": 6,
+          "28": 1,
+          "29": 3,
+          "30": 5,
+          "31": 7,
+          "32": 0,
+          "33": 2,
+          "34": 4,
+          "35": 6,
+          "36": 1,
+          "37": 3,
+          "38": 5,
+          "39": 7,
+          "40": 0,
+          "41": 2,
+          "42": 4,
+          "43": 6,
+          "44": 1,
+          "45": 3,
+          "46": 5,
+          "47": 7,
+          "48": 0,
+          "49": 2,
+          "50": 4,
+          "51": 6,
+          "52": 1,
+          "53": 3,
+          "54": 5,
+          "55": 7,
+          "56": 0,
+          "57": 2,
+          "58": 4,
+          "59": 6,
+          "60": 1,
+          "61": 3,
+          "62": 5,
+          "63": 7
+        },
+        "slot_reuse_edges": [
+          [
+            5,
+            48
+          ],
+          [
+            11,
+            54
+          ],
+          [
+            17,
+            60
+          ],
+          [
+            23,
+            66
+          ],
+          [
+            29,
+            72
+          ],
+          [
+            35,
+            78
+          ],
+          [
+            41,
+            84
+          ],
+          [
+            47,
+            90
+          ],
+          [
+            53,
+            96
+          ],
+          [
+            59,
+            102
+          ],
+          [
+            65,
+            108
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            77,
+            120
+          ],
+          [
+            83,
+            126
+          ],
+          [
+            89,
+            132
+          ],
+          [
+            95,
+            138
+          ],
+          [
+            101,
+            144
+          ],
+          [
+            107,
+            150
+          ],
+          [
+            113,
+            156
+          ],
+          [
+            119,
+            162
+          ],
+          [
+            125,
+            168
+          ],
+          [
+            131,
+            174
+          ],
+          [
+            137,
+            180
+          ],
+          [
+            143,
+            186
+          ],
+          [
+            149,
+            192
+          ],
+          [
+            155,
+            198
+          ],
+          [
+            161,
+            204
+          ],
+          [
+            167,
+            210
+          ],
+          [
+            173,
+            216
+          ],
+          [
+            179,
+            222
+          ],
+          [
+            185,
+            228
+          ],
+          [
+            191,
+            234
+          ],
+          [
+            197,
+            240
+          ],
+          [
+            203,
+            246
+          ],
+          [
+            209,
+            252
+          ],
+          [
+            215,
+            258
+          ],
+          [
+            221,
+            264
+          ],
+          [
+            227,
+            270
+          ],
+          [
+            233,
+            276
+          ],
+          [
+            239,
+            282
+          ],
+          [
+            245,
+            288
+          ],
+          [
+            251,
+            294
+          ],
+          [
+            257,
+            300
+          ],
+          [
+            263,
+            306
+          ],
+          [
+            269,
+            312
+          ],
+          [
+            275,
+            318
+          ],
+          [
+            281,
+            324
+          ],
+          [
+            287,
+            330
+          ],
+          [
+            293,
+            336
+          ],
+          [
+            299,
+            342
+          ],
+          [
+            305,
+            348
+          ],
+          [
+            311,
+            354
+          ],
+          [
+            317,
+            360
+          ],
+          [
+            323,
+            366
+          ],
+          [
+            329,
+            372
+          ],
+          [
+            335,
+            378
+          ]
+        ],
+        "sm_split": false,
+        "static_clocks": true,
+        "status": "CPU-preparation/not-frozen/not-GPU-verified"
+      },
+      "file": {
+        "path": "heft_k4_uniform_s5.csv",
+        "sha256": "e986e3b1e3cf3596f98006d61fdc4e0d8652e62eed932ce850c41fc9ed33c444"
+      },
+      "k": 4,
+      "name": "heft_k4_uniform_s5",
+      "policy": "heft+uniform",
+      "prediction": {
+        "energy_mj": 16628659.478260875,
+        "switches": 0,
+        "time_ms": 22102.008728027384
+      },
+      "slack_pct": 5.0
+    }
+  ],
+  "profile_provenance": {
+    "clock_grid": [
+      210,
+      465,
+      720,
+      975,
+      1230,
+      1500,
+      1755,
+      2010,
+      2265,
+      2520
+    ],
+    "curve_kinds": [
+      "spmm_n2m_d64_f512",
+      "gemm_m2m_k512_n512"
+    ],
+    "directory": "gnn_shape_headroom/results/minerva/shapes_278225",
+    "files": [
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/status.txt",
+        "sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/environment.txt",
+        "sha256": "59338c6a1da815235d4955a5b273bb244fdb96d366341d35ee53668ba21b3f95"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f1230_gpu0.csv",
+        "sha256": "d43c7687e5575f35db38c24135731815b95811732af6b18a8e93255e4196537e"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f1500_gpu1.csv",
+        "sha256": "cc61a11684593d48ecace7c20e8e89d4cddbd021b60c062b0b7db25d48f77676"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f1755_gpu2.csv",
+        "sha256": "e44808889d502566777558339426f00c1c1c9b2e7d634c093112903545cc7d5a"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f2010_gpu3.csv",
+        "sha256": "d340163652e518a640bb8b0072251d4f4f94e862c29c192d1a8f4867f9584ad8"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f210_gpu0.csv",
+        "sha256": "558a1bbc0257638661e72c545f4bf10dd03aba4cc22a7662edf833c4f95a3d73"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f2265_gpu0.csv",
+        "sha256": "10bd0927f96c59a075c5cc1787a9ab469225f700e73f68bd428ea766721be383"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f2520_gpu1.csv",
+        "sha256": "27d5864cf43ffe58bfc10cfea6071a1a9315e8c062a91073ab2c1bc71dae12d7"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f465_gpu1.csv",
+        "sha256": "31f8fbc5246ca22bb2b5161701886ba71155f08a4cb0aa24327d8aa28a38adbc"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f720_gpu2.csv",
+        "sha256": "a18e98b6fbcefd9ffc8f16cb4efffa4713b3002c47bf14ea23fa63d173c3ae89"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/spmm_n2m_d64_f512_f975_gpu3.csv",
+        "sha256": "eda94f3ec018a9afbabefdee97c386694a0adcdf5e362b982e3243d89f11dab8"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f1230_gpu0.csv",
+        "sha256": "41f8d6dad587f901fdbd2a1ef2b3ba23d535f1be1878a4678c857cdf521b3bfb"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f1500_gpu1.csv",
+        "sha256": "f321f9d7b32949e4a33b1feb2af915f6877c14c0e81d23a4b1f2f7792d5533cf"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f1755_gpu2.csv",
+        "sha256": "ed52e913086240c19873b4e4fcc1ece56e8478e986ec3ceb3a48d6b25d09f10b"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f2010_gpu3.csv",
+        "sha256": "c4c8094a5df22771988435b8657ff9d46388de80108a70b12347008b10ff6bef"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f210_gpu0.csv",
+        "sha256": "e56e80fad87e3901fdcc076d1e96277e86f415903c6bdf52af3157ac73720e4f"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f2265_gpu0.csv",
+        "sha256": "83ec18e4485adb9222cbe9d5c8f63e990aa09e7ea9a3e47d01cc9d813cbe4f14"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f2520_gpu1.csv",
+        "sha256": "886fbb3d0838c24e0122d0de5e215f4e6fa11d9d5d24fe79d97999cf21a9cb3b"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f465_gpu1.csv",
+        "sha256": "18f510d35c20865b284fbb5035a0bdfe154d8833ef464c857957a2b2041ef1a8"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f720_gpu2.csv",
+        "sha256": "78d6238917b7309698f4632635b6690ea70bdcd7d30a4a412b0aaf333ab7212c"
+      },
+      {
+        "path": "gnn_shape_headroom/results/minerva/shapes_278225/workers/gemm_m2m_k512_n512_f975_gpu3.csv",
+        "sha256": "50f5c3ced5aeaa62f96601434b2c522692eb9c5c685332c677e53203bc98a66c"
+      }
+    ],
+    "gpu_pooling": "per-frequency medians across available GPU samples; identical-GPU assumption",
+    "old_energy_calibration": "disabled",
+    "profile_set": "large",
+    "sm_partition_model": "disabled: no matching large-shape profiles",
+    "validation": "PASS/configuration/clock/device/finite-positive-samples; not executor verification"
+  },
+  "reference_ms": 21336.428027343787,
+  "reference_source": "model-only fastest max-k default/fmax; not a measured reference",
+  "shape": {
+    "features": 512,
+    "gemm_kind": "gemm_m2m_k512_n512",
+    "nnz_per_row": 64,
+    "rows": 2097152,
+    "spmm_kind": "spmm_n2m_d64_f512"
+  },
+  "slots_per_gpu": 2,
+  "source_files": [
+    {
+      "path": "research_spikes/region_scheduler_sim/make_g2_plans.py",
+      "sha256": "89f7d06e1692921efea6ec7de201031be20739a009e3223cc0036cfa5c018ce8"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/gcn_preparation.py",
+      "sha256": "1edc7eab5f00cc2c6d52831884772643d51b26bd3e325572c844ff0f138f469c"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/workloads.py",
+      "sha256": "45d182c13348a3b71a0b194c0e09bb4860068a6feab781e61d2bba11b8032522"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/export_plan.py",
+      "sha256": "38311bf7e58483feaad0c2ae5adbb8d7637b920e91dd1320d5cc861969314598"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/platforms.py",
+      "sha256": "36d8d63c442f98628e56e0220ee527b33a1a64619e3187a90704f622a6c0daf5"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/model.py",
+      "sha256": "b73e9e903674a53bae65bfaaeafa3bf543e893a533c9092724413a966ac2944c"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/policies.py",
+      "sha256": "90bfe7aca88db6be80d215527259f5be7f6a04b9805aa11ff8e63c17c4839479"
+    },
+    {
+      "path": "research_spikes/region_scheduler_sim/simulator.py",
+      "sha256": "8829405d85f906cea6b651c30d24ad1daccd4ef9867f3cc9e33a21f92b3157a9"
+    },
+    {
+      "path": "research_spikes/planned_gcn_stf/src/planned_gcn_stf.cu",
+      "sha256": "9d8826122b3172c952927e24f5f2a2a12fc695356b367f96b478257d933f0adf"
+    }
+  ],
+  "status": "CPU-preparation/not-frozen/not-GPU-verified"
+}

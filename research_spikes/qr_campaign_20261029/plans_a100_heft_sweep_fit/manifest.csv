@@ -1,0 +1,15 @@
+plan,alias,policy,k,slack_pct,pred_time_ms,pred_energy_mj,pred_switches,regions,published,splits,deadline_ms,file
+heft_k4_uniform_1410,,heft+uniform,4,,6403.55,7848248,0,648,0,,,heft_k4_uniform_1410.csv
+heft_k4_uniform_1335,,heft+uniform,4,,6690.5,7082664,0,648,0,,,heft_k4_uniform_1335.csv
+heft_k4_uniform_1275,,heft+uniform,4,,6928.37,6460551,0,648,0,,,heft_k4_uniform_1275.csv
+heft_k4_uniform_1260,,heft+uniform,4,,7006.63,6355414,0,648,0,,,heft_k4_uniform_1260.csv
+heft_k4_uniform_1200,,heft+uniform,4,,7319.68,5908325,0,648,0,,,heft_k4_uniform_1200.csv
+heft_k4_uniform_1140,,heft+uniform,4,,7632.93,5560251,0,648,0,,,heft_k4_uniform_1140.csv
+heft_k4_uniform_1005,,heft+uniform,4,,8529.94,5826906,0,648,0,,,heft_k4_uniform_1005.csv
+heft_k4_static_s10,,heft+static,4,10.0,6868.9,6614985,0,648,0,,,heft_k4_static_s10.csv
+heft_k4_dp_s5,,heft+dp,4,5.0,6576.53,7428644,15,648,0,,6723.73,heft_k4_dp_s5.csv
+heft_k4_dp_s10,,heft+dp,4,10.0,7043.9,6512806,39,648,0,,7043.91,heft_k4_dp_s10.csv
+heft_k4_dp_s15,,heft+dp,4,15.0,7090.01,6243999,7,649,0,,7364.09,heft_k4_dp_s15.csv
+heft_k4_dpmean_s5,,heft+dpmean,4,5.0,6620.03,7594542,0,648,0,,6723.73,heft_k4_dpmean_s5.csv
+heft_k4_dpmean_s10,,heft+dpmean,4,10.0,6993.25,6477200,0,648,0,,7043.91,heft_k4_dpmean_s10.csv
+heft_k4_dpmean_s15,,heft+dpmean,4,15.0,7006.63,6355414,0,649,0,,7364.09,heft_k4_dpmean_s15.csv

@@ -1,0 +1,105 @@
+{
+  "status": "ACTUAL_COMPONENT_ARITHMETIC_VERIFIED",
+  "formal_result": false,
+  "gpu_executed": false,
+  "inputs": {
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/actual_analysis_deployment_20261113/returned/auxiliary_observations.json": "6618a10c8695aaff72179684c5a8643e8913370b215ff5ce38a71a3b09dec5d5",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/capture_continuation_deployment_20261113/watch_2248621/fetch_000023/results_2248621/dynamic_trace_k8/run/application/switches.csv": "b582dbcc8f13749c43eded86c6ef7e3d336332abc06dbe48976ff47cb373cb82"
+  },
+  "patched_sources": {
+    "model.py": "181ccf8ffa116100beda9778f297be54a88b41f7421285eb3942bcf9b95f8cc9",
+    "prepare.py": "acaf7e82e42081cb3a891c72f4e45cf549b5168eec3e4d5a937e1dce5bc21165"
+  },
+  "numerical_scope": "one targeted arithmetic check; raw248 measured calls, all4GPUs; exact rational equality plus loaded-model numeric agreement",
+  "unchanged": "pull medians, lag diagnostics, Model scoring and every selection/control rule",
+  "checks": [
+    {
+      "gpu": 0,
+      "counts": {
+        "up": 32,
+        "down": 30
+      },
+      "request_mean_ms": {
+        "up": 18.9128796875,
+        "down": 24.543510666666666
+      },
+      "previous_request_median_ms": {
+        "up": 8.50845,
+        "down": 7.520165
+      },
+      "observed_per_replay_total_ms": [
+        670.85041,
+        670.66706
+      ],
+      "weighted_16up_15down_mean_ms": 670.758735,
+      "observed_mean_per_replay_total_ms": 670.758735,
+      "exact_rational_equality": true
+    },
+    {
+      "gpu": 1,
+      "counts": {
+        "up": 32,
+        "down": 30
+      },
+      "request_mean_ms": {
+        "up": 18.47741875,
+        "down": 24.985831
+      },
+      "previous_request_median_ms": {
+        "up": 7.710225,
+        "down": 7.7659899999999995
+      },
+      "observed_per_replay_total_ms": [
+        636.08917,
+        704.76316
+      ],
+      "weighted_16up_15down_mean_ms": 670.426165,
+      "observed_mean_per_replay_total_ms": 670.426165,
+      "exact_rational_equality": true
+    },
+    {
+      "gpu": 2,
+      "counts": {
+        "up": 32,
+        "down": 30
+      },
+      "request_mean_ms": {
+        "up": 19.5996271875,
+        "down": 26.560379666666666
+      },
+      "previous_request_median_ms": {
+        "up": 7.706695,
+        "down": 7.8036200000000004
+      },
+      "observed_per_replay_total_ms": [
+        653.61341,
+        770.38605
+      ],
+      "weighted_16up_15down_mean_ms": 711.99973,
+      "observed_mean_per_replay_total_ms": 711.99973,
+      "exact_rational_equality": true
+    },
+    {
+      "gpu": 3,
+      "counts": {
+        "up": 32,
+        "down": 30
+      },
+      "request_mean_ms": {
+        "up": 18.1590021875,
+        "down": 25.206250333333333
+      },
+      "previous_request_median_ms": {
+        "up": 8.922654999999999,
+        "down": 6.980475
+      },
+      "observed_per_replay_total_ms": [
+        631.18089,
+        706.09469
+      ],
+      "weighted_16up_15down_mean_ms": 668.63779,
+      "observed_mean_per_replay_total_ms": 668.63779,
+      "exact_rational_equality": true
+    }
+  ]
+}

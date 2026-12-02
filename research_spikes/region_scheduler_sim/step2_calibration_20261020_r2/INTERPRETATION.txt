@@ -1,0 +1,50 @@
+Step 2 development calibration, 2026-10-20
+
+This is a small CPU/simulator check while A100 one-call granularity job 2236243 is waiting.
+It does not advance the hardware/model gate or establish a large-DAG energy benefit.
+
+Controlled space
+  A100, 3x3 tiles of 4096, ten tasks, two identical GPUs, task-ID priority.
+  Cuts: merged and one-task-per-region. Static MHz grid: 480/660/840/1020/1200/1380/1410.
+  All A/B/C and the fresh oracle use the same external reference: 34.03947814187622 ms.
+  Slacks: 5/10/15%; seeds: 0/1/2; C budget: 3000 calls per slack/seed, split 1500 per cut.
+  Static A/B tables: 196 calls shared across slacks/seeds. Fresh restricted oracle: 50,176 calls.
+  Protocol was saved before comparison and oracle execution; model/source identities remained stable.
+
+What changed
+  The first run in ../step2_calibration_20261020/ skipped C when no structured mapping had a
+  feasible static vector. Those artifacts remain unchanged. The comparison driver now uses
+  each family/cut's lowest-penalty already-enumerated vector when no feasible vector exists.
+  No clock grid, mapping family, reference, cut, task order or search budget was added.
+  A/B static solvers and the B incumbent retention rule remain unchanged.
+
+Observed result
+  For every slack, both A and B are infeasible in this fixed-priority structured mapping space.
+  C finds a feasible restricted-oracle optimum in all 9 runs, within floating-point tolerance.
+  All 9 runs use exactly 3000 calls; every cut stays within its 1500-call allocation.
+
+  slack    oracle time (ms)   oracle energy (mJ)   C feasible seeds   worst C gap (stock-energy points)
+    5       35.545650375       16917.575479             3/3                     0
+   10       36.939829931       16115.288526             3/3                     0
+   15       38.861636214       15133.172089             3/3                     0
+
+Interpretation limits
+  The external reference comes from legacy plans with their own task orders. Fixing all methods
+  to task-ID priority changes the HEFT/owner pipeline. Infeasibility here does not establish that
+  the normal HEFT pipeline, or a strong placement-refinement-then-clock method, is infeasible.
+  This is a solver feasibility/recovery calibration, not a finite C-minus-B energy comparison;
+  B has no feasible energy, so neither that energy improvement nor a B-to-C recovery ratio exists.
+  This is development data, not held-out search reliability or evidence that joint optimization
+  is necessary. The restricted oracle does not enumerate task orders or per-region clocks.
+  Candidate-specific materialized copy dependencies, graph memory and hardware replay remain untested.
+
+Verification
+  The 18 comparison/search CPU unit tests pass, including the infeasible-start regression.
+  assessment.json: 27 feasibility, oracle-regret and total-budget invariants pass.
+  integrity_checks.json: 38 additional oracle-count, per-cut-budget, start-count and source checks pass;
+  it also records this runner and output hashes. PASS concerns those checks, not a hardware claim.
+
+Formal next step
+  Inspect 2236243 configuration/verification identity before its timings; validate model cut decisions.
+  Then freeze a common reference, executor/model and permitted search space for the large-DAG A/B/C
+  comparison, materialize each finalist's own structure, and verify/replay the selected candidates.

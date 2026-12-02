@@ -1,0 +1,180 @@
+{
+ "status": "ADMITTED from the node's memory.total",
+ "estimator": {
+  "margin_gib": 2.0,
+  "workspace_mib": 128.0,
+  "region_buffers": true
+ },
+ "tile_bytes": 134217728,
+ "capacity_bytes": {
+  "0": 102641958912,
+  "1": 102641958912
+ },
+ "capacity_source": "/home/jchen/g5k/blackwell_chain_20261130_f08dcda02543/results/chain_7101105/step0_node/gpu_memory.csv",
+ "capacity_sha256": "20a2e3e5b01e69bc1cc0b77b0dcb6cae3cf1a1dde3bf27be0cafc46c30e4e5f6",
+ "usable_bytes_per_gpu": 100494475264.0,
+ "families": {
+  "plans_blackwell_heft1": {
+   "default_k2": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 36641439744,
+     "1": 16240345088
+    },
+    "worst_bytes": 36641439744,
+    "conservative_worst_bytes": 37580963840,
+    "fits": true
+   },
+   "heft1_k2_fmax": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 28185722880,
+     "1": 26843545600
+    },
+    "worst_bytes": 28185722880,
+    "conservative_worst_bytes": 29259464704,
+    "fits": true
+   }
+  },
+  "plans_blackwell_heft": {
+   "default_k1": {
+    "k": 1,
+    "per_gpu_bytes": {
+     "0": 38654705664
+    },
+    "worst_bytes": 38654705664,
+    "conservative_worst_bytes": 38654705664,
+    "fits": true
+   },
+   "default_k2": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 36641439744,
+     "1": 16240345088
+    },
+    "worst_bytes": 36641439744,
+    "conservative_worst_bytes": 37580963840,
+    "fits": true
+   },
+   "heft_k1_fmax": {
+    "k": 1,
+    "per_gpu_bytes": {
+     "0": 38654705664
+    },
+    "worst_bytes": 38654705664,
+    "conservative_worst_bytes": 38654705664,
+    "fits": true
+   },
+   "heft_k2_fmax": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 28185722880,
+     "1": 26843545600
+    },
+    "worst_bytes": 28185722880,
+    "conservative_worst_bytes": 29259464704,
+    "fits": true
+   },
+   "heft_k2_dp_s5": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 28185722880,
+     "1": 26843545600
+    },
+    "worst_bytes": 28185722880,
+    "conservative_worst_bytes": 29259464704,
+    "fits": true
+   },
+   "heft_k2_dpmean_s5": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 28185722880,
+     "1": 26843545600
+    },
+    "worst_bytes": 28185722880,
+    "conservative_worst_bytes": 29259464704,
+    "fits": true
+   },
+   "heft_k2_uniform_s15": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 28185722880,
+     "1": 26843545600
+    },
+    "worst_bytes": 28185722880,
+    "conservative_worst_bytes": 29259464704,
+    "fits": true
+   }
+  },
+  "plans_blackwell_own": {
+   "default_k1": {
+    "k": 1,
+    "per_gpu_bytes": {
+     "0": 38654705664
+    },
+    "worst_bytes": 38654705664,
+    "conservative_worst_bytes": 38654705664,
+    "fits": true
+   },
+   "default_k2": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 36641439744,
+     "1": 16240345088
+    },
+    "worst_bytes": 36641439744,
+    "conservative_worst_bytes": 37580963840,
+    "fits": true
+   },
+   "own_k1_fmax": {
+    "k": 1,
+    "per_gpu_bytes": {
+     "0": 36641439744
+    },
+    "worst_bytes": 36641439744,
+    "conservative_worst_bytes": 38654705664,
+    "fits": true
+   },
+   "own_k2_fmax": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 27380416512,
+     "1": 27246198784
+    },
+    "worst_bytes": 27380416512,
+    "conservative_worst_bytes": 28319940608,
+    "fits": true
+   },
+   "own_k2_dp_s5": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 27380416512,
+     "1": 27246198784
+    },
+    "worst_bytes": 27380416512,
+    "conservative_worst_bytes": 28319940608,
+    "fits": true
+   },
+   "own_k2_dp_s10": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 27380416512,
+     "1": 27246198784
+    },
+    "worst_bytes": 27380416512,
+    "conservative_worst_bytes": 28319940608,
+    "fits": true
+   },
+   "own_k2_dpmean_s10": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 27380416512,
+     "1": 27246198784
+    },
+    "worst_bytes": 27380416512,
+    "conservative_worst_bytes": 28319940608,
+    "fits": true
+   }
+  }
+ }
+}

@@ -1,0 +1,433 @@
+{
+  "status": "simulation-only/current-model-exploratory",
+  "limitations": [
+    "serial intra-region execution model; no explicit graph submission gap",
+    "no candidate-specific materialised copy-order dependencies imported",
+    "no graph-memory capacity model; candidates are not materialised or hardware-verified",
+    "C minus B measures refinement beyond structured mappings, not superiority over an equally strong placement-refinement-then-clock search",
+    "a cut without a feasible portfolio start is skipped, not proven infeasible for all mappings"
+  ],
+  "fixed_space": {
+    "platform": "A100",
+    "k": 2,
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "priority": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "clock_levels_mhz": [
+      480,
+      660,
+      840,
+      1020,
+      1200,
+      1380,
+      1410
+    ],
+    "cuts": [
+      "merged",
+      "single"
+    ],
+    "families": [
+      "heft",
+      "own"
+    ],
+    "assignments": {
+      "heft": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "own": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "reference_ms": 34.03947814187622,
+    "reference_source": "explicit --ref-ms",
+    "max_clock_fastest": {
+      "family": "heft",
+      "cut": "merged",
+      "assignment": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock_indices": [
+        6,
+        6
+      ],
+      "clocks_mhz": [
+        1410,
+        1410
+      ],
+      "time_ms": 45.36277977478027,
+      "energy_mj": 21813.325519139158,
+      "origin": "exhaustive-static"
+    }
+  },
+  "model_identity": {
+    "platform_sha256": "ff1d15a41a944dec5ef1852580b4e855ed48d000d8b330377af9c87d746be4be",
+    "source_sha256": {
+      "joint_search.py": "120daaf6dde72dd8b9137e20d53f69a254fd882ec3223a8514e91f4b8638a989",
+      "model.py": "b73e9e903674a53bae65bfaaeafa3bf543e893a533c9092724413a966ac2944c",
+      "policies.py": "90bfe7aca88db6be80d215527259f5be7f6a04b9805aa11ff8e63c17c4839479",
+      "simulator.py": "88ee621fdd114ae0fb0c346e1f8509865891bb1671e5c2f285a9b0ecda8d3469",
+      "platforms.py": "e0602315ccb1be43ace87d45137c8cb9caffbffa6a80171728b083b0fe7a0dba",
+      "workloads.py": "30a95ce18bc3b4ba8bad7b28f51ec753af4e9d673789b07f04ff148e43bcd614",
+      "compare_static_joint.py": "65477bceb17ef4109e47bd3f2b315478a7e39889e5adb58e6f110b651abda055"
+    },
+    "region_deps": true,
+    "policy_options": {
+      "OWNER_BOUNDARIES": false,
+      "MAX_REGION_TASKS": 0,
+      "QR_OWNER": "trailing",
+      "MERGE_SAME_CLOCK": true
+    },
+    "dag_sha256": "0773ad9231f44b42ecdf5d2172e105a3117a87404ba0030f2ff7c3592d63ff70"
+  },
+  "static_optimisation": {
+    "solver": "exhaustive identical per-GPU clock grid for A and B",
+    "vectors_per_structure": 49,
+    "max_static_vectors": 1000,
+    "structures": 4,
+    "used_calls": 196,
+    "elapsed_s": 0.03063966699999998,
+    "max_clock_selection_calls": 4,
+    "max_clock_selection_s": 0.000651958000000008,
+    "A_calls_including_structure_selection": 52,
+    "A_clock_enumeration_s": 0.0074526660000000244,
+    "B_additional_calls_after_A": 144,
+    "B_additional_s_after_A": 0.02253466699999998,
+    "accounting": "shared static tables/cache reused across slacks and seeds; B includes A"
+  },
+  "refinement": {
+    "budget_per_slack_seed": 3000,
+    "allocation_by_cut": {
+      "merged": 1500,
+      "single": 1500
+    },
+    "budget_scope": "all refinement Evaluator cache misses, including explicit start evaluations",
+    "accounting": "additional to static enumeration; each seed/cut uses a fresh cache",
+    "incumbent_rule": "C always retains the best feasible B candidate, including at zero budget"
+  },
+  "results": [
+    {
+      "slack_pct": 5,
+      "deadline_ms": 35.74145204897003,
+      "A_sequential": null,
+      "B_portfolio": null,
+      "C_joint": [
+        {
+          "seed": 0,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 2.6207999999999787e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 4.170000000025542e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 2.910000000133639e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.545899999999545e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.669999999953653e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6700000002312088e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4542000000006272e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 2.0900000000101393e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.669999999953653e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slack_pct": 10,
+      "deadline_ms": 37.44342595606384,
+      "A_sequential": null,
+      "B_portfolio": null,
+      "C_joint": [
+        {
+          "seed": 0,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4374999999983151e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.669999999953653e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6700000002312088e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4542000000006272e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.669999999953653e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6700000002312088e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4583000000012447e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.669999999953653e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6599999999589166e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slack_pct": 15,
+      "deadline_ms": 39.14539986315764,
+      "A_sequential": null,
+      "B_portfolio": null,
+      "C_joint": [
+        {
+          "seed": 0,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4165999999982137e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 2.0800000000154029e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6599999999589166e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4500000000000624e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 2.0800000000154029e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6700000002312088e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "selected": null,
+          "used_calls": 0,
+          "elapsed_s": 1.4415999999989326e-05,
+          "cuts": [
+            {
+              "cut": "merged",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6599999999589166e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            },
+            {
+              "cut": "single",
+              "allocated_calls": 1500,
+              "used_calls": 0,
+              "elapsed_s": 1.6599999999589166e-07,
+              "initial_starts": 0,
+              "feasible_evaluated": 0,
+              "skip_reason": "no feasible portfolio start at this cut",
+              "best_energy_checkpoints": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

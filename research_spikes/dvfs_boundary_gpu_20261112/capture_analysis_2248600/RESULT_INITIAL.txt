@@ -1,0 +1,26 @@
+Initial read-only result, OAR2248600
+
+Host chuc-7; scheduler start2026-11-13 11:41:23CET, stop11:41:59CET. Terminal OAR state Terminated with raw exit_code256 (application-level capture failure, not a complete capture). capture_status.json says CAPTURE_FAILED after29.38026375 seconds, formal_result=false, real_campaign_freeze=false.
+
+Completed/validated capture steps:
+- profiler_tiny_64_4_8
+- profiler_tiny_1024_16_256
+- driver_tiny_k8_static
+
+First failure:
+- driver_tiny_k8_dynamic. Its process/application/wrapper exit0, cleanup PASS, identities/allocation match, no stderr or timeout. The stored validator receipt rejects ONLY "switch timing/cost inconsistent".
+- All36 dynamic full-output files are byte-identical to their static counterparts. verification.csv has finite/nonzero rows for all36 outputs. This is useful numerical evidence, not a new accepted receipt or formal timing result.
+- The allocated node probe is ALLOCATED_NODE_VERIFIED.
+
+Concrete parser false rejection:
+The immutable submitted validator checks abs(end-start-cost) <= 5e-6*max(1,start,end,cost), although switches.csv prints only six significant digits.
+Two warmup rows violate that old tolerance but fit the sum of half-unit-in-last-place rounding bounds for start/end/cost:
+  iteration0 GPU2 task144: start109.293 end119.237 cost9.94473 ms; residual0.000730ms, old tolerance0.000596185ms, rounding bound0.001005ms.
+  iteration0 GPU1 task224: start116.372 end129.61 cost13.2388 ms; residual0.000800ms, old tolerance0.00064805ms, rounding bound0.00105ms.
+No other row exceeds the old tolerance. This is the anticipated text-precision issue, not evidence of a failed GPU clock call or numerical algorithm fault.
+
+Not run:
+Remaining9 planned processes: K16/K32 static+dynamic tiny, full operator-frequency profile, three full-shape reference diagnostics, and full-shape dynamic diagnostic. No real operator-cost table, calibrated candidate scores or freeze can be accepted from this job.
+
+Next concrete action:
+Coordinator can preserve all raw logs and old invalid receipt, amend only the CPU rounding interpretation, and explicitly produce a new revalidation receipt. No GPU rerun is needed to recover these already completed tiny calculations; the unexecuted remaining capture stages still need GPU time. No resubmission or remote operation was performed here.

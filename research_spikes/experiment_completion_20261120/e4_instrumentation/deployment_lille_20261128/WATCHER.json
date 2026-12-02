@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-28T09:27:10.925331+00:00",
+  "pid": 25210,
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/reservation_fix_20261120/watch_boundary.py",
+    "--job-id",
+    "2253961",
+    "--remote-root",
+    "/home/jchen/g5k/e4_probe_20261128_042155a6d3af/short_run",
+    "--output",
+    "/Users/chjing/Documents/cccl/research_spikes/experiment_completion_20261120/e4_instrumentation/deployment_lille_20261128/watch_2253961",
+    "--interval-seconds",
+    "60"
+  ],
+  "scope": "read-only status and artifact retrieval"
+}

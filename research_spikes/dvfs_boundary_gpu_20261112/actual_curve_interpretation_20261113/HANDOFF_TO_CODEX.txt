@@ -1,0 +1,50 @@
+Boundary actual-curve interpretation (capture 2248621): handoff to Codex
+Date: 2026-11-13. Task: research_spikes/CLAUDE_BOUNDARY_RESULTS_TASK_20261113.txt.
+
+Written only in dvfs_boundary_gpu_20261112/actual_curve_interpretation_20261113/:
+  - ACTUAL_OBSERVATIONS.txt;
+  - operator_curve_summary.csv (192 operator x point rows);
+  - trace_summary.csv (32 trace x iteration x GPU rows).
+No input, profiler, auxiliary, model_v2, timing or runner file was changed; no GPU or job was used; no selection, freeze or
+formal claim was made.
+
+Method: raw tables were read directly. My operator medians equal the adapter's operator_windows.csv exactly (192/192
+keys). The original parsers were not re-run (absolute cluster paths); no PASS was added.
+
+Key points, detailed with labels in ACTUAL_OBSERVATIONS.txt:
+1. Curves: all 189 locked units plus 3 unlocked were measured; attainment was 100% within 15 MHz; no throttling.
+   - SpMM is memory-bound: 1005 MHz costs +1.8% time for -34% energy, and the minimum is 570 MHz (-37%, +11%).
+   - GEMM and init scale with 1410/f; the GEMM minimum is 975 MHz (-38% energy, +44% time).
+   - The direction matches the old curves. At 1140-1350 MHz the new energy points are 5-9 points lower than the old
+     interpolation.
+   - About 4% of the energy-window spread is NVML counter quantisation.
+2. GPU serialisation, the largest effect and NOT in model_v2:
+   - The reference replay is 2.6x / 3.3x / 3.7x (K8/16/32) the per-GPU kernel time.
+   - GPU g starts after about g x (GPU busy - 3.5 s). When it starts, GPU g-1 has about 180 tasks still unstarted, in
+     all four traces.
+   - Inferred: GPU-major submission with a run-ahead of about 180 tasks. Cause and trace-mode dependence are unknown.
+   - model_v2.score uses max over GPUs (concurrent), so absolute predictions and the effect of per-GPU slowdowns are off.
+     Decide before freezing whether to model this or treat it as a known model error.
+3. Switch cost:
+   - 31 drain calls per GPU per replay.
+   - The distribution is bimodal: median 7.5-8.3 ms, but about every third call takes 40-77 ms.
+   - The per-GPU sum is about 0.63-0.77 s, equal to that GPU's non-kernel time; a median-based term underestimates it
+     about 3x.
+   - The immediate post-return read always shows the old clock. The first matching sample ends a median 11-16 ms after
+     return (p90 54-72 ms; all observed). These are upper bounds.
+4. Diagnostic dynamic K8 (traced, 2 replays): +10.3% time, -12.6% energy against reference K8.
+   - Per-GPU savings grow with each GPU's waiting time at the initial 1005 clock. Inferred: waiting-clock power is part
+     of the effect, and static/uniform plans share it.
+   - This is not formal timing and not a selection input beyond what Codex already uses.
+5. Effect of K: the relative switch cost falls about as 1/K, but serialisation and waiting energy grow; per-GPU slowdowns
+   are amplified by the number of later GPUs.
+
+Open items for Codex (not done here):
+  - Whether the run-ahead/serialisation also holds with trace off. The formal timing will be untraced.
+  - The cause of the periodic long NVML calls.
+  - Whether the plan order or the driver submission should interleave GPUs. That would be an implementation and protocol
+    change; I made no change and propose none.
+
+H100 4259873: Waiting at the 14:23 CET poll on 2026-11-13. The watcher continues, query/fetch only.
+
+Writing in this directory is stopped.

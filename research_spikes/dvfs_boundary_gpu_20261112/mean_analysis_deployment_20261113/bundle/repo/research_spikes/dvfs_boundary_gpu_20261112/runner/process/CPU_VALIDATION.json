@@ -1,0 +1,27 @@
+{
+  "actual_gpu_binary_invoked": false,
+  "actual_nominal_plan_csvs_accepted": 43,
+  "actual_nominal_preparation_sha256": "f93d090ac5867e626eb78d2cbfd9eef2586d4384f5ec5b87132639c836f47b6c",
+  "actual_tiny_fixture_accepted": true,
+  "actual_tiny_fixture_sha256": "70bb6f3d3cbbf714e3645a5d07f7ec6d4702d72cede94f399ef7a825451f806d",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/process",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "gpu_or_network_operations": false,
+  "log_sha256": "369acc8c7144dbc5182234c360930a1a465e1a18eae28cc6475c85bb1ca1c8a3",
+  "source_sha256": "15725c54ed13952424f91a152282566242524d57c40555c578988d566a3f241b",
+  "status": "CPU_PROCESS_TOOLING_VALIDATED_NOT_GPU_EVIDENCE",
+  "test_source_sha256": "bd0e01a297671e06cafae24114ff74be318d4f0cd4e2818b2e5595acfa2a90fd",
+  "test_suite_elapsed_seconds": 7.445,
+  "tests": 30
+}

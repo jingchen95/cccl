@@ -1,0 +1,6 @@
+{
+  "status": "VERIFIED_OUTPUT_EQUIVALENCE",
+  "formal_result": false,
+  "comparison_mode": "policy",
+  "scope": "recorded moments/samples and tiny independent gate; not independent full-size accuracy"
+}

@@ -1,0 +1,7 @@
+{
+  "errors": [
+    "switch timing/cost inconsistent"
+  ],
+  "formal_result": false,
+  "status": "INVALID_RUN_EVIDENCE"
+}

@@ -1,0 +1,7 @@
+plan,alias,policy,k,slack_pct,pred_time_ms,pred_energy_mj,pred_switches,regions,published,splits,deadline_ms,file
+default_k1,,default,1,,23275.03,7272749,0,1,0,,,default_k1.csv
+default_k2,,default,2,,13361.56,7817256,0,627,0,,,default_k2.csv
+default_k4,,default,4,,8284.8,8535856,0,627,0,,,default_k4.csv
+ownc_k1_fmax,,ownc_fmax,1,,23275.03,7272749,0,155,0,,,ownc_k1_fmax.csv
+ownc_k2_fmax,,ownc_fmax,2,,21991.32,9636744,0,175,0,,,ownc_k2_fmax.csv
+ownc_k4_fmax,,ownc_fmax,4,,14140.56,11131701,0,203,0,,,ownc_k4_fmax.csv

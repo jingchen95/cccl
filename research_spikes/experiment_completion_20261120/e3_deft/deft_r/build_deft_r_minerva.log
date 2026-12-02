@@ -1,0 +1,59 @@
+date_utc=2026-11-28T07:46:16Z host=minerva
+Cuda compilation tools, release 12.4, V12.4.131
+Build cuda_12.4.r12.4/compiler.34097967_0
+overlay scheduler.cuh 773645537e0cd3272a4ae979caa86d625a57c92ee99e688eaf424924094dcf54
+overlay deft_r_contention.cuh 438fa89f9aa88c2040c5de981dc90eb2d3eb66c25a7273ebee16abead9e5fe39
+== command 1
+/data/users/chjing/miniforge3/envs/cuda-env/bin/nvcc -forward-unknown-to-host-compiler -DCCCL_ENABLE_ASSERTIONS -DTHRUST_DEVICE_SYSTEM=THRUST_DEVICE_SYSTEM_CUDA -DTHRUST_HOST_SYSTEM=THRUST_HOST_SYSTEM_CPP -D_CCCL_NO_SYSTEM_HEADER -I/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay -I/data/users/chjing/DEFT_paper_071de88/cudax/include -I/data/users/chjing/DEFT_paper_071de88/lib/cmake/libcudacxx/../../../libcudacxx/include -I/data/users/chjing/DEFT_paper_071de88/lib/cmake/cub/../../../cub -I/data/users/chjing/DEFT_paper_071de88/lib/cmake/thrust/../../../thrust -isystem /data/users/chjing/miniforge3/envs/cuda-env/include -diag-suppress 1719 -O3 -DNDEBUG -std=c++17 "--generate-code=arch=compute_89,code=[compute_89,sm_89]" --extended-lambda --expt-relaxed-constexpr -Xcudafe=--display_error_number -Wno-deprecated-gpu-targets -Wreorder -Xcompiler=-Wall -Xcompiler=-Wextra -Xcompiler=-Wreorder -Xcompiler=-Winit-self -Xcompiler=-Woverloaded-virtual -Xcompiler=-Wcast-qual -Xcompiler=-Wpointer-arith -Xcompiler=-Wunused-local-typedefs -Xcompiler=-Wvla -Xcompiler=-Wno-gnu-line-marker -Xcompiler=-Wno-gnu-zero-variadic-macro-arguments -Xcompiler=-Wno-unused-function -Xcompiler=-Wno-noexcept-type -MD -MT cudax/examples/stf/CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/linear_algebra/07-cholesky.cu.o -MF cudax/examples/stf/CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/linear_algebra/07-cholesky.cu.o.d -x cu -rdc=true -c /data/users/chjing/DEFT_paper_071de88/cudax/examples/stf/linear_algebra/07-cholesky.cu -o cudax/examples/stf/CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/linear_algebra/07-cholesky.cu.o
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh(1251): warning #550-D: variable "best_earliest_start_time" was set but never used
+      double best_earliest_start_time = 0.0;
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh(1252): warning #550-D: variable "best_transition_cost" was set but never used
+      double best_transition_cost = 0.0;
+             ^
+
+/data/users/chjing/DEFT_paper_071de88/cudax/include/cuda/experimental/__stf/internal/reorderer.cuh: In member function ‘void cuda::experimental::stf::reserved::slack_reorderer::rearrange_by_slack(std::vector<int>&, std::unordered_map<int, cuda::experimental::stf::reserved::reorderer_payload>&) const’:
+/data/users/chjing/DEFT_paper_071de88/cudax/include/cuda/experimental/__stf/internal/reorderer.cuh:448:93: warning: too many arguments for format [-Wformat-extra-args]
+  448 |     STF_DEBUG("Critical path length: ", critical_path, "\n");
+      |                                                                                             ^                       
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh: In member function ‘virtual std::pair<cuda::experimental::stf::exec_place, bool> cuda::experimental::stf::reserved::round_robin_scheduler::schedule_task(const cuda::experimental::stf::task&)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh:259:67: warning: unused parameter ‘t’ [-Wunused-parameter]
+  259 |   ::std::pair<exec_place, bool> schedule_task(const task& t) override
+      |                                                       ~~~~~~~~~~~~^
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh: In member function ‘virtual std::pair<cuda::experimental::stf::exec_place, bool> cuda::experimental::stf::reserved::energy_aware_scheduler::schedule_task(const cuda::experimental::stf::task&)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh:1251:8: warning: variable ‘best_earliest_start_time’ set but not used [-Wunused-but-set-variable]
+ 1251 |     double best_earliest_start_time = 0.0;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh:1252:8: warning: variable ‘best_transition_cost’ set but not used [-Wunused-but-set-variable]
+ 1252 |     double best_transition_cost = 0.0;
+      |        ^~~~~~~~~~~~~~~~~~~~
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh: In member function ‘virtual std::pair<cuda::experimental::stf::exec_place, bool> cuda::experimental::stf::reserved::heft_oracle_pertask_scheduler::schedule_task(const cuda::experimental::stf::task&)’:
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh:2586:1: warning: ‘metric_value’ may be used uninitialized [-Wmaybe-uninitialized]
+ 2586 |         if (metric_value < best_metric)
+      | ^ 
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_deft_r/overlay/cuda/experimental/__stf/internal/scheduler.cuh:2569:8: note: ‘metric_value’ was declared here
+ 2569 |         double metric_value;
+      |        ^~~~~~~~~~~~
+At global scope:
+cc1plus: note: unrecognized command-line option ‘-Wno-gnu-zero-variadic-macro-arguments’ may have been intended to silence earlier diagnostics
+cc1plus: note: unrecognized command-line option ‘-Wno-gnu-line-marker’ may have been intended to silence earlier diagnostics
+
+real	0m55.808s
+user	0m40.046s
+sys	0m2.542s
+== command 2
+/data/users/chjing/miniforge3/envs/cuda-env/bin/nvcc -forward-unknown-to-host-compiler -diag-suppress 1719 -O3 -DNDEBUG "--generate-code=arch=compute_89,code=[compute_89,sm_89]"  -Xcompiler=-fPIC -Wno-deprecated-gpu-targets -shared -dlink cudax/examples/stf/CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/linear_algebra/07-cholesky.cu.o -o CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/cmake_device_link.o  -ldl /usr/lib/x86_64-linux-gnu/librt.a /data/users/chjing/miniforge3/envs/cuda-env/lib/libculibos.a -lcudadevrt -lcudart_static -lrt -lpthread -lnvidia-ml
+
+real	0m0.246s
+user	0m0.032s
+sys	0m0.038s
+== command 3
+: && /usr/bin/g++ -L/usr/lib/x86_64-linux-gnu -L/data/users/chjing/miniforge3/envs/cuda-env/lib/stubs cudax/examples/stf/CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/linear_algebra/07-cholesky.cu.o CMakeFiles/cudax.cpp17.example.stf.linear_algebra.07-cholesky.dir/cmake_device_link.o -o bin/cudax.cpp17.example.stf.linear_algebra.07-cholesky  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcudart.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcurand.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/stubs/libcuda.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcublas.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcusolver.so  -ldl  /usr/lib/x86_64-linux-gnu/librt.a  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcublas.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/libculibos.a  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcublasLt.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/libcusparse.so  /data/users/chjing/miniforge3/envs/cuda-env/lib/libnvJitLink.so  -lcudadevrt  -lcudart_static  -lrt  -lpthread  -ldl  -lnvidia-ml -L"/data/users/chjing/miniforge3/envs/cuda-env/lib/stubs" -L"/data/users/chjing/miniforge3/envs/cuda-env/lib" && :
+
+real	0m1.194s
+user	0m0.082s
+sys	0m0.070s
+binary_sha256=2bf32f57a17cb390332797f8c26653ff7860df668dfdf719708c520f43fec73d

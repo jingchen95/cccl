@@ -1,0 +1,28 @@
+{
+ "plan": "default_k4",
+ "plan_sha256": "87bf0179b5e22d5786bcff583bc3baf747a93039a7a61602a9345fda7e67d507",
+ "frozen_time_ms": 13334.979991542987,
+ "hardware_deadline_rule": "T(plan) <= (1 + s/100) x median measured T(default_k4) over the same blocks of THIS job",
+ "measured_median_time_ms": 13152.060955,
+ "measured_median_energy_j": 17186.268,
+ "timing": {
+  "blocks": 5,
+  "per_block": "one gcn_run_contract invocation per block, CHECKSUM=0, GCN_TRACE unset, GCN_SHARED_HOME=gpu, GCN_ORDER_SEED=block, 1 warm-up + 1 measured replay per plan",
+  "sweep": "all 7 plans timed in every block: measured uniform frontier = min measured energy over locked clocks meeting the deadline",
+  "tolerance": "1 % reported separately, never as feasibility"
+ },
+ "calibration": {
+  "init_ms_per_batch_by_mhz": {
+   "1410": 33.5,
+   "1005": 46.840000000000146,
+   "1275": 37.0
+  },
+  "pull_ms_per_gpu_per_replay": 11.715160000000001,
+  "init_power_assumption": "SpMM power at the lane clock"
+ },
+ "binary_sha256": "759a823cbf9cbae1278d102adb437541df11d2d5d0b5e47aade26869887e5801",
+ "platform": "A100",
+ "job": "OAR 2245024",
+ "selection_rule": null,
+ "status": "FROZEN before timing; predictions = final calibrated landscape of a100_campaign_20261028 (operator curves + init/pull terms; init interpolated linearly in clock between 1410/1275/1005, clamped outside)"
+}

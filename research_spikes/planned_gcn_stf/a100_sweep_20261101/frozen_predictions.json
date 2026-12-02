@@ -1,0 +1,153 @@
+{
+ "status": "FROZEN before timing; predictions = final calibrated landscape of a100_campaign_20261028 (operator curves + init/pull terms; init interpolated linearly in clock between 1410/1275/1005, clamped outside)",
+ "platform": "A100",
+ "binary_sha256_prefix": "759a823cbf9cbae1",
+ "binary_sha256": "759a823cbf9cbae1278d102adb437541df11d2d5d0b5e47aade26869887e5801",
+ "calibration": {
+  "init_ms_per_batch_by_mhz": {
+   "1410": 33.5,
+   "1005": 46.840000000000146,
+   "1275": 37.0
+  },
+  "pull_ms_per_gpu_per_replay": 11.715160000000001,
+  "init_power_assumption": "SpMM power at the lane clock"
+ },
+ "calibration_source": "FROZEN before the formal measurement; plans unchanged; init/pull terms from trace spans of Lille OAR 2241656 (current executor)",
+ "reference": {
+  "plan": "default_k4",
+  "frozen_time_ms": 13334.979991542987,
+  "hardware_deadline_rule": "T(plan) <= (1 + s/100) x median measured T(default_k4) over the same blocks of THIS job"
+ },
+ "timing": {
+  "blocks": 5,
+  "per_block": "one gcn_run_contract invocation per block, CHECKSUM=0, GCN_TRACE unset, GCN_SHARED_HOME=gpu, GCN_ORDER_SEED=block, 1 warm-up + 1 measured replay per plan",
+  "sweep": "all 7 plans timed in every block: measured uniform frontier = min measured energy over locked clocks meeting the deadline",
+  "tolerance": "1 % reported separately, never as feasibility"
+ },
+ "plans": {
+  "default_k4": {
+   "policy": "default",
+   "k": 4,
+   "clocks": "unlocked x4",
+   "plan_sha256": "87bf0179b5e22d5786bcff583bc3baf747a93039a7a61602a9345fda7e67d507",
+   "frozen": {
+    "time_ms": 13334.979991542987,
+    "energy_mj": 18425234.915471774
+   },
+   "source_file": "plans_large/a100/default_k4.csv"
+  },
+  "heft_k4_fmax": {
+   "policy": "heft_fmax",
+   "k": 4,
+   "clocks": "1410 x4",
+   "plan_sha256": "76151dc199d1014a0f29dd9f683c35f56dcf573153e3791033a95d0d8f11c293",
+   "frozen": {
+    "time_ms": 13334.979991542987,
+    "energy_mj": 18431877.501519855
+   },
+   "source_file": "plans_large/a100/heft_k4_fmax.csv"
+  },
+  "heft_k4_uniform_1410": {
+   "policy": "heft+uniform",
+   "k": 4,
+   "clocks": "1410 x4",
+   "plan_sha256": "39d10eebf54ab5a4cc44b1a469c7bb8e4ad776ce77e5541d64b1f11eeaabf780",
+   "frozen": {
+    "time_ms": 13334.979991542987,
+    "energy_mj": 18431877.501519855
+   },
+   "init_time_ms": 268.0,
+   "same_replay_as_2241704": null
+  },
+  "heft_k4_uniform_1275": {
+   "policy": "heft+uniform",
+   "k": 4,
+   "clocks": "1275 x4",
+   "plan_sha256": "e0fe4b9c3d7e480f01615f918652e14eec334b6cb216b07354fb3e58e24290a6",
+   "frozen": {
+    "time_ms": 13691.310252773455,
+    "energy_mj": 14936991.293112613
+   },
+   "init_time_ms": 296.0,
+   "same_replay_as_2241704": "heft_k4_uniform_s5"
+  },
+  "heft_k4_uniform_1140": {
+   "policy": "heft+uniform",
+   "k": 4,
+   "clocks": "1140 x4",
+   "plan_sha256": "248d65bf8bb45486fd6a20101851da5e2fda6dacd12a86575a41456ea7a78517",
+   "frozen": {
+    "time_ms": 14146.346400234397,
+    "energy_mj": 13679489.89404411
+   },
+   "init_time_ms": 335.3600000000006,
+   "same_replay_as_2241704": null
+  },
+  "heft_k4_uniform_1005": {
+   "policy": "heft+uniform",
+   "k": 4,
+   "clocks": "1005 x4",
+   "plan_sha256": "f8c88e75217f6691da7eebc68475c53fbb75e16771d199797ad1a29f2ecca64f",
+   "frozen": {
+    "time_ms": 14726.805033046898,
+    "energy_mj": 11648574.645771451
+   },
+   "init_time_ms": 374.72000000000116,
+   "same_replay_as_2241704": "heft_k4_uniform_s10"
+  },
+  "heft_k4_uniform_870": {
+   "policy": "heft+uniform",
+   "k": 4,
+   "clocks": "870 x4",
+   "plan_sha256": "45962a84c7eea29295273ba6b6809c4968154a2fbf3494095928713b9fbc67d2",
+   "frozen": {
+    "time_ms": 15429.526468593776,
+    "energy_mj": 12244837.909963276
+   },
+   "init_time_ms": 374.72000000000116,
+   "same_replay_as_2241704": null
+  }
+ },
+ "roles": [
+  {
+   "role": "selected_s5",
+   "plan": "heft_k4_uniform_1275",
+   "slack_pct": 5.0,
+   "predicted_deadline_ms": 14001.728991120137,
+   "predicted_feasible": true,
+   "predicted_margin": 0.02217002904023841,
+   "predicted_energy_vs_reference_pct": -18.931881402662942,
+   "basis": "calibrated_selection final pick (a100_campaign_20261028), frozen before this job's timing"
+  },
+  {
+   "role": "selected_s10",
+   "plan": "heft_k4_uniform_1140",
+   "slack_pct": 10.0,
+   "predicted_deadline_ms": 14668.477990697287,
+   "predicted_feasible": true,
+   "predicted_margin": 0.03559548514808589,
+   "predicted_energy_vs_reference_pct": -25.756768058585966,
+   "basis": "calibrated_selection final pick (a100_campaign_20261028), frozen before this job's timing"
+  },
+  {
+   "role": "selected_s15",
+   "plan": "heft_k4_uniform_1005",
+   "slack_pct": 15.0,
+   "predicted_deadline_ms": 15335.226990274434,
+   "predicted_feasible": true,
+   "predicted_margin": 0.039674793050888384,
+   "predicted_energy_vs_reference_pct": -36.77923402762112,
+   "basis": "calibrated_selection final pick (a100_campaign_20261028), frozen before this job's timing"
+  }
+ ],
+ "controls": [
+  "default_k4",
+  "heft_k4_fmax"
+ ],
+ "shared_home": "gpu",
+ "inputs_sha256": {
+  "calibrated_selection.json": "13e96888c1429acc8832275d2daf2a1c7fbbe5d94230df0ef1278ccdfeedb9de",
+  "plans_large/a100/heft_k4_uniform_s5.csv": "45469a6459ce54bb8961f3854fa25c3ee62a01075aef8ebda603aba47a608113",
+  "manifest.csv": "f5cb6a94ae98535c02db9800e348cda46b7e95a621a21923fdb958ff6ae00b2b"
+ }
+}

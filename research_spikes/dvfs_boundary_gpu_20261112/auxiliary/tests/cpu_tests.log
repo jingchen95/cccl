@@ -1,0 +1,35 @@
+test_cli_writes_new_file_and_refuses_overwrite_and_stop (test_read_auxiliary.AuxiliaryTests) ... ok
+test_component_energy_is_missing_never_apportioned (test_read_auxiliary.AuxiliaryTests) ... ok
+test_effective_search_refuses_another_gpu_samples (test_read_auxiliary.AuxiliaryTests) ... ok
+test_fail_receipt_with_valid_looking_csv_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_four_gpus_are_reported_per_gpu_without_makespan_sum (test_read_auxiliary.AuxiliaryTests) ... ok
+test_gpu0_pull_has_no_copy_and_zero_span_retained (test_read_auxiliary.AuxiliaryTests) ... ok
+test_inputs_are_fully_hashed_and_match_revalidation (test_read_auxiliary.AuxiliaryTests) ... ok
+test_missing_pull_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_missing_switch_direction_record_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_missing_tiny_gate_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_other_gpu_samples_are_not_borrowed (test_read_auxiliary.AuxiliaryTests) ... ok
+test_post_window_samples_are_listed_separately (test_read_auxiliary.AuxiliaryTests) ... ok
+test_raw_window_controls (test_read_auxiliary.AuxiliaryTests) ... ok
+test_reader_stops_on_bad_switch_and_sample_rows (test_read_auxiliary.AuxiliaryTests) ... ok
+test_reader_stops_on_duplicate_missing_wrong_pull (test_read_auxiliary.AuxiliaryTests) ... ok
+test_real_request_cannot_read_synthetic_runs (test_read_auxiliary.AuxiliaryTests) ... ok
+test_receipt_binding_hash_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_request_hash_and_validator_hash_stop (test_read_auxiliary.AuxiliaryTests) ... ok
+test_stale_receipt_after_file_change_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_static_plan_reports_missing_directions (test_read_auxiliary.AuxiliaryTests) ... ok
+test_switch_records_keep_request_return_and_first_match_bracket (test_read_auxiliary.AuxiliaryTests) ... ok
+test_timing_and_verification_stages_are_not_read (test_read_auxiliary.AuxiliaryTests) ... ok
+test_tiny_gate_receipt_change_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_two_runs_pool_by_shape_with_run_labels (test_read_auxiliary.AuxiliaryTests) ... ok
+test_unlocked_target_is_not_matched (test_read_auxiliary.AuxiliaryTests) ... ok
+test_unobserved_effective_clock_is_not_zero_lag (test_read_auxiliary.AuxiliaryTests) ... ok
+test_untraced_diagnostic_run_has_no_pull_evidence (test_read_auxiliary.AuxiliaryTests) ... ok
+test_valid_receipt_but_failed_wrapper_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+test_valid_synthetic_observations_are_partial_and_not_calibrated (test_read_auxiliary.AuxiliaryTests) ... ok
+test_wrong_approved_identity_stops (test_read_auxiliary.AuxiliaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.271s
+
+OK

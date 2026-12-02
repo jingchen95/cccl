@@ -1,0 +1,22 @@
+{
+  "status": "SUBMITTED_WAITING_FOR_ACTUAL_NODE",
+  "remote": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756",
+  "bundle_manifest_sha256": "3129b7981756ab7d22845704b31d06ded417bdb4a21a6912d12444206d6697da",
+  "archive_sha256": "31ee21efed02ab2c8f731d6a7cd584b29586fcecac86267e2e856cf38f5af655",
+  "files": 1114,
+  "new_processes": 9,
+  "reused_gpu_processes": 4,
+  "driver_profiler_unchanged": true,
+  "walltime_seconds": 7200,
+  "core_hour_ceiling": 64,
+  "old_capture": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7",
+  "prefix_revalidation": "/home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6",
+  "job_id": 2248621,
+  "job_type": "day",
+  "formal_result": false,
+  "new_job_gpu_execution": false,
+  "job_script_sha256": "359ce96005cf3e57f96149cff9bb0980a1c907ef7687f188654a51f4690a4e34",
+  "submission_log_sha256": "260ea691ed34ace012fcedfee3627a3f9cde67229ac62528e7c2dac770c5c57d",
+  "watcher_pid": 62017,
+  "watcher_output": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/capture_continuation_deployment_20261113/watch_2248621"
+}

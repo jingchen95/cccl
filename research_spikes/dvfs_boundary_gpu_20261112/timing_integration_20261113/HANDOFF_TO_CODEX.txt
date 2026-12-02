@@ -1,0 +1,20 @@
+Completed; stopped writes. Only timing_integration_20261113/ was changed.
+
+Four focused CPU checks passed, command:
+python3 -I -m unittest discover -s research_spikes/dvfs_boundary_gpu_20261112/timing_integration_20261113 -p test_glue.py -v
+Result 4/4, 0.097s. No GPU, network, real capture-output read or actual freeze.
+
+Delivered:
+- compose_freeze.py/glue.py: actual draft -> checked preview, explicit --freeze only after actual cost/input/runtime/
+  tiny-reference checks. Null reasons cover static/dynamic/mean/portfolio and ancillary fields. Picks/order unchanged.
+- run_timing.py: original runner via api injection with explicit b79688f6 rounded validator bound in freeze/contracts.
+  Node TTL covers whole budget+cleanup; per-process timeout clips to the remaining actual receipt.
+- analyze_timing.py: original checks/stats via the same validator; adds the missing predicted-late dynamic vs same-cut
+  mean pair as exploratory, never as a primary feasible choice.
+- INTERFACE.txt, CPU_VALIDATION.json, SOURCE_MANIFEST.json.
+
+Actual-data path remains BLOCKED until costs and actual K8/16/32 tiny gates are accepted. No genuine FROZEN artifact
+was generated. The four tests do not establish real-data full-chain validation. No timing/model/raw/queued files changed.
+
+Real use should preserve absolute paths. Compose freezes model/request/source/validator/tool identities; moved raw
+inputs cannot silently be reinterpreted. There is no new actual-data acceptance tool or broad test suite here.

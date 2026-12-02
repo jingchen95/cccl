@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#OAR -n boundary-formal-fiveblocks
+#OAR -q default
+#OAR -t night
+#OAR -p cluster='chuc'
+#OAR -l host=1,walltime=7:00:00
+#OAR -O /home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/OAR_%jobid%.err
+set -euo pipefail
+: "${OAR_JOB_ID:?actual OAR allocation required}"
+study=/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f
+python3 -B - "$study" <<'VERIFY'
+from pathlib import Path
+import json,hashlib,sys
+base=Path(sys.argv[1]);bundle=base/'bundle'
+m=json.loads((bundle/'manifest.json').read_text())
+for n,d in m['files'].items():
+ assert hashlib.sha256((bundle/n).read_bytes()).hexdigest()==d,n
+assert hashlib.sha256(Path(m['freeze_path']).read_bytes()).hexdigest()==m['freeze_sha256']
+VERIFY
+oarstat -fj "$OAR_JOB_ID" -J > "${study}/scheduler_${OAR_JOB_ID}.json"
+ALLOCATION_DEADLINE_UTC=$(python3 -B - "${study}/scheduler_${OAR_JOB_ID}.json" "$OAR_JOB_ID" <<'DEADLINE'
+from datetime import datetime,timezone
+import json,sys
+x=json.load(open(sys.argv[1]));r=x.get(sys.argv[2])
+if r is None and x.get('id')==int(sys.argv[2]):r=x
+assert isinstance(r,dict) and int(r['id'])==int(sys.argv[2])
+start=int(r['start_time']);wall=int(r['walltime'])
+assert start>0 and wall==25200 and r['state'] in ['Running','Launching']
+print(datetime.fromtimestamp(start+wall,timezone.utc).isoformat())
+DEADLINE
+)
+export ALLOCATION_DEADLINE_UTC
+export BOUNDARY_ROOT=/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112
+export FREEZE_PATH=/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json
+export FREEZE_SHA=1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9
+export TIMING_BUDGET_SECONDS=24100
+export OUTPUT_ROOT="${study}/results_${OAR_JOB_ID}"
+export PROBE_BINDING=/home/jchen/g5k/boundary_node_probe_20261112_34e536046904/build/binding.json
+export PROBE_BINDING_SHA=d5f7dc1bb5595492457994713efe9e6292257ecfbc73b73deb36059b0c08bb57
+export PROCESS_TIMEOUT_SECONDS=600
+exec bash "${study}/bundle/launch/run_oar_entry.sh"

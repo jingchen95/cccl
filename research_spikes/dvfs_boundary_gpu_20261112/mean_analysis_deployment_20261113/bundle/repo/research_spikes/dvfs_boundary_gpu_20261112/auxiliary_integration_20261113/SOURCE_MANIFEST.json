@@ -1,0 +1,10 @@
+{
+  "files": {
+    "CPU_VALIDATION.json": "dbd00a9184be5bb439117407be60f13aa9a7517b53ace91c3b1214e5cd6e235c",
+    "HANDOFF_TO_CODEX.md": "3cd143e8cd9f00e7f62df8d27f6c54c56d1a45d07c26cbc38bda07c85a1b92b1",
+    "README.md": "6308d2e1e4483eeb33d4dbf640c452c470cceae7198e4528d8c14c45f1d29848",
+    "build_request.py": "334fa90bd005cd846de626bd9cafaa616770fce9c61ee6d4bb1407d0975ed296",
+    "test_integration.py": "554a446c5b521e2886fa8b66b95bbd3c60d2fbb1dbad1f578f9e52c9883daee4",
+    "timestamp_precision.py": "fb9388b20a51699a4f655a869435874b8660c87ea97fa49ba6ce06637036cb9b"
+  }
+}

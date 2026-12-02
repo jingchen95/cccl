@@ -1,0 +1,19 @@
+role       plan                 sha256                T_hat   E_hat_J   Tref_hat      D_hat headroom% timed@281794
+L_cal_s5   heft_k4_uniform_s5   bc9775b55931f2e9    22291.2   10154.1    21256.7    22319.5     0.127 False
+L_cal_s10  heft_k4_uniform_s10  fe381e91af847260    23325.6    9480.3    21256.7    23382.3     0.242 False
+L_cal_s15  heft_k4_uniform_s10  fe381e91af847260    23325.6    9480.3    21256.7    24445.2     4.580 False
+F_cal_s5   own_k4_dp_s10        5ea45f7b8ae13da5    23267.4    9979.5    22249.8    23362.3     0.406 True
+F_cal_s10  own_k4_dp_s15        fd681796d448366e    24390.4    9750.6    22249.8    24474.8     0.345 True
+F_cal_s15  own_k4_dp_s15        fd681796d448366e    24390.4    9750.6    22249.8    25587.3     4.678 True
+physical plans (5, reference INCLUDED): heft_k4_fmax, heft_k4_uniform_s10, heft_k4_uniform_s5, own_k4_dp_s10, own_k4_dp_s15
+  heft_k4_fmax: reference
+  heft_k4_uniform_s10: L_cal_s10, L_cal_s15
+  heft_k4_uniform_s5: L_cal_s5
+  own_k4_dp_s10: F_cal_s5
+  own_k4_dp_s15: F_cal_s10, F_cal_s15
+  block 1: heft_k4_uniform_s10 own_k4_dp_s15 own_k4_dp_s10 heft_k4_uniform_s5 heft_k4_fmax
+  block 2: own_k4_dp_s10 heft_k4_uniform_s5 heft_k4_fmax heft_k4_uniform_s10 own_k4_dp_s15
+  block 3: heft_k4_uniform_s5 heft_k4_fmax heft_k4_uniform_s10 own_k4_dp_s15 own_k4_dp_s10
+  block 4: own_k4_dp_s15 own_k4_dp_s10 heft_k4_uniform_s5 heft_k4_fmax heft_k4_uniform_s10
+  block 5: heft_k4_fmax heft_k4_uniform_s10 own_k4_dp_s15 own_k4_dp_s10 heft_k4_uniform_s5
+wrote /Users/chjing/Documents/cccl/research_spikes/experiment_completion_20261120/bundles/e1_l40s_followup/PREDECLARED.json sha256 3ce634a03b82f36c2a07b40d984896a61f268aec9692ea6629f11d26bea02f71

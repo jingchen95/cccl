@@ -1,0 +1,580 @@
+{
+ "verdict": "SMOKE_ISSUES",
+ "problems": {
+  "S1": [
+   "verify/G_energy: rc=134 elapsed=no residual_failure=False",
+   "verify/PT_energy: rc=134 elapsed=no residual_failure=False",
+   "verify/heft: rc=134 elapsed=no residual_failure=False",
+   "timed/G_energy: rc=139 elapsed=yes residual_failure=False",
+   "timed/PT_energy: rc=139 elapsed=yes residual_failure=False"
+  ],
+  "S3": [
+   "verify/R_e2dp: 1344 decision rows, expected 816",
+   "verify/R_ed2p: 1344 decision rows, expected 816",
+   "verify/R_edp: 1344 decision rows, expected 816",
+   "verify/R_energy: 1344 decision rows, expected 816",
+   "verify/R_time: 1344 decision rows, expected 816"
+  ],
+  "S4": [
+   "missing export"
+  ]
+ },
+ "items": [
+  {
+   "kind": "verify",
+   "label": "G_energy",
+   "rc": "134",
+   "elapsed_ms": null,
+   "residual_failure_line": false,
+   "deft_r_stderr": [],
+   "tasks_scheduled": null
+  },
+  {
+   "kind": "verify",
+   "label": "PT_energy",
+   "rc": "134",
+   "elapsed_ms": null,
+   "residual_failure_line": false,
+   "deft_r_stderr": [],
+   "tasks_scheduled": null
+  },
+  {
+   "kind": "verify",
+   "label": "R_e2dp",
+   "rc": "0",
+   "elapsed_ms": 3051.38,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 1344 decisions, cap active in 390; chosen MHz: 2520 x1344",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "1344",
+   "window_status": "OK",
+   "energy_B_j": "1446.1114969482423",
+   "energy_A_j": "1432.5718982849119",
+   "max_update_bracket_ms": "115.96894264221191"
+  },
+  {
+   "kind": "verify",
+   "label": "R_ed2p",
+   "rc": "0",
+   "elapsed_ms": 3085.89,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 1344 decisions, cap active in 390; chosen MHz: 2520 x1344",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "1344",
+   "window_status": "OK",
+   "energy_B_j": "1453.6804214782715",
+   "energy_A_j": "1433.1592589111328",
+   "max_update_bracket_ms": "109.29512977600098"
+  },
+  {
+   "kind": "verify",
+   "label": "R_edp",
+   "rc": "0",
+   "elapsed_ms": 3066.73,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 1344 decisions, cap active in 390; chosen MHz: 2520 x1344",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "1344",
+   "window_status": "OK",
+   "energy_B_j": "1451.423545349121",
+   "energy_A_j": "1425.7054521484374",
+   "max_update_bracket_ms": "111.9537353515625"
+  },
+  {
+   "kind": "verify",
+   "label": "R_energy",
+   "rc": "0",
+   "elapsed_ms": 2877.78,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 1344 decisions, cap active in 379; chosen MHz: 2415 x92 2475 x25 2520 x1227",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "1344",
+   "window_status": "OK",
+   "energy_B_j": "1376.5120388793946",
+   "energy_A_j": "1385.5649999999998",
+   "max_update_bracket_ms": "125.72550773620605"
+  },
+  {
+   "kind": "verify",
+   "label": "R_time",
+   "rc": "0",
+   "elapsed_ms": 3124.43,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 1344 decisions, cap active in 390; chosen MHz: 2520 x1344",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "1344",
+   "window_status": "OK",
+   "energy_B_j": "1473.1315438232423",
+   "energy_A_j": "1462.0585438842772",
+   "max_update_bracket_ms": "108.83617401123047"
+  },
+  {
+   "kind": "verify",
+   "label": "heft",
+   "rc": "134",
+   "elapsed_ms": null,
+   "residual_failure_line": false,
+   "deft_r_stderr": [],
+   "tasks_scheduled": null
+  },
+  {
+   "kind": "timed",
+   "label": "G_energy",
+   "rc": "139",
+   "elapsed_ms": 3820.71,
+   "residual_failure_line": false,
+   "deft_r_stderr": [],
+   "tasks_scheduled": null,
+   "window_status": "OK",
+   "energy_B_j": "1386.7250758361815",
+   "energy_A_j": "1380.658",
+   "max_update_bracket_ms": "100.11529922485352"
+  },
+  {
+   "kind": "timed",
+   "label": "PT_energy",
+   "rc": "139",
+   "elapsed_ms": 3849.66,
+   "residual_failure_line": false,
+   "deft_r_stderr": [],
+   "tasks_scheduled": null,
+   "window_status": "OK",
+   "energy_B_j": "1411.0962183532715",
+   "energy_A_j": "1397.168162902832",
+   "max_update_bracket_ms": "110.18800735473633"
+  },
+  {
+   "kind": "timed",
+   "label": "R_edp",
+   "rc": "0",
+   "elapsed_ms": 3079.12,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 816 decisions, cap active in 719; chosen MHz: 2520 x816",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "816",
+   "window_status": "OK",
+   "energy_B_j": "1452.877264465332",
+   "energy_A_j": "1458.772",
+   "max_update_bracket_ms": "103.23476791381836"
+  },
+  {
+   "kind": "timed",
+   "label": "R_energy",
+   "rc": "0",
+   "elapsed_ms": 3108.98,
+   "residual_failure_line": false,
+   "deft_r_stderr": [
+    "DEFT-R: Eq. (8) trigger = model-time ready-task count > 4 GPUs, kappa = 0.020; 816 schedulable of 956 DAG nodes",
+    "DEFT-R: 816 decisions, cap active in 713; chosen MHz: 2415 x36 2475 x6 2490 x1 2520 x773",
+    "DEFT-R: rank fallback uses: INIT x408 task 1 x2 task 13 x2 task 5 x2 task 9 x2"
+   ],
+   "tasks_scheduled": "816",
+   "window_status": "OK",
+   "energy_B_j": "1448.4493476257326",
+   "energy_A_j": "1441.1271542358397",
+   "max_update_bracket_ms": "108.92128944396973"
+  },
+  {
+   "kind": "timed",
+   "label": "heft",
+   "rc": "0",
+   "elapsed_ms": 3623.01,
+   "residual_failure_line": false,
+   "deft_r_stderr": [],
+   "tasks_scheduled": null,
+   "window_status": "OK",
+   "energy_B_j": "1330.5173260498048",
+   "energy_A_j": "1323.3049999999998",
+   "max_update_bracket_ms": "107.33604431152344"
+  }
+ ],
+ "decisions": {
+  "verify/R_e2dp": {
+   "rows": 1344,
+   "cap_active": 390,
+   "ready_min_median_max": [
+    1,
+    1.0,
+    22
+   ],
+   "zero_slack_tasks": 986,
+   "rejected_by_cap_total": 27785,
+   "rejected_by_slack_total": 168619,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2520": 1344
+   },
+   "chosen_mhz_cap_off": {
+    "2520": 954
+   },
+   "chosen_mhz_cap_on": {
+    "2520": 390
+   },
+   "fraction_at_2520": 1.0,
+   "chosen_differs_from_previous": 0,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  },
+  "verify/R_ed2p": {
+   "rows": 1344,
+   "cap_active": 390,
+   "ready_min_median_max": [
+    1,
+    1.0,
+    22
+   ],
+   "zero_slack_tasks": 986,
+   "rejected_by_cap_total": 27785,
+   "rejected_by_slack_total": 168619,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2520": 1344
+   },
+   "chosen_mhz_cap_off": {
+    "2520": 954
+   },
+   "chosen_mhz_cap_on": {
+    "2520": 390
+   },
+   "fraction_at_2520": 1.0,
+   "chosen_differs_from_previous": 0,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  },
+  "verify/R_edp": {
+   "rows": 1344,
+   "cap_active": 390,
+   "ready_min_median_max": [
+    1,
+    1.0,
+    22
+   ],
+   "zero_slack_tasks": 986,
+   "rejected_by_cap_total": 27785,
+   "rejected_by_slack_total": 168619,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2520": 1344
+   },
+   "chosen_mhz_cap_off": {
+    "2520": 954
+   },
+   "chosen_mhz_cap_on": {
+    "2520": 390
+   },
+   "fraction_at_2520": 1.0,
+   "chosen_differs_from_previous": 0,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  },
+  "verify/R_energy": {
+   "rows": 1344,
+   "cap_active": 379,
+   "ready_min_median_max": [
+    1,
+    1.0,
+    26
+   ],
+   "zero_slack_tasks": 986,
+   "rejected_by_cap_total": 26561,
+   "rejected_by_slack_total": 168619,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2415": 92,
+    "2475": 25,
+    "2520": 1227
+   },
+   "chosen_mhz_cap_off": {
+    "2415": 92,
+    "2520": 873
+   },
+   "chosen_mhz_cap_on": {
+    "2475": 25,
+    "2520": 354
+   },
+   "fraction_at_2520": 0.9129464285714286,
+   "chosen_differs_from_previous": 76,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  },
+  "verify/R_time": {
+   "rows": 1344,
+   "cap_active": 390,
+   "ready_min_median_max": [
+    1,
+    1.0,
+    22
+   ],
+   "zero_slack_tasks": 986,
+   "rejected_by_cap_total": 27785,
+   "rejected_by_slack_total": 168619,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2520": 1344
+   },
+   "chosen_mhz_cap_off": {
+    "2520": 954
+   },
+   "chosen_mhz_cap_on": {
+    "2520": 390
+   },
+   "fraction_at_2520": 1.0,
+   "chosen_differs_from_previous": 0,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  },
+  "timed/R_edp": {
+   "rows": 816,
+   "cap_active": 719,
+   "ready_min_median_max": [
+    1,
+    11.0,
+    39
+   ],
+   "zero_slack_tasks": 228,
+   "rejected_by_cap_total": 54599,
+   "rejected_by_slack_total": 61789,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2520": 816
+   },
+   "chosen_mhz_cap_off": {
+    "2520": 97
+   },
+   "chosen_mhz_cap_on": {
+    "2520": 719
+   },
+   "fraction_at_2520": 1.0,
+   "chosen_differs_from_previous": 0,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  },
+  "timed/R_energy": {
+   "rows": 816,
+   "cap_active": 713,
+   "ready_min_median_max": [
+    1,
+    11.0,
+    39
+   ],
+   "zero_slack_tasks": 228,
+   "rejected_by_cap_total": 54242,
+   "rejected_by_slack_total": 61789,
+   "chosen_infeasible": 0,
+   "chosen_mhz": {
+    "2415": 36,
+    "2475": 6,
+    "2490": 1,
+    "2520": 773
+   },
+   "chosen_mhz_cap_off": {
+    "2415": 36,
+    "2520": 67
+   },
+   "chosen_mhz_cap_on": {
+    "2475": 6,
+    "2490": 1,
+    "2520": 706
+   },
+   "fraction_at_2520": 0.9473039215686274,
+   "chosen_differs_from_previous": 33,
+   "rank_fallback": [
+    {
+     "task_type": "INIT",
+     "uses": "408"
+    },
+    {
+     "task_type": "task 1",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 13",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 5",
+     "uses": "2"
+    },
+    {
+     "task_type": "task 9",
+     "uses": "2"
+    }
+   ]
+  }
+ },
+ "oracles": {
+  "verify/G_energy": {
+   "schedule_csv": "missing"
+  },
+  "verify/PT_energy": {
+   "schedule_csv": "missing"
+  },
+  "timed/G_energy": {
+   "schedule_csv": "missing"
+  },
+  "timed/PT_energy": {
+   "schedule_csv": "missing"
+  }
+ },
+ "dag_export_vs_paper_dot": "missing export",
+ "ours": {
+  "verify": {
+   "rc": "0",
+   "status": "PASS",
+   "stamped_windows": 2,
+   "makespan_ms": 3157.507888,
+   "window_status": "OK",
+   "energy_B_j": "1488.5186146850588",
+   "energy_A_j": "1503.802",
+   "native_counter_j": 1503.802
+  },
+  "timed": {
+   "rc": "0",
+   "status": "PASS",
+   "stamped_windows": 2,
+   "makespan_ms": 3062.106455,
+   "window_status": "OK",
+   "energy_B_j": "1451.3884590148928",
+   "energy_A_j": "1467.2030784301758",
+   "native_counter_j": 1467.76
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "DEPLOYED_FRONTEND_CHECKED_NOT_SUBMITTED",
+  "remote": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7",
+  "bundle_manifest_sha256": "ac3fb560e8a702e414fbf49231e351eb404858ebb11b44ede4dc91d90fef26cc",
+  "archive_sha256": "8f547242924b24c68f3e59cfc1e5a55b961b79fc95238eb3804e5563342bb258",
+  "files": 1114,
+  "capture_processes": 13,
+  "resource_request": "Lille chuc day host=1 walltime2h; 64core-h ceiling",
+  "formal_result": false,
+  "gpu_execution": false,
+  "job_script_sha256": "f3944a6c5eae9fb89a1c17450a35fabe87448b665b0ab87f7ec20e456047574c"
+}

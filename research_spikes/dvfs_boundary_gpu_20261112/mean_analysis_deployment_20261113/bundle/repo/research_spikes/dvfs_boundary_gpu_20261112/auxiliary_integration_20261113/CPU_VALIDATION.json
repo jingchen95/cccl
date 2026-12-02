@@ -1,0 +1,29 @@
+{
+  "status": "CPU_CAPTURE_AUXILIARY_INTEGRATION_PASS",
+  "test_methods": 4,
+  "returncode": 0,
+  "recorded_utc": "2026-11-13T10:27:08.491235+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "research_spikes/dvfs_boundary_gpu_20261112/auxiliary_integration_20261113",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "test_output_scope": "successful command output retained in tool transcript",
+  "gpu_execution": false,
+  "network_used": false,
+  "actual_capture_read": false,
+  "formal_result": false,
+  "files": {
+    "README.md": "6308d2e1e4483eeb33d4dbf640c452c470cceae7198e4528d8c14c45f1d29848",
+    "build_request.py": "334fa90bd005cd846de626bd9cafaa616770fce9c61ee6d4bb1407d0975ed296",
+    "test_integration.py": "554a446c5b521e2886fa8b66b95bbd3c60d2fbb1dbad1f578f9e52c9883daee4",
+    "timestamp_precision.py": "fb9388b20a51699a4f655a869435874b8660c87ea97fa49ba6ce06637036cb9b"
+  }
+}

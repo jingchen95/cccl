@@ -1,0 +1,83 @@
+{
+  "status": "ANALYSIS_COMMAND_COMPLETED",
+  "formal_result": false,
+  "allocation_job": "2254495",
+  "allocation_deadline_utc": "2026-12-02T17:00:00+00:00",
+  "freeze": "/home/jchen/g5k/boundary_argv_fix_20261130/frozen_predictions.json",
+  "steps": [
+    {
+      "name": "startup",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/bundle/launch/startup_diagnostic.py",
+        "--boundary-root",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/runtime",
+        "--freeze",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/frozen_predictions.json",
+        "--freeze-sha256",
+        "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c",
+        "--node-receipt",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/node.json",
+        "--node-receipt-sha256",
+        "bd179092ece73cf2342b84a0612891d7075c7a9ee74ec397121aa7a622cbf648",
+        "--nvidia-smi",
+        "/usr/bin/nvidia-smi",
+        "--nvidia-smi-sha256",
+        "b5f7f696f1d8b7ad033ebb4fedbda38afd58f9913ad8c31f0bf23066ec9dc62c",
+        "--timing-budget-seconds",
+        "24100",
+        "--process-timeout-seconds",
+        "600",
+        "--output",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "timing",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/runtime/timing_integration_20261113/run_timing.py",
+        "--freeze",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/frozen_predictions.json",
+        "--freeze-sha256",
+        "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c",
+        "--node-receipt",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/node.json",
+        "--node-receipt-sha256",
+        "bd179092ece73cf2342b84a0612891d7075c7a9ee74ec397121aa7a622cbf648",
+        "--nvidia-smi",
+        "/usr/bin/nvidia-smi",
+        "--nvidia-smi-sha256",
+        "b5f7f696f1d8b7ad033ebb4fedbda38afd58f9913ad8c31f0bf23066ec9dc62c",
+        "--output",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/timing",
+        "--budget-seconds",
+        "24100",
+        "--process-timeout-seconds",
+        "600",
+        "--execute"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "analysis",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/runtime/timing_integration_20261113/analyze_timing.py",
+        "--freeze",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/frozen_predictions.json",
+        "--freeze-sha256",
+        "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c",
+        "--timing",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/timing",
+        "--output",
+        "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/analysis"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

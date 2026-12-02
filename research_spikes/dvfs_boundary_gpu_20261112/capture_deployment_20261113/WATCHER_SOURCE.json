@@ -1,0 +1,6 @@
+{
+  "origin": "research_spikes/gcn_sm_factorial_20261112/watch_job.py",
+  "changes": "job description, default remote root and fetched filenames only",
+  "sha256": "506b5038f90c322207bc9a77e7c8de10e13e1bdc710c1cd33aaa5f330541f3c3",
+  "operations": "query/retrieve only; no submit/resubmit/cancel/analyze"
+}

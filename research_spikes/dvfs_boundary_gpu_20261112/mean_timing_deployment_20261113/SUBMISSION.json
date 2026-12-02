@@ -1,0 +1,18 @@
+{
+  "status": "SUBMITTED_PENDING_FIRST_POLL",
+  "utc": "2026-11-13T13:37:31.235984+00:00",
+  "remote": "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f",
+  "queue": "default",
+  "job_type": "night",
+  "host": 1,
+  "walltime_seconds": 25200,
+  "core_hour_ceiling": 224,
+  "freeze_sha256": "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9",
+  "formal_result": false,
+  "supersedes_cancelled_unstarted_job": 2248645,
+  "request_statistic": "arithmetic means over all measured perGPU/direction calls",
+  "returncode": 0,
+  "job_id": 2248649,
+  "watcher_pid": 90942,
+  "watcher_output": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/mean_timing_deployment_20261113/watch_2248649"
+}

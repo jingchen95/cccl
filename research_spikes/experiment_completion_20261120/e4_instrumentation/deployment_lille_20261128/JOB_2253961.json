@@ -1,0 +1,21 @@
+{
+  "job_id": 2253961,
+  "state": "Running",
+  "last_poll": {
+    "stockholm": "2026-11-28T10:29:15.775485+01:00",
+    "utc": "2026-11-28T09:29:15.775485+00:00"
+  },
+  "walltime_seconds": 2100,
+  "start_cet": "2026-11-28T10:27:13+01:00",
+  "node": "chuc-4.lille.grid5000.fr",
+  "scope": "E4 diagnostic",
+  "binaries": {
+    "qr": "bbd4a21022af5d1afbb45a46381d74182e6f32ee3c035454faaa82c41a4ca5a1",
+    "gcn": "cf0fb4c8e1107d16512c2420a17ae4793da5ea7b584d63ad0bd926cb62bdb237"
+  },
+  "source_bundle_sha256": "042155a6d3af6374dd9abbf22192064f75392a2d515e257c1f043942b89995b1",
+  "observed_numerical_passes": [
+    "QR 1410 flag off",
+    "QR 1410 flag on"
+  ]
+}

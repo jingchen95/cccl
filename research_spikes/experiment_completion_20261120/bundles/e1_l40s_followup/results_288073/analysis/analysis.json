@@ -1,0 +1,476 @@
+{
+ "stage": "prospective_formal",
+ "declared_sha256_note": "compare with the sha printed by build_predeclared.py",
+ "reference": {
+  "plan": "heft_k4_fmax",
+  "median_time_ms": 21585.488513,
+  "median_energy_j": 10979.095,
+  "per_block": {
+   "1": [
+    21583.609893,
+    10964.384
+   ],
+   "2": [
+    21585.488513,
+    11028.004
+   ],
+   "3": [
+    21593.802302,
+    10979.095
+   ],
+   "4": [
+    21590.875699,
+    10973.873
+   ],
+   "5": [
+    21562.486583,
+    11007.173
+   ]
+  }
+ },
+ "medians": {
+  "heft_k4_fmax": {
+   "time_ms": 21585.488513,
+   "energy_j": 10979.095
+  },
+  "heft_k4_uniform_s10": {
+   "time_ms": 23668.006276,
+   "energy_j": 10086.869
+  },
+  "heft_k4_uniform_s5": {
+   "time_ms": 22580.774877,
+   "energy_j": 10380.249
+  },
+  "own_k4_dp_s10": {
+   "time_ms": 22841.239736,
+   "energy_j": 10202.386
+  },
+  "own_k4_dp_s15": {
+   "time_ms": 24004.729853,
+   "energy_j": 10179.143
+  }
+ },
+ "measured_union_for_regret": [
+  "heft_k4_fmax",
+  "heft_k4_uniform_s10",
+  "heft_k4_uniform_s5",
+  "own_k4_dp_s10",
+  "own_k4_dp_s15"
+ ],
+ "roles": [
+  {
+   "role": "L_cal_s5",
+   "variant": "L_cal",
+   "slack_pct": 5.0,
+   "plan": "heft_k4_uniform_s5",
+   "predicted_relative_time": 1.0486665795478274,
+   "measured_relative_time": 1.0461090497627876,
+   "median_time_ms": 22580.774877,
+   "median_energy_j": 10380.249,
+   "hardware_deadline_ms": 22664.76293865,
+   "strict": true,
+   "deadline_margin_pct": -0.3705666892583115,
+   "paired_strict_blocks": 5,
+   "within_1pct_tolerance": true,
+   "energy_saving_pct": 5.4544204235412845,
+   "energy_change_uncredited_pct": 5.4544204235412845,
+   "regret_pool": "measured union of this job",
+   "best_strict_in_measured_union": "heft_k4_uniform_s5",
+   "pool_regret_pct": 0.0,
+   "paired_diff_ms_point": -83.98806165000133,
+   "paired_diff_ms_2.5_97.5": [
+    -108.94562665000194,
+    -57.664037149999785
+   ],
+   "candidate_time_prediction_error_pct": -1.2825861182441889,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 0.244480227526922
+  },
+  {
+   "role": "L_cal_s10",
+   "variant": "L_cal",
+   "slack_pct": 10.0,
+   "plan": "heft_k4_uniform_s10",
+   "predicted_relative_time": 1.0973331590956468,
+   "measured_relative_time": 1.0964776758119599,
+   "median_time_ms": 23668.006276,
+   "median_energy_j": 10086.869,
+   "hardware_deadline_ms": 23744.037364300002,
+   "strict": true,
+   "deadline_margin_pct": -0.3202112898218257,
+   "paired_strict_blocks": 5,
+   "within_1pct_tolerance": true,
+   "energy_saving_pct": 8.126589668820595,
+   "energy_change_uncredited_pct": 8.126589668820595,
+   "regret_pool": "measured union of this job",
+   "best_strict_in_measured_union": "heft_k4_uniform_s10",
+   "pool_regret_pct": 0.0,
+   "paired_diff_ms_point": -76.03108830000201,
+   "paired_diff_ms_2.5_97.5": [
+    -108.61879820000104,
+    -50.72896530000435
+   ],
+   "candidate_time_prediction_error_pct": -1.4465095631398084,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 0.07802103978573616
+  },
+  {
+   "role": "L_cal_s15",
+   "variant": "L_cal",
+   "slack_pct": 15.0,
+   "plan": "heft_k4_uniform_s10",
+   "predicted_relative_time": 1.0973331590956468,
+   "measured_relative_time": 1.0964776758119599,
+   "median_time_ms": 23668.006276,
+   "median_energy_j": 10086.869,
+   "hardware_deadline_ms": 24823.31178995,
+   "strict": true,
+   "deadline_margin_pct": -4.654115146786086,
+   "paired_strict_blocks": 5,
+   "within_1pct_tolerance": true,
+   "energy_saving_pct": 8.126589668820595,
+   "energy_change_uncredited_pct": 8.126589668820595,
+   "regret_pool": "measured union of this job",
+   "best_strict_in_measured_union": "heft_k4_uniform_s10",
+   "pool_regret_pct": 0.0,
+   "paired_diff_ms_point": -1155.3055139499993,
+   "paired_diff_ms_2.5_97.5": [
+    -1188.3089132999994,
+    -1128.8532944500002
+   ],
+   "candidate_time_prediction_error_pct": -1.4465095631398084,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 0.07802103978573616
+  },
+  {
+   "role": "F_cal_s5",
+   "variant": "F_cal",
+   "slack_pct": 5.0,
+   "plan": "own_k4_dp_s10",
+   "predicted_relative_time": 1.0457351599063265,
+   "measured_relative_time": 1.0581757147744753,
+   "median_time_ms": 22841.239736,
+   "median_energy_j": 10202.386,
+   "hardware_deadline_ms": 22664.76293865,
+   "strict": false,
+   "deadline_margin_pct": 0.7786395023309689,
+   "paired_strict_blocks": 0,
+   "within_1pct_tolerance": true,
+   "energy_saving_pct": null,
+   "energy_change_uncredited_pct": 7.07443555229278,
+   "regret_pool": "measured union of this job",
+   "best_strict_in_measured_union": "heft_k4_uniform_s5",
+   "pool_regret_pct": null,
+   "paired_diff_ms_point": 176.47679734999838,
+   "paired_diff_ms_2.5_97.5": [
+    157.83436704999986,
+    235.6715983499962
+   ],
+   "candidate_time_prediction_error_pct": 1.8658159743549119,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": -1.1756605915682061
+  },
+  {
+   "role": "F_cal_s10",
+   "variant": "F_cal",
+   "slack_pct": 10.0,
+   "plan": "own_k4_dp_s15",
+   "predicted_relative_time": 1.096208357672152,
+   "measured_relative_time": 1.1120772105084857,
+   "median_time_ms": 24004.729853,
+   "median_energy_j": 10179.143,
+   "hardware_deadline_ms": 23744.037364300002,
+   "strict": false,
+   "deadline_margin_pct": 1.0979282280441538,
+   "paired_strict_blocks": 0,
+   "within_1pct_tolerance": false,
+   "energy_saving_pct": null,
+   "energy_change_uncredited_pct": 7.286137882949362,
+   "regret_pool": "measured union of this job",
+   "best_strict_in_measured_union": "heft_k4_uniform_s10",
+   "pool_regret_pct": null,
+   "paired_diff_ms_point": 260.69248869999865,
+   "paired_diff_ms_2.5_97.5": [
+    251.39549609999813,
+    292.8479286999973
+   ],
+   "candidate_time_prediction_error_pct": 1.6067865161475403,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": -1.426956032043658
+  },
+  {
+   "role": "F_cal_s15",
+   "variant": "F_cal",
+   "slack_pct": 15.0,
+   "plan": "own_k4_dp_s15",
+   "predicted_relative_time": 1.096208357672152,
+   "measured_relative_time": 1.1120772105084857,
+   "median_time_ms": 24004.729853,
+   "median_energy_j": 10179.143,
+   "hardware_deadline_ms": 24823.31178995,
+   "strict": true,
+   "deadline_margin_pct": -3.297633868827332,
+   "paired_strict_blocks": 5,
+   "within_1pct_tolerance": true,
+   "energy_saving_pct": 7.286137882949362,
+   "energy_change_uncredited_pct": 7.286137882949362,
+   "regret_pool": "measured union of this job",
+   "best_strict_in_measured_union": "heft_k4_uniform_s10",
+   "pool_regret_pct": 0.9147932822365368,
+   "paired_diff_ms_point": -818.5819369499986,
+   "paired_diff_ms_2.5_97.5": [
+    -828.1482888499959,
+    -785.2764004499986
+   ],
+   "candidate_time_prediction_error_pct": 1.6067865161475403,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": -1.426956032043658
+  }
+ ],
+ "pairwise_energy": [
+  {
+   "slack_pct": 5.0,
+   "both_strict": false,
+   "L_minus_F_energy_pct_of_ref": null,
+   "note": "not compared: at least one selection is late"
+  },
+  {
+   "slack_pct": 10.0,
+   "both_strict": false,
+   "L_minus_F_energy_pct_of_ref": null,
+   "note": "not compared: at least one selection is late"
+  },
+  {
+   "slack_pct": 15.0,
+   "both_strict": true,
+   "L_minus_F_energy_pct_of_ref": -0.8404517858712347,
+   "note": null
+  }
+ ],
+ "reference_prediction_error_pct": {
+  "F_cal": 3.0776593945677444,
+  "L_cal": -1.523342075598666
+ },
+ "all_plan_prediction_errors": [
+  {
+   "plan": "heft_k4_fmax",
+   "variant": "L_raw",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": -1.5416092893155375,
+   "reference_time_prediction_error_pct": -1.5416092893155375,
+   "relative_time_prediction_error_pct": 0.0,
+   "candidate_energy_prediction_error_pct": -1.2962902859756542,
+   "relative_energy_prediction_error_pct": 0.0
+  },
+  {
+   "plan": "heft_k4_fmax",
+   "variant": "L_cal",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": -1.523342075598666,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 0.0,
+   "candidate_energy_prediction_error_pct": -1.2753985924423117,
+   "relative_energy_prediction_error_pct": 0.0
+  },
+  {
+   "plan": "heft_k4_fmax",
+   "variant": "F_raw",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 3.0606993782230862,
+   "reference_time_prediction_error_pct": 3.0606993782230862,
+   "relative_time_prediction_error_pct": 0.0,
+   "candidate_energy_prediction_error_pct": 1.5991929829513474,
+   "relative_energy_prediction_error_pct": 0.0
+  },
+  {
+   "plan": "heft_k4_fmax",
+   "variant": "F_cal",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 3.0776593945677444,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": 0.0,
+   "candidate_energy_prediction_error_pct": 1.6192622700806458,
+   "relative_energy_prediction_error_pct": 0.0
+  },
+  {
+   "plan": "heft_k4_uniform_s10",
+   "variant": "L_raw",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": -1.4649492735906655,
+   "reference_time_prediction_error_pct": -1.5416092893155375,
+   "relative_time_prediction_error_pct": 0.07786031761389811,
+   "candidate_energy_prediction_error_pct": -6.031002126044626,
+   "relative_energy_prediction_error_pct": -4.796893504597666
+  },
+  {
+   "plan": "heft_k4_uniform_s10",
+   "variant": "L_cal",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "L_cal_s10;L_cal_s15",
+   "candidate_time_prediction_error_pct": -1.4465095631398084,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 0.07802103978573616,
+   "candidate_energy_prediction_error_pct": -6.013749345144593,
+   "relative_energy_prediction_error_pct": -4.79956432859251
+  },
+  {
+   "plan": "heft_k4_uniform_s10",
+   "variant": "F_raw",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 2.951312111302773,
+   "reference_time_prediction_error_pct": 3.0606993782230862,
+   "relative_time_prediction_error_pct": -0.10613868097175683,
+   "candidate_energy_prediction_error_pct": -2.7150363198349625,
+   "relative_energy_prediction_error_pct": -4.246322412728465
+  },
+  {
+   "plan": "heft_k4_uniform_s10",
+   "variant": "F_cal",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 2.9684340197370984,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": -0.10596415893820987,
+   "candidate_energy_prediction_error_pct": -2.698773015337119,
+   "relative_energy_prediction_error_pct": -4.249229121484288
+  },
+  {
+   "plan": "heft_k4_uniform_s5",
+   "variant": "L_raw",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": -1.300980923538786,
+   "reference_time_prediction_error_pct": -1.5416092893155375,
+   "relative_time_prediction_error_pct": 0.24439599717187566,
+   "candidate_energy_prediction_error_pct": -2.1979307074237564,
+   "relative_energy_prediction_error_pct": -0.9134817972500153
+  },
+  {
+   "plan": "heft_k4_uniform_s5",
+   "variant": "L_cal",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "L_cal_s5",
+   "candidate_time_prediction_error_pct": -1.2825861182441889,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 0.244480227526922,
+   "candidate_energy_prediction_error_pct": -2.1785222154962702,
+   "relative_energy_prediction_error_pct": -0.9147908527132542
+  },
+  {
+   "plan": "heft_k4_uniform_s5",
+   "variant": "F_raw",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 3.213195054943596,
+   "reference_time_prediction_error_pct": 3.0606993782230862,
+   "relative_time_prediction_error_pct": 0.14796685607658677,
+   "candidate_energy_prediction_error_pct": 0.9444553074095863,
+   "relative_energy_prediction_error_pct": -0.6444319647810892
+  },
+  {
+   "plan": "heft_k4_uniform_s5",
+   "variant": "F_cal",
+   "copy_order_edges_beyond_data": 254,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 3.2302744439033804,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": 0.14805831858428764,
+   "candidate_energy_prediction_error_pct": 0.9629481181775201,
+   "relative_energy_prediction_error_pct": -0.6458560485892884
+  },
+  {
+   "plan": "own_k4_dp_s10",
+   "variant": "L_raw",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 1.844344329105696,
+   "reference_time_prediction_error_pct": -1.5416092893155375,
+   "relative_time_prediction_error_pct": 3.4389690852968613,
+   "candidate_energy_prediction_error_pct": -2.2046052803193383,
+   "relative_energy_prediction_error_pct": -0.920244028289674
+  },
+  {
+   "plan": "own_k4_dp_s10",
+   "variant": "L_cal",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 1.8658159743549119,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 3.441585164837102,
+   "candidate_energy_prediction_error_pct": -2.1842648581840707,
+   "relative_energy_prediction_error_pct": -0.92060768317489
+  },
+  {
+   "plan": "own_k4_dp_s10",
+   "variant": "F_raw",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 1.844344329105696,
+   "reference_time_prediction_error_pct": 3.0606993782230862,
+   "relative_time_prediction_error_pct": -1.180231704670931,
+   "candidate_energy_prediction_error_pct": -2.2046052803193383,
+   "relative_energy_prediction_error_pct": -3.7439256667215592
+  },
+  {
+   "plan": "own_k4_dp_s10",
+   "variant": "F_cal",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "F_cal_s5",
+   "candidate_time_prediction_error_pct": 1.8658159743549119,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": -1.1756605915682061,
+   "candidate_energy_prediction_error_pct": -2.1842648581840707,
+   "relative_energy_prediction_error_pct": -3.742919445878101
+  },
+  {
+   "plan": "own_k4_dp_s15",
+   "variant": "L_raw",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 1.586921770858285,
+   "reference_time_prediction_error_pct": -1.5416092893155375,
+   "relative_time_prediction_error_pct": 3.177515941091169,
+   "candidate_energy_prediction_error_pct": -4.2293318878132595,
+   "relative_energy_prediction_error_pct": -2.9715616670696
+  },
+  {
+   "plan": "own_k4_dp_s15",
+   "variant": "L_cal",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 1.6067865161475403,
+   "reference_time_prediction_error_pct": -1.523342075598666,
+   "relative_time_prediction_error_pct": 3.1785487624378383,
+   "candidate_energy_prediction_error_pct": -4.2104422029456074,
+   "relative_energy_prediction_error_pct": -2.9729607095467125
+  },
+  {
+   "plan": "own_k4_dp_s15",
+   "variant": "F_raw",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "",
+   "candidate_time_prediction_error_pct": 1.586921770858285,
+   "reference_time_prediction_error_pct": 3.0606993782230862,
+   "relative_time_prediction_error_pct": -1.430009320969361,
+   "candidate_energy_prediction_error_pct": -4.2293318878132595,
+   "relative_energy_prediction_error_pct": -5.736782645254523
+  },
+  {
+   "plan": "own_k4_dp_s15",
+   "variant": "F_cal",
+   "copy_order_edges_beyond_data": 0,
+   "roles_in_this_variant": "F_cal_s10;F_cal_s15",
+   "candidate_time_prediction_error_pct": 1.6067865161475403,
+   "reference_time_prediction_error_pct": 3.0776593945677444,
+   "relative_time_prediction_error_pct": -1.426956032043658,
+   "candidate_energy_prediction_error_pct": -4.2104422029456074,
+   "relative_energy_prediction_error_pct": -5.736810465649944
+  }
+ ]
+}

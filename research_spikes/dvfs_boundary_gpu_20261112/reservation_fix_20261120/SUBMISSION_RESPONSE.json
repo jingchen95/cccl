@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-20T15:22:35.052336+00:00",
+  "returncode": 0,
+  "stdout": "{\"argv\": [\"oarsub\", \"-p\", \"cluster='chuc'\", \"-r\", \"2026-11-23 09:30:00\", \"-S\", \"./timing_nov23_0930.oar\"], \"cwd\": \"/home/jchen/g5k/boundary_fixed_end_20261120_acce7d559fe5\", \"returncode\": 254, \"stdout\": \"\", \"stderr\": \"# You cannot make an advance reservation that starts in more than 48 hours\\n\\n\"}\n",
+  "stderr": ""
+}

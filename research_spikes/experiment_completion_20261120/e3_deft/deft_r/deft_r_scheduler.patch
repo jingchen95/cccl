@@ -1,0 +1,180 @@
+--- base/scheduler.cuh.facb4f5e	2026-11-28 08:44:35
++++ overlay/cuda/experimental/__stf/internal/scheduler.cuh	2026-11-28 08:44:35
+@@ -49,6 +49,7 @@
+ #include <regex>
+ #include <set>
+ #include <algorithm> // std::max_element
++#include <cuda/experimental/__stf/internal/deft_r_contention.cuh> // DEFT-R (2026-11-28, our adaptation)
+ 
+ namespace cuda::experimental::stf::reserved
+ {
+@@ -1172,6 +1173,7 @@
+       STF_DEBUG("DEBUG_SCHEDULER: Loading task DAG from '%s'...\n", dag_file);
+       parse_dot_file(dag_file);
+       initialize_ranks_from_dot();
++      deft_r_build_state();
+     }
+     else
+     {
+@@ -1307,15 +1309,8 @@
+       STF_DEBUG("DEBUG_SCHEDULE_TASK:   - Baseline: max GPU freq = %d MHz, exec time = %.3f ms\n",
+                 max_gpu_freq, exec_time_baseline);
+       
+-      // TODO: avg_dag_parallelism calculation?
+-      bool throughput_bound = (avg_dag_parallelism > num_devices);
+-      double throughput_cap = 0.0;
+-      if (throughput_bound) {
+-          throughput_cap = exec_time_baseline * 0.02; // Allow at most 2% slowdown if throughput-bound
+-          effective_slack = ::std::min(task_slack, throughput_cap);
+-      }
+-      STF_DEBUG("DEBUG_SCHEDULE_TASK:   - effective_slack = %.3f ms (throughput_bound=%s)\n",
+-                effective_slack, throughput_bound ? "true" : "false");
++      // DEFT-R: the working tree's static entry-node trigger (evaluated here, per device) is removed; the Eq. (8)
++      // cap is applied after device selection with T_baseline of the selected device d*
+       
+       double data_available = 0.0;
+       // size_t total_data_footprint = 0;     
+@@ -1405,6 +1400,20 @@
+     exec_time_baseline = device_info[selected_device].exec_time_baseline;
+     double data_available = device_info[selected_device].data_available;
+     double transfer_energy = device_info[selected_device].transfer_energy;
++
++    // DEFT-R: Eq. (8) at the decision point = earliest start of this task on d* (model time)
++    deft_r_decision deft_r_rec{};
++    deft_r_rec.id = static_cast<unsigned int>(t.get_mapping_id());
++    deft_r_rec.symbol = t.get_symbol();
++    deft_r_rec.device = selected_device;
++    deft_r_rec.decision_ms = device_info[selected_device].earliest_start_time;
++    deft_r_rec.ready = deft_r::ready_count(deft_r_state, static_cast<int>(deft_r_rec.id), deft_r_rec.decision_ms);
++    deft_r_rec.cap = deft_r::cap_active(deft_r_rec.ready, num_devices);
++    deft_r_rec.slack_ms = task_slack;
++    deft_r_rec.baseline_ms = exec_time_baseline;
++    effective_slack = deft_r::effective_slack(task_slack, exec_time_baseline, deft_r_rec.cap, deft_r_kappa);
++    deft_r_rec.effective_slack_ms = effective_slack;
++    deft_r_rec.previous_mhz = last_gpu_freq_mhz[selected_device];
+ 
+     for (const auto& profile : selected_profiles)
+       {
+@@ -1539,6 +1548,13 @@
+         // double effective_slack = task_slack * throughput_factor;
+ 
+         bool slack_feasible = (delta_t_ms <= effective_slack);
++        ++deft_r_rec.candidates;
++        switch (deft_r::classify(delta_t_ms, task_slack, effective_slack))
++        {
++          case deft_r::rejection::none: ++deft_r_rec.feasible; break;
++          case deft_r::rejection::slack: ++deft_r_rec.rejected_slack; break;
++          case deft_r::rejection::cap: ++deft_r_rec.rejected_cap; break;
++        }
+ 
+         if(slack_feasible){
+           base_cost = total_energy;
+@@ -1713,6 +1729,13 @@
+     last_mem_freq_mhz[best_device] = best_mem_frequency;
+     last_power_watts[best_device] = best_power_watts;
+     gpu_loads[best_device] = best_finish_time;  // Update gpu_loads AFTER getting old_sys_finish
++    deft_r_state.start_ms[static_cast<int>(t.get_mapping_id())] = best_start_time;
++    deft_r_state.finish_ms[static_cast<int>(t.get_mapping_id())] = best_finish_time;
++    deft_r_rec.chosen_mhz = best_gpu_frequency;
++    deft_r_rec.chosen_feasible = best_slack_feasible;
++    deft_r_rec.start_ms = best_start_time;
++    deft_r_rec.finish_ms = best_finish_time;
++    deft_r_log.push_back(::std::move(deft_r_rec));
+     schedule[t.get_mapping_id()] = best_device;
+     
+     // Calculate new_sys_finish AFTER updating gpu_loads
+@@ -1793,6 +1816,7 @@
+     fprintf(stderr, "Final idle energy: %.3f mJ\n", total_accumulated_idle_energy);
+     fprintf(stderr, "Total system energy: %.3f mJ\n", total_accumulated_energy + total_accumulated_idle_energy);
+     fprintf(stderr, "Final makespan: %.3f ms\n", last_system_finish_time);
++    deft_r_write_log();
+     fprintf(stderr, "=========================================\n\n");
+     
+     const char* schedule_file = getenv("CUDASTF_ENERGY_SCHEDULE");
+@@ -1911,6 +1935,78 @@
+   ::std::unordered_map<unsigned int, double> rank_memo_by_mapping_id; // mapping_id (as uint) -> rank
+   double critical_path_length = 0.0;
+   double avg_dag_parallelism = 1.0;  // Average DAG parallelism = total_work / critical_path
++  // DEFT-R (2026-11-28, our adaptation of DEFT Eq. (8)): ready-task-count trigger, decision log
++  double deft_r_kappa = 0.02;
++  deft_r::contention_state deft_r_state;
++  struct deft_r_decision
++  {
++    unsigned int id = 0;
++    ::std::string symbol;
++    int device = -1;
++    double decision_ms = 0.0; // earliest start of the task on the selected device (model time)
++    int ready = 0;
++    bool cap = false;
++    double slack_ms = 0.0, baseline_ms = 0.0, effective_slack_ms = 0.0;
++    int candidates = 0, feasible = 0, rejected_slack = 0, rejected_cap = 0;
++    int previous_mhz = -1, chosen_mhz = -1;
++    bool chosen_feasible = false;
++    double start_ms = 0.0, finish_ms = 0.0;
++  };
++  ::std::vector<deft_r_decision> deft_r_log;
++  mutable ::std::map<::std::string, int> deft_r_rank_fallback_hits; // task type -> rank fallback uses
++
++  bool deft_r_has_profile(const ::std::string& symbol) const
++  {
++    const auto& stats = task_energy_statistics::instance();
++    if (!stats.is_ready()) return false;
++    if (!stats.get_profiles_by_symbol(symbol, 0).empty()) return true;
++    ::std::string task_type = symbol;
++    const size_t underscore = symbol.find('_');
++    if (underscore != ::std::string::npos)
++    {
++      const ::std::string suffix = symbol.substr(underscore + 1);
++      if (!suffix.empty() && ::std::isdigit(static_cast<unsigned char>(suffix[0]))) task_type = symbol.substr(0, underscore);
++    }
++    return !stats.get_profiles_by_symbol(task_type, 0).empty();
++  }
++
++  void deft_r_build_state()
++  {
++    for (const auto& [node, symbol] : task_id_to_symbol)
++    {
++      if (deft_r_has_profile(symbol)) deft_r_state.schedulable.insert(node);
++    }
++    for (const auto& [node, preds] : predecessor_map) deft_r_state.predecessors[node] = preds;
++    fprintf(stderr, "DEFT-R: Eq. (8) trigger = model-time ready-task count > %d GPUs, kappa = %.3f; %zu schedulable of %zu DAG nodes\n",
++            num_devices, deft_r_kappa, deft_r_state.schedulable.size(), task_id_to_symbol.size());
++  }
++
++  void deft_r_write_log() const
++  {
++    int cap_on = 0;
++    ::std::map<int, int> chosen;
++    for (const auto& r : deft_r_log) { cap_on += r.cap ? 1 : 0; ++chosen[r.chosen_mhz]; }
++    fprintf(stderr, "DEFT-R: %zu decisions, cap active in %d; chosen MHz:", deft_r_log.size(), cap_on);
++    for (const auto& [f, n] : chosen) fprintf(stderr, " %d x%d", f, n);
++    fprintf(stderr, "\nDEFT-R: rank fallback uses:");
++    for (const auto& [s, n] : deft_r_rank_fallback_hits) fprintf(stderr, " %s x%d", s.c_str(), n);
++    fprintf(stderr, "\n");
++    const char* path = getenv("CUDASTF_DEFT_R_DECISION_LOG");
++    if (!path) return;
++    ::std::ofstream out(path);
++    out << "id,symbol,device,decision_ms,ready,cap,slack_ms,baseline_ms,effective_slack_ms,candidates,feasible,"
++           "rejected_slack,rejected_cap,previous_mhz,chosen_mhz,chosen_feasible,start_ms,finish_ms\n";
++    for (const auto& r : deft_r_log)
++    {
++      out << r.id << ',' << r.symbol << ',' << r.device << ',' << r.decision_ms << ',' << r.ready << ',' << r.cap << ','
++          << r.slack_ms << ',' << r.baseline_ms << ',' << r.effective_slack_ms << ',' << r.candidates << ',' << r.feasible << ','
++          << r.rejected_slack << ',' << r.rejected_cap << ',' << r.previous_mhz << ',' << r.chosen_mhz << ','
++          << r.chosen_feasible << ',' << r.start_ms << ',' << r.finish_ms << '\n';
++    }
++    ::std::ofstream fallback(::std::string(path) + ".rank_fallback.csv");
++    fallback << "task_type,uses\n";
++    for (const auto& [s, n] : deft_r_rank_fallback_hits) fallback << s << ',' << n << '\n';
++  }
+   ::std::unordered_map<int, ::std::vector<int>> successor_map; // Task DAG: ID -> successor IDs
+   ::std::unordered_map<int, unsigned int> task_id_to_mapping_id; // Map DOT node ID to mapping_id (as uint)
+   ::std::unordered_map<int, ::std::string> task_id_to_symbol; // Map DOT node ID to symbol (for exec time lookup)
+@@ -2043,6 +2139,7 @@
+     
+     if (profiles.empty()) {
+         static double global_avg = 0; //get_global_average();
++        ++deft_r_rank_fallback_hits[task_type]; // DEFT-R: record that the rank fallback is used
+         STF_DEBUG("DEBUG_RANK: Missing profile for '%s', using global avg: %.3f ms\n", 
+                   task_type.c_str(), global_avg);
+         return global_avg;

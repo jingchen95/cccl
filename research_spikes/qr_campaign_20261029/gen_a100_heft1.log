@@ -1,0 +1,9 @@
+platforms: profiles_chuc_tile4096_trsm1024_2235485 ignored: executor declared 512 TRSM rows at tile 4096 on chuc
+platform A100: trsm factor 1.0, staging 0.0 GB/s, copies 93.9 GB/s
+reference time 6403.55 ms of this family replaced by the campaign-wide 6403.60 ms
+A100 cholesky qr_12x12_tile4096: 6 candidates, 5 distinct plans -> ../qr_campaign_20261029/plans_a100_heft1 (default k4: 8284.8 ms, 8535.86 J; deadline reference 6403.6 ms)
+  default_k4                   k=4 slack=   - regions=627 T=  8284.8 E=8535.86 J sw=0
+  heft1_k4_fmax                k=4 slack=   - regions=650 T=  6403.6 E=7848.25 J sw=0
+  heft1_k4_uniform_s5          k=4 slack= 5.0 regions=650 T=  6690.5 E=7082.66 J sw=0
+  heft1_k4_dp_s5               k=4 slack= 5.0 regions=650 T=  6576.5 E=7428.64 J sw=15
+  heft1_k4_dpmean_s5           k=4 slack= 5.0 regions=650 T=  6620.0 E=7594.54 J sw=0

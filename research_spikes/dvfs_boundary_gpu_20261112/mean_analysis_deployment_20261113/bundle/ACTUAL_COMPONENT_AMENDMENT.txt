@@ -1,0 +1,25 @@
+2026-11-13 root integration of actual_curve_interpretation_20261113/ (original handoff retained).
+
+Accepted: independent raw-table medians match all192adapted operator units; per-GPU kernels match curves, while old
+GPU-major full-size traced references have staggered GPU startup. Root already addressed the latter prospectively by
+matched cross-GPU CSV interleaving (allperGPUrowsunchanged), with an untraced formal campaign preceded by traced startup
+diagnostics in the same allocation. Exact blocking API and trace dependence remain unestablished.
+
+New material correction: request service time is cumulative. Directional medians predicted239.9-248.9ms perGPU/replay,
+but the248measured calls imply668.6-712.0ms using16up+15down directional arithmeticmeans. Missing421-472ms perGPU is
+5.4-6.1% ofK8reference,2.7-3.0%K16,1.4-1.5%K32. The raw sums match thatGPU's in-phase non-kernel time to~5ms.
+This is correcting an additive component statistic, not fitting a candidate makespan or desired saving.
+
+Oldfreeze746873fb and2248645 are preserved as superseded before anyGPU/timing data: live scheduler check showed
+Waiting,start_time0;oardel accepted2026-11-13T13:32:54UTC. Newprivate model reads all measured request records and uses
+perGPU/direction arithmeticmeans; it re-scores/selects/freezes before any formal run. Frequency/K/order transfer of
+these means remains an assumption. No additional GPU collection or grid change is needed.
+
+Retain these limits in paper interpretation:
+- NVML return doesnotprove target attainment; observed first-match querylag is an upperbound, not blockedGPUtime.
+- A~100ms energy-counter update period is a plausible explanation of~4%window spread/zero pilotdeltas, NOT directly
+  established by this capture and NOT proof that all energy variability is quantization.
+- Do not infer an absolute few-percent detection floor; formal paired five-block uncertainty determines detectability.
+- Derived waiting-power values using profile subtraction are estimates, not independent idle-power measurements.
+
+No direct energy/optimality/boundary claim is accepted from these traced diagnostics alone.

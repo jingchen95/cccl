@@ -1,0 +1,13 @@
+test_all_k_budgets_margin_roles_and_global_orders (test_model.ModelChecks) ... ok
+test_bound_data_or_driver_change_invalidates_scoring (test_model.ModelChecks) ... ok
+test_exact_static_includes_unlocked_and_matches_cartesian (test_model.ModelChecks) ... ok
+test_infeasible_dynamic_diagnostic_is_retained_not_promoted (test_model.ModelChecks) ... ok
+test_late_mean_and_negative_dynamic_results_remain_visible (test_model.ModelChecks) ... ok
+test_missing_init_or_switch_direction_blocks (test_model.ModelChecks) ... ok
+test_missing_real_data_never_creates_output_or_fills_costs (test_model.ModelChecks) ... ok
+test_scoring_uses_host_board_costs_and_idle_tail_once (test_model.ModelChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.741s
+
+OK

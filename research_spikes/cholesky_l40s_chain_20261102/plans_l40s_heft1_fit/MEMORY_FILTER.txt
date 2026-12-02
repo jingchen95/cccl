@@ -1,0 +1,8 @@
+source=plans_l40s_heft1
+capacity_gib=45.0
+margin_gib=2.0
+workspace_mib=128.0
+scratch_bytes=268435456
+pool_slots=0
+region_buffers=True
+excluded=[]

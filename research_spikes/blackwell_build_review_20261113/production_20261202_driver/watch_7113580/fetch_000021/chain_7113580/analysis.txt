@@ -1,0 +1,49 @@
+== 1. integrity
+  5 blocks x 7 physical plans checked in the frozen interleaved order; problems 0
+== 2. medians over blocks (frozen prediction error = frozen / measured - 1)
+  default_k2                         n=5 T   34296.4 ms (cv 0.16%)  E  10810.6 J | error T +0.82%  E +1.79%  roles ['control_default_k2']
+  heft_k1_fmax                       n=5 T   59206.3 ms (cv 0.00%)  E  10078.4 J | error T +2.27%  E -5.37%  roles ['control_heft_k1_fmax']
+  heft_k2_fmax                       n=5 T   30890.8 ms (cv 0.01%)  E  10195.7 J | error T +1.72%  E +0.11%  roles ['control_heft_k2_fmax']
+  own_k2_dp_s10                      n=5 T   33005.3 ms (cv 0.02%)  E   9734.3 J | error T +1.84%  E -1.41%  roles ['selected_s10', 'selected_s15']
+  own_k2_dp_s5                       n=5 T   32397.3 ms (cv 0.03%)  E   9934.0 J | error T +1.83%  E -2.65%  roles ['selected_s5']
+  own_k2_dpmean_s10                  n=5 T   34577.3 ms (cv 0.00%)  E   9227.2 J | error T +1.89%  E +4.49%  roles ['meanclock_cut_control_s10', 'meanclock_cut_control_s15', 'static_cut_control_s15', 'uniform_cut_control_s15']
+  own_k2_fmax                        n=5 T   31059.5 ms (cv 0.00%)  E  10265.7 J | error T +1.98%  E -3.29%  roles ['control_own_k2_fmax', 'fmax_cut_control_s10', 'fmax_cut_control_s15', 'fmax_cut_control_s5', 'meanclock_cut_control_s5', 'static_cut_control_s10', 'static_cut_control_s5', 'uniform_cut_control_s10', 'uniform_cut_control_s5']
+== 3. returned roles against the hardware deadline (reference heft_k2_fmax: 30890.8 ms, 10195.7 J; M=0)
+  selected_s5    own_k2_dp_s5                       deadline   32435.3 | T   32397.3 (+4.88% vs ref) -> strict               | E   9934.0 = -2.57% vs ref | predicted margin 0.002%
+      prediction error: reference T +1.72%, this role T +1.83% (difference +0.12 points vs predicted margin 0.002%)
+      placement / cut effect: own_k2_fmax (this cut at f_max) vs reference T +0.55% E +0.69%; clock effect on the fixed cut: role vs own_k2_fmax T +4.31% E -3.23%
+      fmax_cut_control_s5        own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -3.23%
+      uniform_cut_control_s5     own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -3.23%
+      static_cut_control_s5      own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -3.23%
+      meanclock_cut_control_s5   own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -3.23%
+      control_heft_k2_fmax       heft_k2_fmax                       T   30890.8 -> strict               E  10195.7; role vs control E -2.57%
+      control_default_k2         default_k2                         T   34296.4 -> LATE                 E  10810.6; role vs control E -8.11%
+      control_own_k2_fmax        own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -3.23%
+      control_heft_k1_fmax       heft_k1_fmax                       T   59206.3 -> LATE                 E  10078.4; role vs control E -1.43%
+      per block vs the same block's reference: b1 T +4.85% E -2.25%  b2 T +4.86% E -3.09%  b3 T +4.95% E -2.03%  b4 T +4.88% E -2.87%  b5 T +4.87% E -3.02%  -> within the block deadline in 5/5 blocks
+  selected_s10   own_k2_dp_s10                      deadline   33979.9 | T   33005.3 (+6.85% vs ref) -> strict               | E   9734.3 = -4.53% vs ref | predicted margin 2.748%
+      prediction error: reference T +1.72%, this role T +1.84% (difference +0.13 points vs predicted margin 2.748%)
+      placement / cut effect: own_k2_fmax (this cut at f_max) vs reference T +0.55% E +0.69%; clock effect on the fixed cut: role vs own_k2_fmax T +6.26% E -5.18%
+      fmax_cut_control_s10       own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -5.18%
+      uniform_cut_control_s10    own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -5.18%
+      static_cut_control_s10     own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -5.18%
+      meanclock_cut_control_s10  own_k2_dpmean_s10                  T   34577.3 -> LATE                 E   9227.2; role vs control E +5.49%
+      control_heft_k2_fmax       heft_k2_fmax                       T   30890.8 -> strict               E  10195.7; role vs control E -4.53%
+      control_default_k2         default_k2                         T   34296.4 -> within 1% tolerance  E  10810.6; role vs control E -9.96%
+      control_own_k2_fmax        own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -5.18%
+      control_heft_k1_fmax       heft_k1_fmax                       T   59206.3 -> LATE                 E  10078.4; role vs control E -3.41%
+      per block vs the same block's reference: b1 T +6.86% E -4.53%  b2 T +6.83% E -4.53%  b3 T +6.80% E -3.65%  b4 T +6.87% E -4.87%  b5 T +6.85% E -4.76%  -> within the block deadline in 5/5 blocks
+  selected_s15   own_k2_dp_s10                      deadline   35524.4 | T   33005.3 (+6.85% vs ref) -> strict               | E   9734.3 = -4.53% vs ref | predicted margin 6.977%
+      prediction error: reference T +1.72%, this role T +1.84% (difference +0.13 points vs predicted margin 6.977%)
+      placement / cut effect: own_k2_fmax (this cut at f_max) vs reference T +0.55% E +0.69%; clock effect on the fixed cut: role vs own_k2_fmax T +6.26% E -5.18%
+      fmax_cut_control_s15       own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -5.18%
+      uniform_cut_control_s15    own_k2_dpmean_s10                  T   34577.3 -> strict               E   9227.2; role vs control E +5.49%
+      static_cut_control_s15     own_k2_dpmean_s10                  T   34577.3 -> strict               E   9227.2; role vs control E +5.49%
+      meanclock_cut_control_s15  own_k2_dpmean_s10                  T   34577.3 -> strict               E   9227.2; role vs control E +5.49%
+      control_heft_k2_fmax       heft_k2_fmax                       T   30890.8 -> strict               E  10195.7; role vs control E -4.53%
+      control_default_k2         default_k2                         T   34296.4 -> strict               E  10810.6; role vs control E -9.96%
+      control_own_k2_fmax        own_k2_fmax                        T   31059.5 -> strict               E  10265.7; role vs control E -5.18%
+      control_heft_k1_fmax       heft_k1_fmax                       T   59206.3 -> LATE                 E  10078.4; role vs control E -3.41%
+      per block vs the same block's reference: b1 T +6.86% E -4.53%  b2 T +6.83% E -4.53%  b3 T +6.80% E -3.65%  b4 T +6.87% E -4.87%  b5 T +6.85% E -4.76%  -> within the block deadline in 5/5 blocks
+== 4. frozen prediction error over the timed set: time MAPE 1.76% (max 2.27%), energy MAPE 2.73% (max 5.37%)
+Reading: a late role is late; tolerance is reported, never used as feasibility. The comparator space is the frozen timing set on the declared 10-point grid, not a complete frequency frontier: an island gain is a gain within that space. MAPE is neither a noise floor nor a bound on the measurable saving.

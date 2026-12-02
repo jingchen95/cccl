@@ -1,0 +1,47 @@
+Boundary five-block fixed reservation end — 2026-11-20
+
+Scope: CPU-only entry repair. No upload, GPU execution, submission or cancellation.
+All original sources and failed-job evidence are retained.
+
+Files
+- reservation_deadline.py: checks positive OAR_JOB_ID, timezone-qualified fixed end,
+  and remaining >= 24100 + 75 seconds. Prints the SAME absolute end in UTC.
+  It never calls oarstat, waits for a publisher, or uses now + seven hours.
+- timing_fixed_end.template.oar: the accepted previous wrapper with only the
+  publisher/helper block replaced. Its scientific environment and final exec are
+  byte-identical from export ALLOCATION_DEADLINE_UTC onward.
+- CPU_CHECKS.json: nine focused checks pass, no GPU claims.
+
+Deployment interface (root handles reservation/submission)
+1. Put reservation_deadline.py in a fresh private deployment directory.
+2. Fill __DEPLOYMENT_DIRECTORY__ in the OAR template with that directory.
+3. Fill __OAR_CONFIRMED_RESERVATION_END_UTC__ with the absolute end belonging to
+   the accepted appointment, e.g. an explicitly timezone-qualified ISO timestamp.
+   The example in CPU checks is synthetic and is NOT an actual booking.
+4. Submit/reserve the same seven-hour host allocation using the chosen slot.
+   Verify OAR accepted the slot/end. If OAR changes the reservation end, the
+   embedded end must not be later than that accepted end. Do not infer a new end
+   from the actual delayed start.
+5. The template already SHA-checks reservation_deadline.py. No persistent
+   publisher process and no scheduler_<job>.json are required.
+
+Propagation checked
+The existing bundle launch/run_oar_entry.sh passes ALLOCATION_DEADLINE_UTC as
+--allocation-deadline-utc to run_allocation.py. That unchanged entry rechecks
+remaining >= budget+75 before the GPU probe, then sets the node receipt TTL to
+floor(deadline - current_time) - 1 seconds. Timing processes use this clipped
+receipt. Thus delayed start consumes spare time instead of extending the lease.
+The bundle manifest/freeze checks and existing launch body remain intact.
+
+Unchanged identities
+freeze 1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9
+source 52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3
+binary 5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414
+66 physical plans, five blocks, 24100-second timing budget.
+
+Failure evidence that motivated this change
+2250274 ran 2026-11-20 09:30:23–09:32:30 CET on chuc-5, exit 1 before GPU.
+Its entry timed out waiting for the external publisher receipt. The publisher
+log stayed empty and its process no longer exists; why it disappeared is unknown.
+The earlier compute-node oarstat call and exact-seven-hours assertion had already
+been removed and are not the cause of this failure.

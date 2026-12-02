@@ -1,0 +1,75 @@
+{
+  "status": "ACTUAL_COSTS_ACCEPTED_MEAN_REQUEST_FREEZE_SUBMITTED",
+  "formal_result": false,
+  "observed_at": "2026-11-13T13:15:29.214659+00:00",
+  "raw_root": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/capture_continuation_deployment_20261113/watch_2248621/fetch_000023/results_2248621",
+  "raw_status": "CAPTURED_NOT_FROZEN",
+  "new_steps": [
+    {
+      "name": "driver_tiny_k16_static",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "driver_tiny_k16_dynamic",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "driver_tiny_k32_static",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "driver_tiny_k32_dynamic",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "operator_full_grid",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "reference_trace_k8",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "reference_trace_k16",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "reference_trace_k32",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    },
+    {
+      "name": "dynamic_trace_k8",
+      "status": "CAPTURED_VALIDATED_NOT_FROZEN"
+    }
+  ],
+  "capture_elapsed_seconds": 2349.3957020180005,
+  "missing": [
+    "independent auxiliary component energy/idle/incremental-dispatch acceptance",
+    "complete calibrated costs and actual re-score/select/freeze",
+    "five formal paired timing blocks"
+  ],
+  "reused_tiny_scope": "nine new processes plus four preserved tiny processes from2248600; not thirteen apps in one job",
+  "next": "root: actual-cost ingestion and score/select/freeze; Claude: independent empirical mechanism interpretation; formal paired timing follows freeze",
+  "bounded_readiness": {
+    "new_processes_exit_zero": 9,
+    "driver_evidence_valid": 8,
+    "locked_grid_points": 63,
+    "unlocked_included": true,
+    "operators": 3,
+    "measurement_windows": 576,
+    "warmup_windows": 192,
+    "node": "chuc-2",
+    "gpu_count": 4,
+    "gpu_model": "A100-SXM4-40GB",
+    "explicit_artifacts_hashes_matched": 21,
+    "blocking_capture_failure": false,
+    "path_note": "Bindings intentionally refer to the original first-capture deployment; prior fetched bindings exist. Preserve explicit mapping or validate at original frontend absolute paths."
+  },
+  "known_reference_submission_issue": "GPU-major enqueue startup staggering; curves match local kernels; corrected matched global CSV ordering pending startup GPU diagnostic",
+  "prospective_freeze": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json",
+    "sha256": "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9"
+  },
+  "formal_timing_job": 2248649,
+  "superseded_unrun_job": 2248645
+}

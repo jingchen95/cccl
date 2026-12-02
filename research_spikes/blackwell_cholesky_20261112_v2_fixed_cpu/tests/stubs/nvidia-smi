@@ -1,0 +1,12 @@
+#!/bin/bash
+# SYNTHETIC self-test stub of nvidia-smi for a 2 x RTX PRO 6000 Blackwell node (STUB_GPUS, STUB_MEMORY override)
+n=${STUB_GPUS:-2}; mem=${STUB_MEMORY:-97887 MiB}; name="NVIDIA RTX PRO 6000 Blackwell Server Edition"
+case "$*" in
+  *"-rgc"*) exit 0 ;;
+  "topo -m") echo "SYNTHETIC topology: GPU0 GPU1 NODE"; exit 0 ;;
+  "--query-gpu=index --format=csv,noheader") for ((i=0;i<n;i++)); do echo "$i"; done ;;
+  "--query-gpu=name --format=csv,noheader") for ((i=0;i<n;i++)); do echo "${name}"; done ;;
+  "--query-gpu=index,name,memory.total --format=csv") echo "${STUB_MEMORY_HEADER:-index, name, memory.total [MiB]}"; for ((i=0;i<n;i++)); do echo "$i, ${name}, ${mem}"; done ;;
+  --query-gpu=*" --format=csv") echo "SYNTHETIC ${1#--query-gpu=}"; for ((i=0;i<n;i++)); do echo "$i, ${name}, SYNTHETIC"; done ;;
+  *) echo "stub: unsupported $*" >&2; exit 2 ;;
+esac

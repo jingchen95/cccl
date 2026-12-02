@@ -1,0 +1,28 @@
+{
+ "remote": "/home/jchen/g5k/blackwell_chain_20261113_f2201ac72d7e",
+ "files": 221,
+ "build_root": "/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb",
+ "binary_sha256": "5378ab29ff8120373aa660195f41cb4b96f946f24f17dd6118d82c2a771f7cdc",
+ "build_manifest_sha256": "67db5d606d1c9863ee005c2078c7c92b5430151e0d714a92863a6a66cf032f26",
+ "oar": "/Users/chjing/Documents/cccl/research_spikes/blackwell_build_20261113/deploy/run_granite_production.oar",
+ "submitted": false,
+ "status": "FRONTEND_CPU_CHECKS_PASS",
+ "archive_sha256": "4609693a272a227c352f1b79ec2056be23094a4380577e9dc23965785160c503",
+ "scope": "upload + front-end CPU checks; no GPU/application/oarsub",
+ "init.log": {
+  "exit_code": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "upload.log": {
+  "exit_code": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "frontend_checks.log": {
+  "exit_code": 0,
+  "sha256": "49e3ed26db7868b83ed5186db5ffa794886df43aee1abf583c34245e1bb1c3a0"
+ },
+ "fetch.log": {
+  "exit_code": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+}

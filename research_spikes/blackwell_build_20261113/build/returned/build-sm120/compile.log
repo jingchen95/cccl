@@ -1,0 +1,14 @@
+/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/snapshot/src/planned_cholesky.cu(83): warning #177-D: function "<unnamed>::timestamp_ns" was declared but never referenced
+  std::uint64_t timestamp_ns()
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/snapshot/src/planned_cholesky.cu(654): warning #177-D: function "<unnamed>::tiled_matrix::matrix_size" was declared but never referenced
+    int matrix_size() const noexcept
+        ^
+
+/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/snapshot/src/planned_cholesky.cu(670): warning #177-D: function "<unnamed>::tiled_matrix::full" was declared but never referenced
+    bool full() const noexcept
+         ^
+

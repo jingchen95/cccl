@@ -1,0 +1,62 @@
+{
+ "plan": "heft_k4_uniform_1410",
+ "plan_sha256": "09ac17cc0842ddc560b8d1881d8e806fce24ba9e84c951cdf99d784d30b2d198",
+ "frozen_time_ms": 6401.6990624499895,
+ "hardware_deadline_rule": "r* = fastest fmax plan over all families at generation; hardware deadline = (1 + s/100) x median measured T(reference) over the same blocks",
+ "measured_median_time_ms": 6492.857589,
+ "measured_median_energy_j": 8483.74,
+ "timing": {
+  "blocks": 5,
+  "per_block": "one run_qr_g5k.sh invocation per family with SHUF_SEED = block, 1 warm-up + 1 measured replay, drain, locked clocks per plan",
+  "tolerance": "1 % reported separately, never as feasibility"
+ },
+ "calibration": {
+  "source": "/home/jchen/g5k/qr_campaign_20261029/results/sweep_2242983/step1b_calibration/runs/heft1_k4_fmax",
+  "binary_sha256": "77fd312a54d72bf141b471d320500624c13f665a371041c7226991586bd020e3",
+  "plan": "heft1_k4_fmax.csv",
+  "measured_iterations": "2",
+  "kinds": {
+   "GEQRT_4096": {
+    "clock_mhz": 1410,
+    "n": 24,
+    "measured_median_ms": 43.993232750000004,
+    "measured_p90_ms": 44.0969925,
+    "curve_ms": 43.90768051147461,
+    "factor": 1.001948457252326,
+    "applied": true
+   },
+   "TSMQR_4096": {
+    "clock_mhz": 1410,
+    "n": 1012,
+    "measured_median_ms": 32.35055925,
+    "measured_p90_ms": 32.4740143,
+    "curve_ms": 32.55414581298828,
+    "factor": 0.993746217020781,
+    "applied": true
+   },
+   "TSQRT_4096": {
+    "clock_mhz": 1410,
+    "n": 132,
+    "measured_median_ms": 83.57080074999999,
+    "measured_p90_ms": 83.7899551,
+    "curve_ms": 82.3741455078125,
+    "factor": 1.0145270732073814,
+    "applied": true
+   },
+   "UNMQR_4096": {
+    "clock_mhz": 1410,
+    "n": 132,
+    "measured_median_ms": 12.50129605,
+    "measured_p90_ms": 12.5500164,
+    "curve_ms": 12.712767601013184,
+    "factor": 0.9833654198951667,
+    "applied": true
+   }
+  }
+ },
+ "binary_sha256": "77fd312a54d72bf141b471d320500624c13f665a371041c7226991586bd020e3",
+ "platform": "A100",
+ "job": "OAR 2242983",
+ "selection_rule": "per slack: lowest frozen energy among the materialized plans with frozen T <= (1 + s/100) x T(reference); frozen = structure-aware + calibrated",
+ "status": "FROZEN after materialization materialize, before timing; structure-aware (own copy-order edges per plan)"
+}

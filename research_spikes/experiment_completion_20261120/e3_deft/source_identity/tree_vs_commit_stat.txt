@@ -1,0 +1,92 @@
+# DEFT tree vs commit 071de880 (git diff --stat, tracked files; .DS_Store and deleted data files included)
+ .DS_Store                                                                    |  Bin 8196 -> 12292 bytes
+ cudax/.DS_Store                                                              |  Bin 8196 -> 16388 bytes
+ cudax/examples/.DS_Store                                                     |  Bin 8196 -> 8196 bytes
+ cudax/examples/stf/.DS_Store                                                 |  Bin 8196 -> 10244 bytes
+ cudax/examples/stf/fdtd_mgpu.cu                                              |   31 +-
+ cudax/examples/stf/heat_mgpu.cu                                              |   10 +-
+ cudax/examples/stf/linear_algebra/.DS_Store                                  |  Bin 10244 -> 12292 bytes
+ cudax/examples/stf/linear_algebra/07-cholesky.cu                             |   58 ++-
+ cudax/examples/stf/linear_algebra/07-cholesky_job.sh                         |  113 ++--
+ cudax/examples/stf/linear_algebra/Cholesky_NCU_Profile/.DS_Store             |  Bin 6148 -> 0 bytes
+ cudax/examples/stf/linear_algebra/Cholesky_NCU_Profile/GEMM.csv              |   18 -
+ cudax/examples/stf/linear_algebra/Cholesky_NCU_Profile/POTRF.csv             |   33 --
+ cudax/examples/stf/linear_algebra/Cholesky_NCU_Profile/SYRK.csv              |   18 -
+ cudax/examples/stf/linear_algebra/Cholesky_NCU_Profile/TRSM.csv              |   18 -
+ cudax/examples/stf/linear_algebra/ModelPredict/Cholesky.csv                  |    8 -
+ cudax/examples/stf/linear_algebra/ModelPredict/Cholesky.xlsx                 |  Bin 178337 -> 0 bytes
+ cudax/examples/stf/linear_algebra/ModelPredict/Cholesky_PerformanceP.txt     |  325 ------------
+ cudax/examples/stf/linear_algebra/ModelPredict/Cholesky_PowerP.txt           |  177 -------
+ cudax/examples/stf/linear_algebra/ModelPredict/Cholesky_PowerP_2.txt         |  172 -------
+ cudax/examples/stf/linear_algebra/ModelPredict/cholesky_energy_profiles.csv  | 1296 ----------------------------------------------
+ cudax/examples/stf/linear_algebra/NCU_metrics.sh                             |   38 +-
+ cudax/examples/stf/linear_algebra/cg_csr.cu                                  |   42 +-
+ cudax/examples/stf/linear_algebra/cholesky.dot                               | 3208 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ cudax/examples/stf/linear_algebra/cholesky.pdf                               |  Bin 31672 -> 0 bytes
+ cudax/examples/stf/linear_algebra/cholesky_profile_callisto_3857589.nsys-rep |  Bin 4850725 -> 0 bytes
+ cudax/examples/stf/linear_algebra/run_power_benchmarks.sh                    |  157 ------
+ cudax/examples/stf/linear_algebra/scheduler_test.cu                          |   60 ---
+ cudax/examples/stf/miniweather_mgpu.cu                                       |   32 +-
+ cudax/include/cuda/experimental/__stf/internal/scheduler.cuh                 | 1274 ++++++++++++++++++++++++++++++++++++++++++---
+ 29 files changed, 4562 insertions(+), 2526 deletions(-)
+
+# untracked files (git status --short, ??)
+?? OPTIMIZATION_SUMMARY.md
+?? OPTIMIZATION_VISUAL.txt
+?? cudax/examples/stf/DOMAIN_PARTITIONING_EXPLANATION.md
+?? cudax/examples/stf/EIGHT_GPU_EXPERIMENTS.md
+?? cudax/examples/stf/L40S_miniweather_profile.csv
+?? cudax/examples/stf/L4_fdtd_profile.csv
+?? cudax/examples/stf/L4_moe_profile.csv
+?? cudax/examples/stf/MOE_README.md
+?? cudax/examples/stf/MULTIFIDELITY_README.md
+?? cudax/examples/stf/QUICKSTART.md
+?? cudax/examples/stf/RUN_MULTIFIDELITY.md
+?? cudax/examples/stf/SCHEDULER_EVALUATION_GUIDE.md
+?? cudax/examples/stf/build_multifidelity.sh
+?? cudax/examples/stf/compile_mf.sh
+?? cudax/examples/stf/deft.err
+?? cudax/examples/stf/deft.txt
+?? cudax/examples/stf/fdtd.dot
+?? cudax/examples/stf/fdtd_calibration.sh
+?? cudax/examples/stf/fdtd_ori.cu
+?? cudax/examples/stf/fdtd_power.sh
+?? cudax/examples/stf/generate_profile.py
+?? cudax/examples/stf/heft.err
+?? cudax/examples/stf/heft.txt
+?? cudax/examples/stf/linear_algebra/A100_Model_Predict/
+?? cudax/examples/stf/linear_algebra/L40S_2048_profile.csv
+?? cudax/examples/stf/linear_algebra/L40S_cg_csr_profile.csv
+?? cudax/examples/stf/linear_algebra/L40s_Model_Predict/
+?? cudax/examples/stf/linear_algebra/L4_2048_profile.csv
+?? cudax/examples/stf/linear_algebra/L4_Model_Predict/
+?? cudax/examples/stf/linear_algebra/L4_cg_csr_profile.csv
+?? cudax/examples/stf/linear_algebra/cg_csr.dot
+?? cudax/examples/stf/linear_algebra/cg_csr.sh
+?? cudax/examples/stf/linear_algebra/cg_csr_calibration.sh
+?? cudax/examples/stf/linear_algebra/cg_csr_power.sh
+?? cudax/examples/stf/linear_algebra/cholesky_calibration.sh
+?? cudax/examples/stf/linear_algebra/cholesky_heft_calibration.csv
+?? cudax/examples/stf/linear_algebra/cholesky_power.sh
+?? cudax/examples/stf/linear_algebra/gpu_monitor.py
+?? cudax/examples/stf/linear_algebra/gpu_monitor.py.zip
+?? cudax/examples/stf/linear_algebra/idlePower_freq.py
+?? cudax/examples/stf/log.err
+?? cudax/examples/stf/log.txt
+?? cudax/examples/stf/miniweather.dot
+?? cudax/examples/stf/miniweather.sh
+?? cudax/examples/stf/miniweather_calibration.sh
+?? cudax/examples/stf/miniweather_power.sh
+?? cudax/examples/stf/moe.dot
+?? cudax/examples/stf/moe_build.sh
+?? cudax/examples/stf/moe_calibration.sh
+?? cudax/examples/stf/moe_calibration_parallel.sh
+?? cudax/examples/stf/moe_experiments.sh
+?? cudax/examples/stf/moe_minimal.cu
+?? cudax/examples/stf/moe_profile.csv
+?? cudax/include/.DS_Store
+?? cudax/include/cuda/.DS_Store
+?? cudax/include/cuda/experimental/.DS_Store
+?? cudax/include/cuda/experimental/__stf/.DS_Store
+?? examples/.DS_Store
+?? examples/cudax_stf/.DS_Store

@@ -1,0 +1,14 @@
+Development calibration — first run, retained without overwriting
+
+The shared external reference is 34.03947814187622 ms. Both structured mappings are infeasible at all three deadlines;
+the max-clock fastest allowed structure is 45.36277977478027 ms. The fresh restricted oracle nevertheless finds feasible
+mappings at every tested slack (5/10/15%).
+
+The original comparison driver skipped each cut when no portfolio start was feasible, so all C runs used zero calls.
+The assessment.json PASS is limited to nine accounting/invariant checks. It is NOT successful algorithm calibration,
+NOT evidence of zero joint-search benefit, and NOT a hardware result.
+
+The next development run will keep this reference, grid, order, cuts and budgets unchanged, but permit the search's
+existing penalty mechanism to start from the best already-enumerated infeasible candidate when a feasible start is absent.
+A separate common reference chosen from the allowed max-clock structures can test finite energy regret when A/B are feasible.
+Neither case will alter a held-out result or the pending A100 hardware campaign.

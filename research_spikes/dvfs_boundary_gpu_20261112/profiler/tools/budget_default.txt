@@ -1,0 +1,10 @@
+units = (63 points) x 3 operators = 189
+per unit: 1 NVML lock/reset + 100 ms declared settle (outside windows), 3 warm-up calls, doubling pilot to >= 300 ms, 3 measured windows of ceil(2500 ms / t) calls
+measured windows in total: 567; pilot windows: ~log2(pilot_ms / t) + 1 per unit
+  illustrative t (ms/op) ops/window unit s (upper)  all units min
+                     0.5       5000           8.20           25.8
+                     1.5       1667           8.21           25.9
+                       5        500           8.22           25.9
+                      15        167           8.28           26.1
+                      45         56           8.44           26.6
+not included: process start-up (CUDA/NVML init, ~10 GiB allocation and generator kernels, workspace query), clock lock call latency, the tiny --verify-only runs, file I/O; t differs by operator and frequency and is only known after the run.

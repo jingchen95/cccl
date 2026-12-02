@@ -1,0 +1,21 @@
+{
+  "status": "CPU_TARGETED_CHECKS_ONLY",
+  "gpu_execution": false,
+  "checks": [
+    {
+      "block": "executor",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/executor.log"
+    },
+    {
+      "block": "node",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/node.log"
+    },
+    {
+      "block": "cost_draft",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/cost_draft.log"
+    }
+  ]
+}

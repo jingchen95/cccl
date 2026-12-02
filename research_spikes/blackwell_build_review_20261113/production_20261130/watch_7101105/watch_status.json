@@ -1,0 +1,230 @@
+{
+  "fetch": {
+    "copied": [
+      "chain_7101105",
+      "OAR_7101105.out",
+      "OAR_7101105.err"
+    ],
+    "errors": [],
+    "formal_result": false,
+    "local_artifacts": {
+      "OAR_7101105.err": {
+        "bytes": 348,
+        "sha256": "32494015f6586eef31f1eb19dc32de06d27552651653e11cec7204eb7d2944fc"
+      },
+      "OAR_7101105.out": {
+        "bytes": 1317,
+        "sha256": "7447c52ca38e87e60fc01ca89c8971b561a55d9a85f0f7edc2f64b38f97eb1e2"
+      },
+      "chain_7101105/admitted/admission.json": {
+        "bytes": 3851,
+        "sha256": "3b59045544e6bf86310edc76856065aa62b53c1ae0f4690eaed3d839fbdf8ad0"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/MEMORY_FILTER.txt": {
+        "bytes": 193,
+        "sha256": "60a9302c61c79f17e56789b4c16a011f74cdd108e8e9d52eed1830d072486814"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/default_k1.csv": {
+        "bytes": 17357,
+        "sha256": "24673124ba5d97aa0a96d39c5ece85c530f0ce7bf159cd7d5cc5eba5680ec89f"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/default_k2.csv": {
+        "bytes": 18859,
+        "sha256": "dc4d0461dc132c38246a3e4705e04e20d7b7baf880c504054f644a49342a8e3a"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/generation_record.json": {
+        "bytes": 26997,
+        "sha256": "6b532292aeb6fb1ae42f0c95f18f24fcf09de3bdf23281e5fbe7c39f0652683d"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/heft_k1_fmax.csv": {
+        "bytes": 19805,
+        "sha256": "abda7cd7be3d7c42acb45f042090c9ea91ea1708a9000ef7e656e15c5f5c7e67"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/heft_k2_dp_s5.csv": {
+        "bytes": 21319,
+        "sha256": "52c406c8ba44971385c62a356a42acae00e108f95e9f2f5119af43c42c3c558d"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/heft_k2_dpmean_s5.csv": {
+        "bytes": 21319,
+        "sha256": "888335672b8900f3747782a8384e43302639433654d38bf8d91b8a167d09ebb2"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/heft_k2_fmax.csv": {
+        "bytes": 21319,
+        "sha256": "cf7a975ff31e8b762615f994e9456f58b9b59b9f7f1d39cf07a05bd79aa92854"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/heft_k2_uniform_s15.csv": {
+        "bytes": 21319,
+        "sha256": "396abde74fcf0d639add52de8a7ead85f461478ea817f1858c602d665e399592"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/manifest.csv": {
+        "bytes": 1455,
+        "sha256": "04609d720cf677ee7bb7b5a756d0beb1bfd7867cd0e4c6708618ede48cbef152"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/manifest_generated.txt": {
+        "bytes": 1455,
+        "sha256": "04609d720cf677ee7bb7b5a756d0beb1bfd7867cd0e4c6708618ede48cbef152"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft/workload.txt": {
+        "bytes": 74,
+        "sha256": "5275f808c6f8a006c6f9d2586a9de54585e35f9075a5bf1ab948c9ac54f0a785"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/MEMORY_FILTER.txt": {
+        "bytes": 194,
+        "sha256": "00fd15ae0b92ba06633f1e068dee8d1c0bcd557f2f2d9c17f2ad305f65bb7b29"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/default_k2.csv": {
+        "bytes": 18859,
+        "sha256": "dc4d0461dc132c38246a3e4705e04e20d7b7baf880c504054f644a49342a8e3a"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/generation_record.json": {
+        "bytes": 25853,
+        "sha256": "cdb1cee7493a7225fc4d032b48aa54f359c4d0bba47fbf474fe156ff6f0a9d9a"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/heft1_k2_fmax.csv": {
+        "bytes": 21327,
+        "sha256": "d09a334acf38213723806e6f0c56be10e562e812c00a4ca5ad6dba8d3a5c8832"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/manifest.csv": {
+        "bytes": 255,
+        "sha256": "de3f11fc2865bde38f7302f922a81a6e8e71902cff31b9ff22c24af70234c01b"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/manifest_generated.txt": {
+        "bytes": 255,
+        "sha256": "de3f11fc2865bde38f7302f922a81a6e8e71902cff31b9ff22c24af70234c01b"
+      },
+      "chain_7101105/admitted/plans_blackwell_heft1/workload.txt": {
+        "bytes": 74,
+        "sha256": "5275f808c6f8a006c6f9d2586a9de54585e35f9075a5bf1ab948c9ac54f0a785"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/MEMORY_FILTER.txt": {
+        "bytes": 192,
+        "sha256": "5d1d1161d653c7d525baeef3ee48d0b7a851cd1ccedc85e2dbdbcec626714af7"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/default_k1.csv": {
+        "bytes": 17357,
+        "sha256": "24673124ba5d97aa0a96d39c5ece85c530f0ce7bf159cd7d5cc5eba5680ec89f"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/default_k2.csv": {
+        "bytes": 18859,
+        "sha256": "dc4d0461dc132c38246a3e4705e04e20d7b7baf880c504054f644a49342a8e3a"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/generation_record.json": {
+        "bytes": 26964,
+        "sha256": "06b3a5f95cf396a7c836c5cb1b9fba22bb02bd71f29d50757740e1d4178701ee"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/manifest.csv": {
+        "bytes": 1400,
+        "sha256": "f8421d37f6cbee396163f04d1375a14302d0ed70a12a4f9e62a11391b70fa89e"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/manifest_generated.txt": {
+        "bytes": 1400,
+        "sha256": "f8421d37f6cbee396163f04d1375a14302d0ed70a12a4f9e62a11391b70fa89e"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/own_k1_fmax.csv": {
+        "bytes": 20456,
+        "sha256": "66f992cd32eacf04729713946efbed33661d8a822a96e1cb1ec682ca6d8fba03"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/own_k2_dp_s10.csv": {
+        "bytes": 20590,
+        "sha256": "2a063f4e68cbb62532f41a4a5ce5e5fe4d301be12df2d006c92d818571981f3a"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/own_k2_dp_s5.csv": {
+        "bytes": 20590,
+        "sha256": "51be226b5dfe19c4cc70921495cc912856c25460de5c49ebcd73ca561ec49973"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/own_k2_dpmean_s10.csv": {
+        "bytes": 20590,
+        "sha256": "227a824867cca8cc08c2b7a6bd5a18818de48e00bb701825dfbd6fa28d27ff1d"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/own_k2_fmax.csv": {
+        "bytes": 20590,
+        "sha256": "23e90e52da120297add2aed694d08001d9286fa698367da7bf69275e179248ba"
+      },
+      "chain_7101105/admitted/plans_blackwell_own/workload.txt": {
+        "bytes": 74,
+        "sha256": "5275f808c6f8a006c6f9d2586a9de54585e35f9075a5bf1ab948c9ac54f0a785"
+      },
+      "chain_7101105/snapshot.json": {
+        "bytes": 28544,
+        "sha256": "2898c5ba3efc0235b447846809b37734e3794c6e1eb3d277166d190c870680b2"
+      },
+      "chain_7101105/step0_node/admission.log": {
+        "bytes": 1910,
+        "sha256": "6fa18669cf3d781c04ca3bece88b6c779f6257c1a595c07983b8e0706bcbad5c"
+      },
+      "chain_7101105/step0_node/gpu_identity.csv": {
+        "bytes": 450,
+        "sha256": "e241f2ec0edb8891422b99de7833630ae2f3756284948d189c7aa4413439cd9d"
+      },
+      "chain_7101105/step0_node/gpu_memory.csv": {
+        "bytes": 150,
+        "sha256": "20a2e3e5b01e69bc1cc0b77b0dcb6cae3cf1a1dde3bf27be0cafc46c30e4e5f6"
+      },
+      "chain_7101105/step0_node/topology.txt": {
+        "bytes": 656,
+        "sha256": "55d54e014e5e690e2eb7162e74c410ab8e784348244d368d786f71fd38ac543c"
+      },
+      "chain_7101105/step0_reference/environment.txt": {
+        "bytes": 1208,
+        "sha256": "3472dc23a8620292a096bb0e5ea1eb53a172b07f2774a4524227df24fc004946"
+      },
+      "chain_7101105/step0_reference/manifest.csv": {
+        "bytes": 1455,
+        "sha256": "04609d720cf677ee7bb7b5a756d0beb1bfd7867cd0e4c6708618ede48cbef152"
+      },
+      "chain_7101105/step0_reference/plans/heft_k2_fmax.csv": {
+        "bytes": 21319,
+        "sha256": "cf7a975ff31e8b762615f994e9456f58b9b59b9f7f1d39cf07a05bd79aa92854"
+      },
+      "chain_7101105/step0_reference/run_log.csv": {
+        "bytes": 112,
+        "sha256": "066e13e9744bf09798122e8433a599897f56bf79be170bc4d7600b59c855e84a"
+      },
+      "chain_7101105/step0_reference/runs/failures.txt": {
+        "bytes": 225,
+        "sha256": "9a94759f06c2178992b8105ba0904cc776491d5fbeff7e26840e3c0b976b97f1"
+      },
+      "chain_7101105/step0_reference/runs/heft_k2_fmax.log": {
+        "bytes": 194,
+        "sha256": "af9a494561127abfcaf4a098f7de2f4daf4984b8c85aec6ab91beab14909c3d4"
+      },
+      "chain_7101105/step0_reference/status.txt": {
+        "bytes": 5,
+        "sha256": "4f8e9e45f8a9e1843b81eaf3bdf52a6b778d415d23bf985774a9d34a43f69bd5"
+      },
+      "chain_7101105/step0_reference/workload.txt": {
+        "bytes": 74,
+        "sha256": "5275f808c6f8a006c6f9d2586a9de54585e35f9075a5bf1ab948c9ac54f0a785"
+      },
+      "chain_7101105/steps.csv": {
+        "bytes": 118,
+        "sha256": "abaff95ba59d6acd4eaa1aa8b89898435510ae1566435fdd487d020088014048"
+      }
+    },
+    "missing": [
+      "frontend_check.json"
+    ],
+    "scope": "retrieval only; scheduler completion and copied files are not an experimental PASS",
+    "status": "TERMINAL_EVIDENCE_FETCHED"
+  },
+  "fetch_directory": "/Users/chjing/Documents/cccl/research_spikes/blackwell_build_review_20261113/production_20261130/watch_7101105/fetch_000018",
+  "formal_result": false,
+  "job_id": 7101105,
+  "last_poll": {
+    "stockholm": "2026-11-30T23:01:59.511212+01:00",
+    "utc": "2026-11-30T22:01:59.511212+00:00"
+  },
+  "operations": "query and retrieve only; no submit/resubmit/cancel/analyze",
+  "poll_count": 18,
+  "query_errors": 0,
+  "remote_root": "/home/jchen/g5k/blackwell_chain_20261130_f08dcda02543/results",
+  "schema_version": 1,
+  "started": {
+    "stockholm": "2026-11-30T20:59:15.197385+01:00",
+    "utc": "2026-11-30T19:59:15.197385+00:00"
+  },
+  "state": "Terminated",
+  "status": "TERMINAL_EVIDENCE_FETCHED",
+  "terminal": true,
+  "watcher_pid": 20114
+}

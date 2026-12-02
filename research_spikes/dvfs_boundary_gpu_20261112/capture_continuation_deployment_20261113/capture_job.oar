@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+#OAR -n boundary-remaining-capture
+#OAR -q default
+#OAR -t day
+#OAR -p cluster='chuc'
+#OAR -l host=1,walltime=2:00:00
+#OAR -O /home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/OAR_%jobid%.err
+set -euo pipefail
+: "${OAR_JOB_ID:?OAR allocation required}"
+study=/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756
+root=/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112
+output="${study}/results_${OAR_JOB_ID}"
+module load cuda-toolkit/12.9.1
+cuda_root=$(dirname "$(dirname "$(command -v nvcc)")")
+library_path="${cuda_root}/lib64:/usr/lib/x86_64-linux-gnu:/usr/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+finish() {
+ local rc=$?
+ trap - EXIT
+ if [[ -d ${output} ]]; then sudo-g5k chmod -R a+rX "${output}" || true; fi
+ exit "${rc}"
+}
+trap finish EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+python3 -B - "$study" <<'VERIFY'
+from pathlib import Path
+import hashlib,json,sys
+base=Path(sys.argv[1]);bundle=base/'bundle'
+for name,want in json.loads((bundle/'manifest.json').read_text())['files'].items():
+ if hashlib.sha256((bundle/name).read_bytes()).hexdigest()!=want:raise ValueError('snapshot changed: '+name)
+VERIFY
+smi=$(command -v nvidia-smi)
+smi_sha=$(sha256sum "$smi" | cut -d' ' -f1)
+sudo-g5k env PATH="$PATH" LD_LIBRARY_PATH="$library_path" OAR_JOB_ID="$OAR_JOB_ID" CUDA_VISIBLE_DEVICES=0,1,2,3 CUDA_DEVICE_ORDER=PCI_BUS_ID \
+ python3 -B "${root}/capture/run_capture.py" --execute --output "${output}" \
+ --driver-binding /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json --driver-binding-sha256 dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089 \
+ --profiler-binding /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/profiler.json --profiler-binding-sha256 88b2ddf169b33a92b918ae867ebe2b6d5ecfa083132942243fbf1a35be23a6df \
+ --profiler-root /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/profiler_integration_20261113/runtime_v2 \
+ --probe-binding /home/jchen/g5k/boundary_node_probe_20261112_34e536046904/build/binding.json --probe-binding-sha256 d5f7dc1bb5595492457994713efe9e6292257ecfbc73b73deb36059b0c08bb57 \
+ --prior-capture-status /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/capture_status.json --prior-capture-status-sha256 cd4454b892ece53139454cfb9c9c778103185f4503b7ba3cba0de0bb756d0d23 \
+ --prior-revalidation /home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6/revalidation_2248600/REVALIDATION.json --prior-revalidation-sha256 04666717ec9474ad965689793c105509a9aadf9b6c5b68511bb7b87b0484c9c3 \
+ --prefix-revalidator /home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6/revalidate_frontend.py --prefix-revalidator-sha256 75daf5f7488ae24393cacfe00f35019de05621fe83d8d83e99800e06cdf94483 \
+ --nvidia-smi "$smi" --nvidia-smi-sha256 "$smi_sha" --allocation-budget-seconds 7100

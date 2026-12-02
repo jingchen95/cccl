@@ -1,0 +1,8 @@
+{
+  "HANDOFF_TO_CODEX.txt": "360165628512fd02b4fb17379b699c3184c2bae8f39d89f1b5f9de3db74398a4",
+  "CPU_ACTUAL_ARITHMETIC.json": "a1cd9f331764ca825a1430ce04b59a4e7df633401de4f25cc78d7678415f122c",
+  "request_mean.diff": "0d246a82d67603efc7fc8ec2b26a0af903c35aefd872a15bf01c3dead3c910ba",
+  "model.py": "181ccf8ffa116100beda9778f297be54a88b41f7421285eb3942bcf9b95f8cc9",
+  "verify_actual_arithmetic.py": "c15e5aea4e4722f906787876fbd84351283f690c4b6a4c24de7ede1fa4ca5760",
+  "prepare.py": "acaf7e82e42081cb3a891c72f4e45cf549b5168eec3e4d5a937e1dce5bc21165"
+}

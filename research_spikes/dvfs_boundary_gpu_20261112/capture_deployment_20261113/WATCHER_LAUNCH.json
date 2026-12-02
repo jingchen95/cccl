@@ -1,0 +1,16 @@
+{
+  "pid": 35202,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/capture_deployment_20261113/watch_capture.py",
+    "--job-id",
+    "2248600",
+    "--output",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/capture_deployment_20261113/watch_2248600",
+    "--interval-seconds",
+    "300"
+  ],
+  "operations": "query and retrieve only",
+  "job_id": 2248600
+}

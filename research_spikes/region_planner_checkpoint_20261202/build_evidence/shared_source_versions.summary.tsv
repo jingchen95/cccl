@@ -1,0 +1,14 @@
+label	status	count
+Blackwell_5378ab29	MATCH_WORKTREE	601
+Blackwell_build_evidence	MATCH_WORKTREE	600
+Boundary_5bd6eaae	DIFFERS	1
+Boundary_5bd6eaae	MATCH_WORKTREE	597
+Boundary_runtime_binding	UNTRACKED_SAME	5
+E1_E3ours_frozen_39294236	MATCH_WORKTREE	566
+E3_SOURCE_MANIFEST	DIFFERS	1
+E4_build_log	DIFFERS	1
+E4_build_log	MATCH_WORKTREE	1
+E4_overlay	DIFFERS	1
+E4_overlay	MATCH_WORKTREE	1
+E4_source	DIFFERS	1
+E4_source	MATCH_WORKTREE	1

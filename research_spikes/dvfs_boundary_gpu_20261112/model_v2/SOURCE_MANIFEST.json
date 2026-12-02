@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "model.py",
+      "sha256": "d0d16d5311be541233d2a021340746cdc7e84eff79282c194efcc7db09daac56"
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "29c876b552c206474aab864d1bab2bdc66c1012b48336cf6c48ed691623c8875"
+    },
+    {
+      "path": "test_model.py",
+      "sha256": "8fc2cc83bc1e33f82590f348ab0502323b15881b3a46846fe49affaab1d17e5b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2095c60a1a467dec097d1322cf58e07f5402822dce9825f250c4d7fb9ff0796d"
+    },
+    {
+      "path": "HANDOFF_TO_CODEX.md",
+      "sha256": "22190a69158fe28f3688cd9d6259fff37267c0d7c5b471939c88c1ee712f5d73"
+    },
+    {
+      "path": "cpu_tests.log",
+      "sha256": "ca824ef0a411c7b4c3d104da8bfa1f9aa507faa494b7d519e360500f4590c5a0"
+    },
+    {
+      "path": "CPU_VALIDATION.json",
+      "sha256": "5be9d27f4d20ed1a868de34bfb44ef500bc292e28b4f4f8896cf64f4eaa5128d"
+    }
+  ]
+}

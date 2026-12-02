@@ -1,0 +1,43 @@
+ok   t=0: A (self) and E ready; unprofiled INIT/X not counted
+ok   2 ready <= 4 GPUs -> cap off
+ok   t=5: A still running, so no B is ready (self B1 not ready either)
+ok   t=10: B1..B6 ready (5 not yet submitted counted via scheduled A)
+ok   6 ready > 4 GPUs -> cap on
+ok   t=10 after B1..B4 started: B5 (self) and B6 ready
+ok   exactly 4 ready -> cap off (strict >)
+ok   t=20: only B6 (self); C waits for B5/B6
+ok   t=30: C ready
+ok   cap on: min(50, 2% x 15.238 ms)
+ok   cap off: slack
+ok   cap on, slack smaller than cap: slack
+ok   dT within cap -> feasible
+ok   dT over cap but within slack -> rejected by cap
+ok   dT over slack -> rejected by slack
+
+kernel   cap  slack_ms  feasible  rej_cap  rej_slack  requested_MHz(energy objective)
+DGEMM    off       0.0         1        0        154  2520
+DGEMM    on        0.0         1        0        154  2520
+DGEMM    off       1.0        11        0        144  2370
+DGEMM    on        1.0         4        7        144  2475
+DGEMM    off      50.0       129        0         26  2100
+DGEMM    on       50.0         4      125         26  2475
+DPOTRF   off       0.0         1        0        154  2520
+DPOTRF   on        0.0         1        0        154  2520
+DPOTRF   off       1.0        22        0        133  2220
+DPOTRF   on        1.0         4       18        133  2490
+DPOTRF   off      50.0       149        0          6  2085
+DPOTRF   on       50.0         4      145          6  2490
+DSYRK    off       0.0         1        0        154  2520
+DSYRK    on        0.0         1        0        154  2520
+DSYRK    off       1.0        20        0        135  2295
+DSYRK    on        1.0         4       16        135  2475
+DSYRK    off      50.0       146        0          9  2100
+DSYRK    on       50.0         4      142          9  2475
+DTRSM    off       0.0         1        0        154  2520
+DTRSM    on        0.0         1        0        154  2520
+DTRSM    off       1.0        17        0        138  2280
+DTRSM    on        1.0         4       13        138  2475
+DTRSM    off      50.0       143        0         12  2115
+DTRSM    on       50.0         4      139         12  2475
+
+0 failure(s)

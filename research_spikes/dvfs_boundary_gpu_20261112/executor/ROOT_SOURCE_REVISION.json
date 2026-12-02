@@ -1,0 +1,20 @@
+{
+  "status": "ROOT_SOURCE_REVISION_NOT_GPU_VALIDATED",
+  "reason": "explicit task device before host callback/kernel submission; host execution place borrows current device pool",
+  "previous_source_sha256": "7e221c1dbb38bb7bb81bc6c872737180bf4cfc0151559fd4b975c515ba4d1b9d",
+  "previous_revision_sha256": "546ac31647f3db455e5f40403dc4dbeeeb6e7d4c884858f156f68c212ca837c0",
+  "new_source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+  "previous_recoverable_enqueue_lifetime_fix_retained": true,
+  "math_generator_layout_changed": false,
+  "source_evidence": {
+    "places.cuh_sha256": "84529bfe0f12d88e96fad0e02e024821f7fb13b940b99f1ff09acfb2fe97b5af",
+    "source_locations": "__places/places.cuh:1288; phase_boundary.cu task loop"
+  },
+  "old_revision": {
+    "status": "ROOT_SOURCE_REVISION_NOT_GPU_VALIDATED",
+    "reason": "drain submitted work once before rethrowing synchronous enqueue failure; keep callback locals alive",
+    "base_source_sha256": "2f8d4dc73cb00e3bda56c3a4518c25f0b38c02fe3e402ec63bd269a397e2124c",
+    "new_source_sha256": "7e221c1dbb38bb7bb81bc6c872737180bf4cfc0151559fd4b975c515ba4d1b9d",
+    "base_manifest_sha256": "4b54bdc4732f59345763c67ccd55d67677e5f7f4a779a8ac4ef6a0125943a27d"
+  }
+}

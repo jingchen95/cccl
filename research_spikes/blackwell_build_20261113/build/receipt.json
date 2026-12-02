@@ -1,0 +1,26 @@
+{
+ "status": "COMPILED_ONLY_NOT_GPU_VALIDATED",
+ "host": "jchen@nancy.grid5000.fr",
+ "remote": "/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb",
+ "module": "cuda-toolkit/12.9.1",
+ "snapshot_identity_sha256": "220cac43d0bbf55bdf871308ebfaa47311309b786d4b694e253a3b28bd8a9aef",
+ "archive_sha256": "cbaea5ed752b2fe72bb9f8ea9c99cdbaef7ee6496894b9454c047b6cdd910d0a",
+ "scope": "front-end compile only; no application/GPU/job invocation",
+ "init.log": {
+  "exit_code": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "upload.log": {
+  "exit_code": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "compile_remote.log": {
+  "exit_code": 0,
+  "sha256": "8377d4a8cb8579e3f6596ee61a6ae83deb94ffa2d25eb873b550ef31fd7fbe37"
+ },
+ "fetch.log": {
+  "exit_code": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "snapshot_unchanged_after_compile": true
+}

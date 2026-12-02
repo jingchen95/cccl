@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "boundary_timing_cpu_validation",
+  "status": "SYNTHETIC_CPU_WIRING_TESTS_PASS",
+  "formal_result": false,
+  "gpu_used": false,
+  "tests_run": 6,
+  "tests_ok": 6,
+  "python": "3.9.6",
+  "command": "python3 -B -m unittest discover -s tests -t tests -p 'test_*.py' -v (cwd timing/)",
+  "log": {
+    "path": "timing/tests/cpu_tests.log",
+    "sha256": "949874fc7b80f2850798189789300309cc9f693c023dd1b3c21aeb458b61d002"
+  },
+  "read_only_dependencies": {
+    "runner/process/run_contract.py": "15725c54ed13952424f91a152282566242524d57c40555c578988d566a3f241b",
+    "runner/evidence/validate_evidence.py": "f5245636cb10ac1150e9585a55b864b163005162a2f097a21da34c19fc4c50ff",
+    "analysis/paired_stats.py": "6921bb30343e0fee00b8e5f17149ae61086bbf4a1cb734ae955339c3e1109448",
+    "capture/run_capture.py": "ea3bcfe54dad0ba3503293f8590d4841fe19976b05f30501f464a55478e865e0"
+  },
+  "scope": "real run_contract with Python stand-in driver; validate_run and tiny gate are declared synthetic stand-ins"
+}

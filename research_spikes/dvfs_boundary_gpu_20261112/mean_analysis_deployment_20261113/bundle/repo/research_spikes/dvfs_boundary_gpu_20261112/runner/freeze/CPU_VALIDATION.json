@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "CPU_TESTS_PASS",
+  "started_utc": "2026-11-12T21:18:28.705505+00:00",
+  "ended_utc": "2026-11-12T21:18:29.275443+00:00",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/freeze",
+    "-p",
+    "test_contract.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "test_count": 28,
+  "fixture_status": "SYNTHETIC_ONLY",
+  "gpu_validation": false,
+  "actual_costs_ready": false,
+  "real_campaign_frozen": false,
+  "large_nominal_search_run": false,
+  "source_sha256": {
+    "costs.py": "1528f417d11c8c6b7444544a57e8bff1d035d82c396d3a29f2fd20577aa42e25",
+    "draft.py": "c68895fd8c1aaa5d69273286f18617942b444cafb886d39f3876ed4c0479c89b",
+    "test_contract.py": "fa45ba1118428df409f03f0bd9990fa57ec60c3b9aea946af9231ef3c53a192b",
+    "README.md": "810cb3387d1f709aa2579fa139762b268e3f408a2d7818854ea5b8cb4734061d",
+    "HANDOFF_TO_CODEX.md": "bc492590fc7cd842a31a8fcd562482544a4d3a9f54ae85bf582826f926479278"
+  },
+  "log_sha256": "ee45760de9d0cfb6af4c1350b6d46686b5b75f56dd3292727bd25ad4638069dd"
+}

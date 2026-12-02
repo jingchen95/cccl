@@ -1,0 +1,58 @@
+GPU 0: NVIDIA L40S (UUID: GPU-35fd1bf9-5849-1263-ccc4-a5ccc837400f)
+GPU 1: NVIDIA L40S (UUID: GPU-a59fb458-a10d-49e3-c7e2-39daba72a66d)
+GPU 2: NVIDIA L40S (UUID: GPU-ebc2e033-0d59-2451-884a-dfd75a4915e5)
+GPU 3: NVIDIA L40S (UUID: GPU-5dbe54b5-dc6b-9e84-5431-1900a995efdc)
+[2026-11-10T10:37:09Z] step 0: reference plan heft_k4_fmax -- correctness and memory (verify, 1 measured replay)
+1 plans x 1 repetitions, ntiles=16 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=806 verification_failures=0
+status=PASS plans=1
+[2026-11-10T10:38:45Z] step 1a: calibration plan heft1_k4_fmax (one task per region) -- verified first (verification adds check-copy tasks to the regions)
+1 plans x 1 repetitions, ntiles=16 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft1_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=816 verification_failures=0
+status=PASS plans=1
+[2026-11-10T10:40:20Z] step 1b: calibration replay WITHOUT verification (singleton regions), 1 warm-up + 2 measured replays
+1 plans x 2 repetitions, ntiles=16 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft1_k4_fmax: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=816 verification_failures=0
+status=PASS plans=1
+  GEMM_4096    @2520 MHz n=1120 measured   110.29 ms (p90   110.40) curve   110.24 -> factor 1.000
+  POTRF_4096   @2520 MHz n=  32 measured    22.30 ms (p90    22.32) curve    22.30 -> factor 1.000
+  SYRK_4096    @2520 MHz n= 240 measured    57.00 ms (p90    57.00) curve    56.99 -> factor 1.000
+  TRSM_4096    @2520 MHz n= 240 measured    62.97 ms (p90    62.98) curve    63.05 -> factor 0.999
+calibration written: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/cholesky_l40s_chain_20261102/results/chain_281769/calibration.json
+[2026-11-10T10:41:52Z] step 2: materialization -- every fitting candidate, verified, 2 measured replays, structure exported
+5 plans x 2 repetitions, ntiles=16 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=806 verification_failures=0
+PASS heft_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=806 verification_failures=0
+PASS default_k4: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=800 verification_failures=0
+PASS heft_k4_uniform_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=806 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=806 verification_failures=0
+status=PASS plans=5
+14 plans x 2 repetitions, ntiles=16 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS own_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_uniform_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_uniform_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_static_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_static_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS default_k4: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=800 verification_failures=0
+PASS own_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_uniform_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+PASS own_k4_static_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=16 transport=DIRECT_P2P_SRC_STREAM regions=221 verification_failures=0
+status=PASS plans=14
+[2026-11-10T11:22:14Z] families materialized: heft own
+[2026-11-10T11:22:14Z] step 3: CPU re-score (own structure + calibration), re-selection, freeze
+Traceback (most recent call last):
+  File "/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/qr_campaign_20261029/freeze_qr.py", line 209, in <module>
+    main()
+  File "/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/qr_campaign_20261029/freeze_qr.py", line 69, in main
+    dag = workloads.cholesky(HERE.parent / "cost_calibration" / "inputs" / a.input)
+  File "/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/region_scheduler_sim/workloads.py", line 105, in cholesky
+    with (workload_dir / "edges.csv").open(newline="") as stream:
+  File "/data/users/chjing/miniforge3/envs/cuda-env/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/cost_calibration/inputs/dft_16x16_tile4096/edges.csv'
+[2026-11-10T11:22:15Z] STOP: freeze refused

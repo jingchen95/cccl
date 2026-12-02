@@ -1,0 +1,44 @@
+{
+ "source": "/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/qr_campaign_20261029/results/chain_279919/step1b_calibration/runs/heft1_k4_fmax",
+ "binary_sha256": "392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e",
+ "plan": "heft1_k4_fmax.csv",
+ "measured_iterations": "2",
+ "kinds": {
+  "GEQRT_4096": {
+   "clock_mhz": 2520,
+   "n": 24,
+   "measured_median_ms": 150.042618,
+   "measured_p90_ms": 150.104065,
+   "curve_ms": 149.928955078125,
+   "factor": 1.0007581118791615,
+   "applied": true
+  },
+  "TSMQR_4096": {
+   "clock_mhz": 2520,
+   "n": 1012,
+   "measured_median_ms": 337.29997249999997,
+   "measured_p90_ms": 337.436676,
+   "curve_ms": 337.7909851074219,
+   "factor": 0.9985464010910008,
+   "applied": true
+  },
+  "TSQRT_4096": {
+   "clock_mhz": 2520,
+   "n": 132,
+   "measured_median_ms": 315.830261,
+   "measured_p90_ms": 315.980804,
+   "curve_ms": 315.41741943359375,
+   "factor": 1.0013088737050337,
+   "applied": true
+  },
+  "UNMQR_4096": {
+   "clock_mhz": 2520,
+   "n": 132,
+   "measured_median_ms": 118.221825,
+   "measured_p90_ms": 118.270973,
+   "curve_ms": 118.55564880371094,
+   "factor": 0.9971842437953873,
+   "applied": true
+  }
+ }
+}

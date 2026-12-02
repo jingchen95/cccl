@@ -1,0 +1,11 @@
+test_complete_five_blocks_in_frozen_order_then_analysis (test_timing.TimingWiringTests) ... ok
+test_freeze_gaps_are_refused_before_any_output (test_timing.TimingWiringTests) ... ok
+test_late_and_negative_results_are_retained (test_timing.TimingWiringTests) ... ok
+test_preview_budget_is_composition_only (test_timing.TimingWiringTests) ... ok
+test_process_failure_keeps_actual_code_and_stops (test_timing.TimingWiringTests) ... ok
+test_wrong_order_and_changed_evidence_are_refused (test_timing.TimingWiringTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 40.883s
+
+OK

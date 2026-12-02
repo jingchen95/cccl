@@ -1,0 +1,13 @@
+{
+  "status": "SYNTHETIC_CPU_WIRING_PASS",
+  "tests": 4,
+  "command": "python3 -I -m unittest discover -s research_spikes/dvfs_boundary_gpu_20261112/capture_continuation_2248600 -p test_continuation.py -v",
+  "gpu_executed": false,
+  "real_capture_executed": false,
+  "frozen": false,
+  "source_sha256": {
+    "run_capture.py": "6b08c01a313b396d6ae794f6467df941025e010abd3a587114519eda3c926105",
+    "test_continuation.py": "2b7333b4606f6f88dd6c9524789e34c705f5f8a2dfc76b6ce6b1583b12ceb480",
+    "BUDGET.json": "9af84210d958c9be41013cd5de475781929bd5f4ee2dac0bbb9d31cc570c8c4f"
+  }
+}

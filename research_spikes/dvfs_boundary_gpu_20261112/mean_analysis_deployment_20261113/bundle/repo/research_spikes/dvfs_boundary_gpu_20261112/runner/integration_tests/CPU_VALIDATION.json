@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "CPU_SYNTHETIC_INTEGRATION_PASS",
+  "formal_result": false,
+  "real_campaign_freeze": false,
+  "gpu_used": false,
+  "network_used": false,
+  "actual_local_python_subprocesses": true,
+  "test_methods": 11,
+  "returncode": 0,
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/integration_tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "recorded_utc": "2026-11-12T21:21:26.464536+00:00",
+  "python_version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "source_sha256": {
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/integration_tests/test_pipeline_integration.py": "5f2d25a217228a871bee69030e6db2368735356ff864119ebd0ed677d1344235",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/integration_tests/README.md": "ef65e4ac297aaef1278650c23788f309c208cc0554d629d4249d8c88204803c9",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/process/run_contract.py": "15725c54ed13952424f91a152282566242524d57c40555c578988d566a3f241b",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/evidence/validate_evidence.py": "f5245636cb10ac1150e9585a55b864b163005162a2f097a21da34c19fc4c50ff",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/evidence/test_validate_evidence.py": "e64bfbca14bf33698598668939c6163234c657e9b4359bfa9686388400eb711f",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/freeze/costs.py": "1528f417d11c8c6b7444544a57e8bff1d035d82c396d3a29f2fd20577aa42e25",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/freeze/draft.py": "c68895fd8c1aaa5d69273286f18617942b444cafb886d39f3876ed4c0479c89b",
+    "research_spikes/dvfs_boundary_gpu_20261112/runner/freeze/test_contract.py": "fa45ba1118428df409f03f0bd9990fa57ec60c3b9aea946af9231ef3c53a192b",
+    "research_spikes/dvfs_boundary_gpu_20261112/executor/reference.py": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b"
+  },
+  "sources_unchanged_during_tests": true,
+  "test_log_sha256": "bbb0f37ac84efe8f7cd3e59e7bcbda69dcd1dadf6b0de688052885c8984c0e1a",
+  "scope": "Actual process wrapper + actual evidence reader + actual draft exporter, all with explicit synthetic CPU fixtures; no GPU or formal freeze."
+}

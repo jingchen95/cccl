@@ -1,0 +1,76 @@
+diff --git a/cudax/examples/stf/linear_algebra/07-cholesky.cu b/cudax/examples/stf/linear_algebra/07-cholesky.cu
+index 12f0522da4..507bba3708 100644
+--- a/cudax/examples/stf/linear_algebra/07-cholesky.cu
++++ b/cudax/examples/stf/linear_algebra/07-cholesky.cu
+@@ -705,33 +705,51 @@ int main(int argc, char** argv)
+   //       printf("  Unified Addressing (UVA): %s\n",
+   //              prop.unifiedAddressing ? "Supported" : "Not supported");
+   //       printf("\n");
+-  //   }
++  // }
+ 
+   // Check and enable P2P access
+-  // int canAccessPeer;
++  int canAccessPeer;
++  for (int i = 0; i < ndevs; i++) {
++      cuda_safe_call(cudaSetDevice(i));
++      for (int j = 0; j < ndevs; j++) {
++          if (i == j) continue;
++          cuda_safe_call(cudaDeviceCanAccessPeer(&canAccessPeer, i, j));
++          printf("P2P %d -> %d: %s\n", i, j, canAccessPeer ? "YES" : "NO");
++          
++          if (canAccessPeer) {
++              cudaError_t err = cudaDeviceEnablePeerAccess(j, 0);
++              if (err == cudaSuccess) {
++                  printf("  Enabled P2P access %d -> %d\n", i, j);
++              } else if (err == cudaErrorPeerAccessAlreadyEnabled) {
++                  // This is fine, clear the error
++                  cudaGetLastError();
++                  printf("  P2P access %d -> %d already enabled\n", i, j);
++              } else {
++                  // Some other error occurred
++                  printf("  Failed to enable P2P access %d -> %d: %s\n", 
++                        i, j, cudaGetErrorString(err));
++              }
++          }
++      }
++  }
++
++  // DISABLE ALL P2P - force host staging
++  // printf("Disabling P2P access on all GPUs (broken P2P topology)...\n");
+   // for (int i = 0; i < ndevs; i++) {
+   //     cuda_safe_call(cudaSetDevice(i));
+   //     for (int j = 0; j < ndevs; j++) {
+-  //         if (i == j) continue;
+-  //         cuda_safe_call(cudaDeviceCanAccessPeer(&canAccessPeer, i, j));
+-  //         printf("P2P %d -> %d: %s\n", i, j, canAccessPeer ? "YES" : "NO");
+-          
+-          // if (canAccessPeer) {
+-          //     cudaError_t err = cudaDeviceEnablePeerAccess(j, 0);
+-          //     if (err == cudaSuccess) {
+-          //         printf("  Enabled P2P access %d -> %d\n", i, j);
+-          //     } else if (err == cudaErrorPeerAccessAlreadyEnabled) {
+-          //         // This is fine, clear the error
+-          //         cudaGetLastError();
+-          //         printf("  P2P access %d -> %d already enabled\n", i, j);
+-          //     } else {
+-          //         // Some other error occurred
+-          //         printf("  Failed to enable P2P access %d -> %d: %s\n", 
+-          //               i, j, cudaGetErrorString(err));
+-          //     }
+-          // }
++  //         if (i != j) {
++  //             cudaError_t err = cudaDeviceDisablePeerAccess(j);
++  //             if (err == cudaSuccess) {
++  //                 printf("  Disabled P2P %d->%d\n", i, j);
++  //             } else {
++  //                 cudaGetLastError(); // Clear error
++  //             }
++  //         }
+   //     }
+   // }
++  // cuda_safe_call(cudaSetDevice(0));
++  // printf("=== ALL P2P DISABLED - USING HOST STAGING ===\n");
+ 
+   for (int d = 0; d < ndevs; d++)
+   {

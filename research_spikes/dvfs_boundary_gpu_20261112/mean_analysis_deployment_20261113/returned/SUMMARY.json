@@ -1,0 +1,1256 @@
+{
+  "status": "FROZEN_BEFORE_FORMAL_TIMING",
+  "formal_result": false,
+  "freeze": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json",
+    "sha256": "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9"
+  },
+  "plans": 66,
+  "budget": {
+    "physical_plans": 66,
+    "blocks": 5,
+    "processes": 330,
+    "replays": 660,
+    "replays_per_process": "1 warm-up + 1 measured, same process",
+    "per_k": {
+      "8": {
+        "physical_plans": 20,
+        "predicted_replay_seconds": 1741.6255713379971
+      },
+      "16": {
+        "physical_plans": 24,
+        "predicted_replay_seconds": 4133.3537196418665
+      },
+      "32": {
+        "physical_plans": 22,
+        "predicted_replay_seconds": 7225.309364101451
+      }
+    },
+    "predicted_replay_seconds": 13100.288655081315,
+    "declared_initial_clock_wait_seconds": 66.0,
+    "predicted_lower_bound_seconds": 13166.288655081315,
+    "not_predicted": [
+      "process start, ~10 GiB allocation and generators per GPU, workspace query, NVML/CUDA init",
+      "per-replay CUDASTF context and logical-data setup",
+      "cleanup clock reset (<=5 s timeout per process)",
+      "CPU evidence validation including tiny-gate recomputation per run",
+      "I/O"
+    ],
+    "budget_seconds": 24100,
+    "budget_covers_predicted_lower_bound": true,
+    "scope": "composition from frozen predictions; not a walltime guarantee"
+  },
+  "roles": [
+    {
+      "k": 8,
+      "slack": 0.05,
+      "prediction_margin": 0.0,
+      "predicted_deadline_ms": 8151.008620155105,
+      "dynamic_diagnostic_status": "predicted_late",
+      "static_pick": {
+        "id": "345053739133ccf9124dc8cdbb0c16d841e823906a7b34e946148e5b411acd96",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 8127.0479633049,
+          "energy_mj": 8601468.523767475,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": null,
+      "mean_control": {
+        "id": "3e107f0b46ec9cf796aa31c62d4d6fefce6db44821bf45939a29e861a67903da",
+        "fs": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "fg": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "prediction": {
+          "time_ms": 10833.526044695265,
+          "energy_mj": 7182314.851336167,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "345053739133ccf9124dc8cdbb0c16d841e823906a7b34e946148e5b411acd96",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 8127.0479633049,
+          "energy_mj": 8601468.523767475,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "345053739133ccf9124dc8cdbb0c16d841e823906a7b34e946148e5b411acd96",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 8127.0479633049,
+          "energy_mj": 8601468.523767475,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 8,
+      "slack": 0.05,
+      "prediction_margin": 0.02,
+      "predicted_deadline_ms": 8151.008620155105,
+      "dynamic_diagnostic_status": "predicted_late",
+      "static_pick": {
+        "id": "b190006be6bea2660bb2164f7019cb48943e114ad366048464a5812bf37db0e4",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 7941.836844937328,
+          "energy_mj": 9152213.534697942,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": null,
+      "mean_control": {
+        "id": "3e107f0b46ec9cf796aa31c62d4d6fefce6db44821bf45939a29e861a67903da",
+        "fs": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "fg": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "prediction": {
+          "time_ms": 10833.526044695265,
+          "energy_mj": 7182314.851336167,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "b190006be6bea2660bb2164f7019cb48943e114ad366048464a5812bf37db0e4",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 7941.836844937328,
+          "energy_mj": 9152213.534697942,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "b190006be6bea2660bb2164f7019cb48943e114ad366048464a5812bf37db0e4",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 7941.836844937328,
+          "energy_mj": 9152213.534697942,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 8,
+      "slack": 0.1,
+      "prediction_margin": 0.0,
+      "predicted_deadline_ms": 8539.151887781538,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "f2eae640bcaa37c1d05699ef73b06f9735cdd7bd8b3892291fae9d9d992d2075",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 8505.661780648983,
+          "energy_mj": 7546924.162330278,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "2049690a1468532d2d64ac9a02ba857a55a3fb7eda8f619297e4ce7ec67aaff5",
+        "fs": [
+          1095,
+          1095,
+          1095,
+          1095
+        ],
+        "fg": [
+          1410,
+          1410,
+          1410,
+          1410
+        ],
+        "prediction": {
+          "time_ms": 8531.127643257158,
+          "energy_mj": 9574556.736581054,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "b574a6ecefe3e76568a35e1353cf39cad7dcb2a97d261c56d5ab7cdf910e297e",
+        "fs": [
+          1245,
+          1245,
+          1245,
+          1245
+        ],
+        "fg": [
+          1245,
+          1245,
+          1245,
+          1245
+        ],
+        "prediction": {
+          "time_ms": 8283.823417624539,
+          "energy_mj": 8281622.134166026,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "f2eae640bcaa37c1d05699ef73b06f9735cdd7bd8b3892291fae9d9d992d2075",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 8505.661780648983,
+          "energy_mj": 7546924.162330278,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "f2eae640bcaa37c1d05699ef73b06f9735cdd7bd8b3892291fae9d9d992d2075",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 8505.661780648983,
+          "energy_mj": 7546924.162330278,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 8,
+      "slack": 0.1,
+      "prediction_margin": 0.02,
+      "predicted_deadline_ms": 8539.151887781538,
+      "dynamic_diagnostic_status": "predicted_late",
+      "static_pick": {
+        "id": "d6f8f950ba410a79ca498797dc280a65b916466299760e2a1a675090927ceb50",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 8335.602710850731,
+          "energy_mj": 8013736.853334489,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": null,
+      "mean_control": {
+        "id": "3e107f0b46ec9cf796aa31c62d4d6fefce6db44821bf45939a29e861a67903da",
+        "fs": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "fg": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "prediction": {
+          "time_ms": 10833.526044695265,
+          "energy_mj": 7182314.851336167,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "d6f8f950ba410a79ca498797dc280a65b916466299760e2a1a675090927ceb50",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 8335.602710850731,
+          "energy_mj": 8013736.853334489,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "d6f8f950ba410a79ca498797dc280a65b916466299760e2a1a675090927ceb50",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 8335.602710850731,
+          "energy_mj": 8013736.853334489,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 16,
+      "slack": 0.05,
+      "prediction_margin": 0.0,
+      "predicted_deadline_ms": 16245.094432465872,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "8c3cc504a903b62ad6e8fa477af8a4da266aa111791eb0002505211fc7fd7f75",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 16196.212948153783,
+          "energy_mj": 17147699.31232819,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "ca851917533b95659e9982bd2804457b01e87ce8d8913f40ed129faae16e9bbd",
+        "fs": [
+          1275,
+          1275,
+          1275,
+          1275
+        ],
+        "fg": [
+          1410,
+          1410,
+          1410,
+          1410
+        ],
+        "prediction": {
+          "time_ms": 16224.329508160994,
+          "energy_mj": 19650485.54255055,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "25f15a3f1b01bf6347ea20e75f3eeab7cc0b2fad7cd9af12970f739225657b56",
+        "fs": [
+          1335,
+          1335,
+          1335,
+          1335
+        ],
+        "fg": [
+          1335,
+          1335,
+          1335,
+          1335
+        ],
+        "prediction": {
+          "time_ms": 15919.222305753634,
+          "energy_mj": 18360132.72839861,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "8c3cc504a903b62ad6e8fa477af8a4da266aa111791eb0002505211fc7fd7f75",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 16196.212948153783,
+          "energy_mj": 17147699.31232819,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "8c3cc504a903b62ad6e8fa477af8a4da266aa111791eb0002505211fc7fd7f75",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 16196.212948153783,
+          "energy_mj": 17147699.31232819,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 16,
+      "slack": 0.05,
+      "prediction_margin": 0.02,
+      "predicted_deadline_ms": 16245.094432465872,
+      "dynamic_diagnostic_status": "predicted_late",
+      "static_pick": {
+        "id": "0057568ea5ad818555ab418b2337de238d501e4f8a361014a38f6e9563e68142",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 15827.720239695578,
+          "energy_mj": 18245042.1946306,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": null,
+      "mean_control": {
+        "id": "7a69d1bcd71d0fdece87ee6b64b47e2f5a3d8b5116b93d9031d238cbfca73908",
+        "fs": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "fg": [
+          795,
+          795,
+          795,
+          795
+        ],
+        "prediction": {
+          "time_ms": 21581.913339384137,
+          "energy_mj": 14314848.937511161,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "0057568ea5ad818555ab418b2337de238d501e4f8a361014a38f6e9563e68142",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 15827.720239695578,
+          "energy_mj": 18245042.1946306,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "0057568ea5ad818555ab418b2337de238d501e4f8a361014a38f6e9563e68142",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 15827.720239695578,
+          "energy_mj": 18245042.1946306,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 16,
+      "slack": 0.1,
+      "prediction_margin": 0.0,
+      "predicted_deadline_ms": 17018.67035782139,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "73eb06fad761d55ebccf51d67363e16822f10545c449cfd0d848ef58f8862431",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 16949.562952400713,
+          "energy_mj": 15042572.60370959,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "d135ed0b3eaf8d517306fa2b7f0343691e541390d78d900b4ea4f57bf59ec091",
+        "fs": [
+          1020,
+          1020,
+          1020,
+          1020
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 17005.71686648287,
+          "energy_mj": 15830602.788306948,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "85a6c03a4ca5508983a986dd8fc5a09b79208ed6a4b63e89bd50a3dfc94aa21a",
+        "fs": [
+          1155,
+          1155,
+          1155,
+          1155
+        ],
+        "fg": [
+          1155,
+          1155,
+          1155,
+          1155
+        ],
+        "prediction": {
+          "time_ms": 17193.093172288492,
+          "energy_mj": 14929500.40284786,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "73eb06fad761d55ebccf51d67363e16822f10545c449cfd0d848ef58f8862431",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 16949.562952400713,
+          "energy_mj": 15042572.60370959,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "73eb06fad761d55ebccf51d67363e16822f10545c449cfd0d848ef58f8862431",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 16949.562952400713,
+          "energy_mj": 15042572.60370959,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 16,
+      "slack": 0.1,
+      "prediction_margin": 0.02,
+      "predicted_deadline_ms": 17018.67035782139,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "a75a5b8a964c19ed450050e5656a4a4b3d2ab11b01be402f84e4f03501b57c88",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 16611.1971602374,
+          "energy_mj": 15974025.280001158,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "2386b3cc1f6f564e7dc6fc4095e63da35ae855da6148dd10701a1cf6a71e3aec",
+        "fs": [
+          990,
+          990,
+          990,
+          990
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 16672.01777982076,
+          "energy_mj": 16563580.414273955,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "9a47ec2f7e1e604ff2a2a8a0263d3dc359d3bcd34360285f02368cb205049d02",
+        "fs": [
+          1170,
+          1170,
+          1170,
+          1170
+        ],
+        "fg": [
+          1170,
+          1170,
+          1170,
+          1170
+        ],
+        "prediction": {
+          "time_ms": 17068.49730067353,
+          "energy_mj": 15354697.066675158,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "a75a5b8a964c19ed450050e5656a4a4b3d2ab11b01be402f84e4f03501b57c88",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 16611.1971602374,
+          "energy_mj": 15974025.280001158,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "a75a5b8a964c19ed450050e5656a4a4b3d2ab11b01be402f84e4f03501b57c88",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 16611.1971602374,
+          "energy_mj": 15974025.280001158,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 32,
+      "slack": 0.05,
+      "prediction_margin": 0.0,
+      "predicted_deadline_ms": 32433.26605708741,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "98cc60143b11ec73adae2a5eb5349d3114f4a639410c9b8449f7ff734b08cf81",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 32334.54291785155,
+          "energy_mj": 34240160.88944961,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "d3be2e060a91b0a824157f5ea99f9dd77ebffb40a329cd8d80a1af30efad7dae",
+        "fs": [
+          990,
+          990,
+          990,
+          990
+        ],
+        "fg": [
+          1365,
+          1365,
+          1365,
+          1365
+        ],
+        "prediction": {
+          "time_ms": 32412.76329563268,
+          "energy_mj": 33218439.041911654,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "95bd8b03bc7c24cd1dc039b2f33f633999f585a4e0af58b2b778a07b665dfba8",
+        "fs": [
+          1170,
+          1170,
+          1170,
+          1170
+        ],
+        "fg": [
+          1170,
+          1170,
+          1170,
+          1170
+        ],
+        "prediction": {
+          "time_ms": 34074.63707998542,
+          "energy_mj": 30659084.1100318,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "98cc60143b11ec73adae2a5eb5349d3114f4a639410c9b8449f7ff734b08cf81",
+        "fs": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 32334.54291785155,
+          "energy_mj": 34240160.88944961,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "d3be2e060a91b0a824157f5ea99f9dd77ebffb40a329cd8d80a1af30efad7dae",
+        "fs": [
+          990,
+          990,
+          990,
+          990
+        ],
+        "fg": [
+          1365,
+          1365,
+          1365,
+          1365
+        ],
+        "prediction": {
+          "time_ms": 32412.76329563268,
+          "energy_mj": 33218439.041911654,
+          "switches": 124
+        }
+      }
+    },
+    {
+      "k": 32,
+      "slack": 0.05,
+      "prediction_margin": 0.02,
+      "predicted_deadline_ms": 32433.26605708741,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "2ae65b3ddba1767262c8951ef548b43ec64ec02e5c67e438606189a30798623c",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 31599.48702921208,
+          "energy_mj": 36430699.514495924,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "9b815cc83e235988dd42a3168e4cef17ee23e65af42ccaa1ea14726b4060bcde",
+        "fs": [
+          1155,
+          1155,
+          1155,
+          1155
+        ],
+        "fg": [
+          1410,
+          1410,
+          1410,
+          1410
+        ],
+        "prediction": {
+          "time_ms": 31767.136262280572,
+          "energy_mj": 37640332.52545698,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "56cee36d12e24142817958e76cf5010cda4bd4974e12fed0ca4cf8d06d4b62c3",
+        "fs": [
+          1275,
+          1275,
+          1275,
+          1275
+        ],
+        "fg": [
+          1275,
+          1275,
+          1275,
+          1275
+        ],
+        "prediction": {
+          "time_ms": 32528.732819637706,
+          "energy_mj": 33361406.31674569,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "2ae65b3ddba1767262c8951ef548b43ec64ec02e5c67e438606189a30798623c",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 31599.48702921208,
+          "energy_mj": 36430699.514495924,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "2ae65b3ddba1767262c8951ef548b43ec64ec02e5c67e438606189a30798623c",
+        "fs": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "fg": [
+          1350,
+          1350,
+          1350,
+          1350
+        ],
+        "prediction": {
+          "time_ms": 31599.48702921208,
+          "energy_mj": 36430699.514495924,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 32,
+      "slack": 0.1,
+      "prediction_margin": 0.0,
+      "predicted_deadline_ms": 33977.7072979011,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "fc747dcec33d356be08ba791af2ba9ac2c18ae0379f8e0ebedd6676993df4308",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 33837.36529590416,
+          "energy_mj": 30033869.486468203,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "ba02d8ccc74e6299faa6b01398fcdbb8991a2a04ce2f36ce51bedc809652bfb3",
+        "fs": [
+          1095,
+          1095,
+          1095,
+          1095
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 33965.964481027084,
+          "energy_mj": 30358893.178131443,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "95bd8b03bc7c24cd1dc039b2f33f633999f585a4e0af58b2b778a07b665dfba8",
+        "fs": [
+          1170,
+          1170,
+          1170,
+          1170
+        ],
+        "fg": [
+          1170,
+          1170,
+          1170,
+          1170
+        ],
+        "prediction": {
+          "time_ms": 34074.63707998542,
+          "energy_mj": 30659084.1100318,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "fc747dcec33d356be08ba791af2ba9ac2c18ae0379f8e0ebedd6676993df4308",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 33837.36529590416,
+          "energy_mj": 30033869.486468203,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "fc747dcec33d356be08ba791af2ba9ac2c18ae0379f8e0ebedd6676993df4308",
+        "fs": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "fg": [
+          1185,
+          1185,
+          1185,
+          1185
+        ],
+        "prediction": {
+          "time_ms": 33837.36529590416,
+          "energy_mj": 30033869.486468203,
+          "switches": 0
+        }
+      }
+    },
+    {
+      "k": 32,
+      "slack": 0.1,
+      "prediction_margin": 0.02,
+      "predicted_deadline_ms": 33977.7072979011,
+      "dynamic_diagnostic_status": "predicted_feasible",
+      "static_pick": {
+        "id": "f951ca6e86452e656ceafceed856b575298ca2b26107e8015e6c80b8abd044fe",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 33162.38605901073,
+          "energy_mj": 31894602.133334488,
+          "switches": 0
+        }
+      },
+      "dynamic_pick": {
+        "id": "1b636dbe7880de7ffe0c11fafb4f5c3881473291424e383f758a376cadfba98f",
+        "fs": [
+          990,
+          990,
+          990,
+          990
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 33283.923130876225,
+          "energy_mj": 30760267.31569321,
+          "switches": 124
+        }
+      },
+      "mean_control": {
+        "id": "9789d65115805f8abb6df11646f972520bb428f944a81a98b7cf6774585ec6af",
+        "fs": [
+          1140,
+          1140,
+          1140,
+          1140
+        ],
+        "fg": [
+          1140,
+          1140,
+          1140,
+          1140
+        ],
+        "prediction": {
+          "time_ms": 34566.887525348786,
+          "energy_mj": 29829042.111979127,
+          "switches": 0
+        }
+      },
+      "uniform_pick": {
+        "id": "f951ca6e86452e656ceafceed856b575298ca2b26107e8015e6c80b8abd044fe",
+        "fs": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "fg": [
+          1230,
+          1230,
+          1230,
+          1230
+        ],
+        "prediction": {
+          "time_ms": 33162.38605901073,
+          "energy_mj": 31894602.133334488,
+          "switches": 0
+        }
+      },
+      "portfolio_pick": {
+        "id": "1b636dbe7880de7ffe0c11fafb4f5c3881473291424e383f758a376cadfba98f",
+        "fs": [
+          990,
+          990,
+          990,
+          990
+        ],
+        "fg": [
+          1290,
+          1290,
+          1290,
+          1290
+        ],
+        "prediction": {
+          "time_ms": 33283.923130876225,
+          "energy_mj": 30760267.31569321,
+          "switches": 124
+        }
+      }
+    }
+  ],
+  "global_order_amendment": "per-GPU sequence unchanged; matched wave/step/GPU interleaving",
+  "request_statistic_amendment": "all measured directional request-call arithmetic means; oldmedianfreeze746873fb retained and2248645cancelledbeforestart; no outcome fitting",
+  "startup_check": "same allocation first runs K8 and K32 interleaved reference diagnostics; require all GPUs start during first batch; no MAPE/gain cutoff, no fitting/reselection"
+}

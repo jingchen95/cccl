@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "{\"/usr/bin/python3\": {\"exists\": true, \"executable\": true}, \"/usr/bin/oarsub\": {\"exists\": true, \"executable\": true}}\n",
+  "stderr": ""
+}

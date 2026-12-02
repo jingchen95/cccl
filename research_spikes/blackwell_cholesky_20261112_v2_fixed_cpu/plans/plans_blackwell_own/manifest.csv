@@ -1,0 +1,17 @@
+plan,alias,policy,k,slack_pct,pred_time_ms,pred_energy_mj,pred_switches,regions,published,splits,deadline_ms,file
+default_k1,,default,1,,60534.18,9534470,0,1,0,,,default_k1.csv
+default_k2,,default,2,,34567.63,11001560,0,800,0,,,default_k2.csv
+own_k1_fmax,,own_fmax,1,,60534.18,9534470,0,87,0,,,own_k1_fmax.csv
+own_k2_fmax,,own_fmax,2,,31663.82,9924612,0,137,0,,,own_k2_fmax.csv
+own_k2_fmax,own_k2_uniform_s5,own+uniform,2,5.0,31663.82,9924612,0,137,0,,32982.4,
+own_k2_fmax,own_k2_static_s5,own+static,2,5.0,31663.82,9924612,0,137,0,,32982.4,
+own_k2_dp_s5,,own+dp,2,5.0,32981.98,9668174,89,137,0,,32982.4,own_k2_dp_s5.csv
+own_k2_fmax,own_k2_dpmean_s5,own+dpmean,2,5.0,31663.82,9924612,0,137,0,,32982.4,
+own_k2_fmax,own_k2_uniform_s10,own+uniform,2,10.0,31663.82,9924612,0,137,0,,34552.99,
+own_k2_fmax,own_k2_static_s10,own+static,2,10.0,31663.82,9924612,0,137,0,,34552.99,
+own_k2_dp_s10,,own+dp,2,10.0,33603.32,9594254,66,137,0,,34552.99,own_k2_dp_s10.csv
+own_k2_dpmean_s10,,own+dpmean,2,10.0,35219.52,9639009,0,137,0,,34552.99,own_k2_dpmean_s10.csv
+own_k2_dpmean_s10,own_k2_uniform_s15,own+uniform,2,15.0,35219.52,9639009,0,137,0,,36123.58,
+own_k2_dpmean_s10,own_k2_static_s15,own+static,2,15.0,35219.52,9639009,0,137,0,,36123.58,
+own_k2_dp_s10,own_k2_dp_s15,own+dp,2,15.0,33603.32,9594254,66,137,0,,36123.58,
+own_k2_dpmean_s10,own_k2_dpmean_s15,own+dpmean,2,15.0,35219.52,9639009,0,137,0,,36123.58,

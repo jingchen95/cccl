@@ -1,0 +1,202 @@
+--- src/planned_cholesky.base.cu	2026-11-20 19:32:23
++++ src/planned_cholesky.cu	2026-11-20 19:32:23
+@@ -106,6 +106,7 @@
+   bool daemon_per_gpu = false; // --switch-mode daemon-pergpu: one NVML thread per GPU, requests held until the replay is enqueued
+   bool export_graph_dot = true;
+   bool verify = false;
++  bool phase_log = false; // --phase-log (E4, 2026-11-20): phases.csv with wall-clock + NVML energy at process-phase edges
+   std::string factorization = "cholesky"; // --factorization cholesky|qr (tiled Householder QR: GEQRT, UNMQR, TSQRT, TSMQR)
+   std::set<std::string> skip_tasks; // --skip-task SYMBOL[,SYMBOL...]: negative control, the task's body is not run
+   bool restore_from_host = false; // --restore host: device-resident input without a pristine replica; the working tiles
+@@ -274,6 +275,10 @@
+     else if (argument == "--skip-graph-dot")
+     {
+       result.export_graph_dot = false;
++    }
++    else if (argument == "--phase-log")
++    {
++      result.phase_log = true;
+     }
+     else
+     {
+@@ -1543,6 +1548,91 @@
+ private:
+   std::map<int, nvmlDevice_t> handles_;
+   bool initialized_ = false;
++};
++
++//! E4 phase log (opt-in --phase-log, 2026-11-20). Contiguous phases: every edge is sampled once (system_clock epoch ns and the
++//! NVML total-energy counter of every plan GPU) and closes one phase while opening the next, so phases neither overlap nor
++//! leave gaps between the first and the last edge. Disabled: no NVML call, no file. The legacy replay window (raw_runs.csv)
++//! lies strictly inside the 'window' phase of its iteration (that phase adds the two legacy counter reads at its edges).
++class phase_logger
++{
++public:
++  phase_logger(bool enabled, const std::set<int>& devices)
++      : enabled_(enabled)
++  {
++    if (enabled_)
++    {
++      meter_.emplace(devices);
++      last_ = sample();
++    }
++  }
++
++  void mark(const std::string& phase, long long iteration)
++  {
++    if (!enabled_)
++    {
++      return;
++    }
++    edge next = sample();
++    rows_.push_back({phase, iteration, last_, next});
++    last_ = std::move(next);
++  }
++
++  void write(const std::filesystem::path& directory, const std::set<int>& devices) const
++  {
++    if (!enabled_)
++    {
++      return;
++    }
++    std::ofstream out(directory / "phases.csv");
++    out << "phase,iteration,start_wall_ns,end_wall_ns,duration_ms,total_gpu_energy_mj";
++    for (const int device : devices)
++    {
++      out << ",gpu" << device << "_energy_mj";
++    }
++    out << '\n';
++    for (const auto& r : rows_)
++    {
++      long long total = 0;
++      for (const int device : devices)
++      {
++        total += static_cast<long long>(r.end.energy_mj.at(device) - r.start.energy_mj.at(device));
++      }
++      out << r.phase << ',' << r.iteration << ',' << r.start.wall_ns << ',' << r.end.wall_ns << ',' << std::setprecision(17)
++          << (r.end.wall_ns - r.start.wall_ns) / 1.0e6 << ',' << total;
++      for (const int device : devices)
++      {
++        out << ',' << static_cast<long long>(r.end.energy_mj.at(device) - r.start.energy_mj.at(device));
++      }
++      out << '\n';
++    }
++  }
++
++private:
++  struct edge
++  {
++    long long wall_ns = 0;
++    std::map<int, unsigned long long> energy_mj;
++  };
++  struct row
++  {
++    std::string phase;
++    long long iteration;
++    edge start, end;
++  };
++
++  edge sample() const
++  {
++    edge e;
++    e.wall_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
++    e.energy_mj = meter_->sample();
++    return e;
++  }
++
++  bool enabled_;
++  std::optional<nvml_energy_meter> meter_;
++  edge last_;
++  std::vector<row> rows_;
+ };
+ 
+ std::size_t computation_region_count(const std::vector<plan_row>& rows)
+@@ -1957,9 +2047,11 @@
+     std::filesystem::create_directories(parsed.results_dir);
+     const std::vector<plan_row> plan_rows = read_plan(parsed.plan_file);
+     const std::set<int> devices = plan_devices(plan_rows);
++    phase_logger phases(parsed.phase_log, devices); // first edge: after option and plan parsing
+ 
+     library_handles libraries;
+     libraries.initialize(devices);
++    phases.mark("library_handles", -1);
+     skipped_task_symbols = parsed.skip_tasks;
+     const bool inline_capture = parsed.inline_capture >= 0 ? parsed.inline_capture != 0 : parsed.factorization == "qr";
+     if (parsed.factorization != "qr")
+@@ -2019,6 +2111,7 @@
+     }
+     tiled_matrix matrix(context, parsed.tile_size, parsed.tile_count, parsed.verify, tile_home, !parsed.restore_from_host, qr);
+     std::cout << "PLANNED_CHOLESKY_INPUT " << (matrix.device_resident() ? "device-resident" : "host") << '\n';
++    phases.mark("context_and_input_buffers", -1);
+     std::optional<qr_state> qr_data;
+     if (qr)
+     {
+@@ -2034,6 +2127,7 @@
+       matrix.clear_factor_copy();
+       matrix.submit_copyout_tasks();
+     }
++    phases.mark("task_submission", -1); // includes qr_state workspaces when --factorization qr
+ 
+     const stf::logical_task_graph& dag = context.logical_graph();
+     const std::size_t verification_tasks = !parsed.verify ? 0
+@@ -2059,12 +2153,14 @@
+       throw std::runtime_error("the retained computation DAG contains an unknown task type");
+     }
+     write_logical_dag(dag, parsed.results_dir);
++    phases.mark("logical_dag_check_and_export", -1);
+ 
+     const auto materialization_start = steady_clock::now();
+     std::vector<stf::region_execution_handle> handles = context.materialize_regions();
+     const auto materialization_end = steady_clock::now();
+     const double materialization_ms =
+       std::chrono::duration<double, std::milli>(materialization_end - materialization_start).count();
++    phases.mark("materialize_regions", -1); // capture + instantiation of every region graph
+     const auto region_edges = context.region_edges();
+     write_region_metadata(context.selected_plan(), context.region_data_dependencies(), parsed.results_dir);
+     const graph_transfer_summary graph_transfers =
+@@ -2101,6 +2197,7 @@
+       base_events.emplace(device, event);
+     }
+     PHASE3B_CUDA_CHECK(cudaSetDevice(*devices.begin()));
++    phases.mark("structure_export_and_executor_setup", -1); // metadata/graph files, clock controller, executor, events
+     const std::size_t total_iterations = parsed.warmup_iterations + parsed.repetitions;
+     std::size_t verification_failures = 0;
+     std::size_t previous_transition_count = 0;
+@@ -2114,6 +2211,7 @@
+       {
+         matrix.clear_factor_copy();
+       }
++      phases.mark("restore_before_window", static_cast<long long>(iteration));
+       const auto energy_before = energy_meter.sample();
+       const auto start = steady_clock::now();
+       const bool warmup = iteration < parsed.warmup_iterations;
+@@ -2167,7 +2265,9 @@
+       }
+       const auto end = steady_clock::now();
+       const auto energy_after = energy_meter.sample();
++      phases.mark("window", static_cast<long long>(iteration)); // contains the legacy window [energy_before, energy_after]
+       executor.wait(); // drain pending clock requests outside the timed window
++      phases.mark("drain_after_window", static_cast<long long>(iteration));
+ 
+       run_measurement measurement;
+       measurement.iteration = iteration;
+@@ -2203,8 +2303,10 @@
+                   << " old_metric=" << check.sampled_scaled_residual << " worst=(" << check.worst_row << ','
+                   << check.worst_column << ")\n";
+       }
++      phases.mark("bookkeeping_and_verification_after_window", static_cast<long long>(iteration));
+     }
+     executor.reset_clocks();
++    phases.mark("clock_reset", -1);
+     write_executor_diagnostics(executor, parsed.results_dir);
+     {
+       // daemon mode: when each request was posted by the stream and when NVML applied it
+@@ -2295,6 +2397,8 @@
+     summary << "energy_batch_repetitions=" << parsed.energy_batch_repetitions << '\n';
+     summary << "graph_exec_reused=true\n";
+     summary << "clocks_reset=" << std::boolalpha << clock_controller->all_clocks_reset() << '\n';
++    phases.mark("result_export", -1); // destructors (graphs, buffers, handles, NVML) run after this edge: not covered
++    phases.write(parsed.results_dir, devices);
+     std::cout << "PLANNED_CHOLESKY_PASS mode=" << (parsed.verify ? "verification" : "measurement")
+               << " tile_size=" << parsed.tile_size << " ntiles=" << parsed.tile_count
+               << " transport=" << parsed.transport_name << " regions=" << computation_region_count(plan_rows)

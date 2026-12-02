@@ -1,0 +1,15 @@
+{
+  "status": "CPU_TESTS_PASS",
+  "tests": 11,
+  "command": "python3 -B -m unittest -v test_reference.py",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_complete_fixture_accepts (test_reference.ReferenceTests) ... ok\ntest_deep_chain_detects_missing_sparse_and_dense_steps (test_reference.ReferenceTests) ... ok\ntest_dense_is_row_major_with_nonidentity_weights (test_reference.ReferenceTests) ... ok\ntest_duplicate_record_rejected (test_reference.ReferenceTests) ... ok\ntest_fabricated_moment_rejected (test_reference.ReferenceTests) ... ok\ntest_long_chain_is_bounded_and_batch_distinct (test_reference.ReferenceTests) ... ok\ntest_missing_record_rejected (test_reference.ReferenceTests) ... ok\ntest_nan_rejected (test_reference.ReferenceTests) ... ok\ntest_wrong_batch_rejected (test_reference.ReferenceTests) ... ok\ntest_wrong_math_identity_rejected (test_reference.ReferenceTests) ... ok\ntest_wrong_warmup_rejected (test_reference.ReferenceTests) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.134s\n\nOK\n",
+  "tiny_deep_chain_omission_error_over_rms": {
+    "skip_one_spmm": 0.0008254259136451252,
+    "skip_one_dense": 0.00014974346121307148
+  },
+  "comparison_tolerance_times_rms": 2e-05,
+  "gpu_compiled": false,
+  "gpu_run": false
+}

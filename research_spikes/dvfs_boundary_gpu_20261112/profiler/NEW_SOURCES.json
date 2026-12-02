@@ -1,0 +1,23 @@
+{
+ "status": "CPU_IMPLEMENTATION_COMPILED_SM80_NOT_GPU_VALIDATED",
+ "files": {
+  "HANDOFF_TO_CODEX.md": "1146987f8827052c03874e734378d12cff62d3c18683fac1c9bd2563ae08eb81",
+  "INTERFACE.md": "50e5d7cb7b2f4d3a81fd74af1b163e34c526785a637a2e0b9976e6903dd2e131",
+  "UPSTREAM_SOURCES.sha256": "ca08f6d02146b880dfd3cda61a7d8c06d7b8db910842f96fe31ad01bf9615b97",
+  "src/build_sm80.sh": "c3349d0f3b85410ebe251fae96ab0ff0deeefa9f818b568b17630284396256a9",
+  "src/operator_profiler.cu": "f4d08d220d91ebdc18cd4df9c70009bd241e9ae36f63b7c8a78e3606898cd844",
+  "tests/fixtures.py": "3acc8165c1604e539c564979d0512732eccfd3833d38f86defc1f880e739ae73",
+  "tests/last_run_20261112.log": "6203eba2a50f64c27f7e35c08c8f04894ed737c49b098810e9193a0b536e0b5a",
+  "tests/test_profiler.py": "eae8c3fc42e96044841b523f7a701a28922ab30756667731755acdd02f459b26",
+  "tools/budget.py": "97b85f108b13e585ab1f5b8a357ca44c1665cf45870bbef927e44c3c22ac96a4",
+  "tools/budget_default.txt": "413a39f9c080e06755eb0e831de7d73d39772195e1b6c786f3ca05d694fa77eb",
+  "tools/budget_with_unlocked.txt": "b557674dd85af75cf7dd23b8d7fa13d4bb4b762d5d049705f655a236791ede8a",
+  "tools/parse_profile.py": "dc817df99c030aa141a7cbcf3229ed726f1e6c341255aac4d9a58a5b7f8cf4ef",
+  "tools/reference_ops.py": "cb69392425f0ec6bae29ea9c0cf5f0e0f3c6a29399c9d3509c1bdb6855f2a3eb",
+  "upstream/INTERFACE.md": "de528dd8aa95e77b6ffa83838f48274dac22003e253ed844f18a85b938fc9bd9",
+  "upstream/phase_boundary.cu": "7e221c1dbb38bb7bb81bc6c872737180bf4cfc0151559fd4b975c515ba4d1b9d",
+  "upstream/reference.py": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b"
+ },
+ "build_receipt": "build_evidence/sm80_final/RECEIPT.json",
+ "build_receipt_sha256": "8e5ab87bc9c9dc53d768095f9a8121a4385404b03249209d0b3cb49cbc2cbce8"
+}

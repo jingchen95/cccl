@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "directory": "research_spikes/dvfs_boundary_gpu_20261112/auxiliary",
+  "files": {
+    "AUXILIARY_CAPTURE_PLAN.md": "7230751e85e91f81297e29cb4f93503a5e7e6fc532e45586e365f6c12bc50177",
+    "CPU_VALIDATION.json": "d4141f302e9c346cd5ae21c6693e0ac30035e9db249d072657066eadf5892a3f",
+    "HANDOFF_TO_CODEX.md": "15953923c50dc29703351016aa43f57303043da2bddeb6893dfbca67468181e0",
+    "INTERFACE.md": "149ed843ed584a87d07cab7360815525d87bd2d3ccef30f0d26d1b2b283c6f8c",
+    "read_auxiliary.py": "687cb2860985b3bb95c595d3e88d0f49b12a80e3c5ccbe2a5f26aebded2989b5",
+    "tests/cpu_tests.log": "c793d9e6499242829f72c092cb3e2387f62158ed1bb30702e682668e31c68a52",
+    "tests/fixtures.py": "f60215680d33a349193eda607f3753fa2046952f629fe86da1367d258657baed",
+    "tests/test_read_auxiliary.py": "a78d2bc0321b1c3dc7e02fc8a1a845bd0a89284cfb7986c8b1a44aeb49accb95"
+  }
+}

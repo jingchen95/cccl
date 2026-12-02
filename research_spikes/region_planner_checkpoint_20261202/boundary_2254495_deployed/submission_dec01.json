@@ -1,0 +1,39 @@
+{
+  "status": "SUBMISSION_REQUIRES_REVIEW",
+  "job_id": 2254492,
+  "start_cet": "2026-12-01T10:00:00+01:00",
+  "end_cet": "2026-12-01T18:00:00+01:00",
+  "audit": {
+    "status": "CPU_AUDIT_PASSED",
+    "freeze_sha256": "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c",
+    "plans": 66,
+    "blocks": 5,
+    "replayed": "VALID_RUN_EVIDENCE",
+    "startup_parallelism": "PARALLEL_START_PROVEN"
+  },
+  "launch_manifest_sha256": "a328d5bc98f0612cc32fa56a230716a178ef339aa15ad21b4b5ef0c166163a85",
+  "job_script_sha256": "098fc17b7c8707a056a2b894b2558291b11404c21c038202570a4afcf40af291",
+  "scheduler": {
+    "state": "Error",
+    "reservation": "Scheduled",
+    "start_time": 1796115600,
+    "scheduled_start": null,
+    "walltime": null,
+    "message": "This reservation could run at 2026-12-01 12:14:06",
+    "hosts": []
+  },
+  "submission": {
+    "argv": [
+      "/usr/bin/oarsub",
+      "-p",
+      "cluster='chuc' AND network_address IN ('chuc-4.lille.grid5000.fr','chuc-5.lille.grid5000.fr','chuc-6.lille.grid5000.fr')",
+      "-r",
+      "2026-12-01 10:00:00",
+      "-S",
+      "./timing_dec01_1000.oar"
+    ],
+    "stdout": "OAR_JOB_ID=2254492\n# Advance reservation request: waiting for validation...\n# Reservation not valid --> KO (This reservation could run at 2026-12-01 12:14:06)\n",
+    "stderr": "",
+    "rc": 10
+  }
+}

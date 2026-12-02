@@ -1,0 +1,48 @@
+bundle.tar.gz: OK
+CPU analysis snapshot verified; no GPU executed
+{
+  "status": "FROZEN_BEFORE_FORMAL_TIMING",
+  "formal_result": false,
+  "freeze": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json",
+    "sha256": "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9"
+  },
+  "plans": 66,
+  "budget": {
+    "physical_plans": 66,
+    "blocks": 5,
+    "processes": 330,
+    "replays": 660,
+    "replays_per_process": "1 warm-up + 1 measured, same process",
+    "per_k": {
+      "8": {
+        "physical_plans": 20,
+        "predicted_replay_seconds": 1741.6255713379971
+      },
+      "16": {
+        "physical_plans": 24,
+        "predicted_replay_seconds": 4133.3537196418665
+      },
+      "32": {
+        "physical_plans": 22,
+        "predicted_replay_seconds": 7225.309364101451
+      }
+    },
+    "predicted_replay_seconds": 13100.288655081315,
+    "declared_initial_clock_wait_seconds": 66.0,
+    "predicted_lower_bound_seconds": 13166.288655081315,
+    "not_predicted": [
+      "process start, ~10 GiB allocation and generators per GPU, workspace query, NVML/CUDA init",
+      "per-replay CUDASTF context and logical-data setup",
+      "cleanup clock reset (<=5 s timeout per process)",
+      "CPU evidence validation including tiny-gate recomputation per run",
+      "I/O"
+    ],
+    "budget_seconds": 24100,
+    "budget_covers_predicted_lower_bound": true,
+    "scope": "composition from frozen predictions; not a walltime guarantee"
+  },
+  "global_order_amendment": "per-GPU sequence unchanged; matched wave/step/GPU interleaving",
+  "request_statistic_amendment": "all measured directional request-call arithmetic means; oldmedianfreeze746873fb retained and2248645cancelledbeforestart; no outcome fitting",
+  "startup_check": "same allocation first runs K8 and K32 interleaved reference diagnostics; require all GPUs start during first batch; no MAPE/gain cutoff, no fitting/reselection"
+}

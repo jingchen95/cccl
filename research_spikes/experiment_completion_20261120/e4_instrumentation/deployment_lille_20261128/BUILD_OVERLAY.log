@@ -1,0 +1,149 @@
+build_inputs.tar.gz: OK
+qr_headers/cuda/experimental/__stf/graph/planned_graph_ctx.cuh: OK
+short_run/CMakeLists.txt: OK
+short_run/README.md: OK
+short_run/build_lille.sh: OK
+short_run/chuc_e4_probe.oar: OK
+short_run/data/compare_checksums.py: OK
+short_run/data/default_k4.csv: OK
+short_run/data/gcn_run_contract.py: OK
+short_run/data/heft_k4_uniform_1140.csv: OK
+short_run/data/heft_k4_uniform_1260.csv: OK
+short_run/data/heft_k4_uniform_1410.csv: OK
+short_run/data/inputs.json: OK
+short_run/prepare_inputs.py: OK
+short_run/run_probe.py: OK
+src/nvml_clock_controller.cuh: OK
+src/planned_cholesky.cu: OK
+src_stream/planned_gcn_stf.cu: OK
+2026-11-28T09:24:48Z
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+f6f99a6afe0027c3d5af1d0104cabec3bcd588a91c729e80eab8c27a95e290e3  /home/jchen/g5k/cccl_headers/cudax/include/cuda/experimental/stf.cuh
+d1a9129be95bba20bce5b8cb72f2ad2977b27d8d082c11917d194dd368434a4d  /home/jchen/g5k/cccl_headers/cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh
+-- The CXX compiler identification is GNU 14.2.0
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/include (found version "12.9.86")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (5.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/jchen/g5k/e4_probe_20261128_042155a6d3af/short_run/prepared_build
+[1/4] Building CUDA object CMakeFiles/gcn_phase_probe.dir/home/jchen/g5k/e4_probe_20261128_042155a6d3af/src_stream/planned_gcn_stf.cu.o
+/home/jchen/g5k/e4_probe_20261128_042155a6d3af/src_stream/planned_gcn_stf.cu(341): warning #177-D: function "<unnamed>::nvml_session::uuid" was declared but never referenced
+    const std::string& uuid(int device) const { return uuid_.at(device); }
+                       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[2/4] Linking CUDA executable gcn_phase_probe
+[3/4] Building CUDA object CMakeFiles/qr_phase_probe.dir/home/jchen/g5k/e4_probe_20261128_042155a6d3af/src/planned_cholesky.cu.o
+/home/jchen/g5k/e4_probe_20261128_042155a6d3af/src/planned_cholesky.cu(83): warning #177-D: function "<unnamed>::timestamp_ns" was declared but never referenced
+  std::uint64_t timestamp_ns()
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/jchen/g5k/e4_probe_20261128_042155a6d3af/src/planned_cholesky.cu(659): warning #177-D: function "<unnamed>::tiled_matrix::matrix_size" was declared but never referenced
+    int matrix_size() const noexcept
+        ^
+
+/home/jchen/g5k/e4_probe_20261128_042155a6d3af/src/planned_cholesky.cu(675): warning #177-D: function "<unnamed>::tiled_matrix::full" was declared but never referenced
+    bool full() const noexcept
+         ^
+
+[4/4] Linking CUDA executable qr_phase_probe
+bbd4a21022af5d1afbb45a46381d74182e6f32ee3c035454faaa82c41a4ca5a1  qr_phase_probe
+cf0fb4c8e1107d16512c2420a17ae4793da5ea7b584d63ad0bd926cb62bdb237  gcn_phase_probe
+{
+  "cases": {
+    "qr": [
+      {
+        "name": "heft_k4_uniform_1410",
+        "source": "qr_campaign_20261029/plans_a100_heft_sweep_fit/heft_k4_uniform_1410.csv",
+        "sha256": "09ac17cc0842ddc560b8d1881d8e806fce24ba9e84c951cdf99d784d30b2d198",
+        "evidence": "paper_data/qr_sweep_a100_2242983/plans.csv"
+      },
+      {
+        "name": "heft_k4_uniform_1260",
+        "source": "qr_campaign_20261029/plans_a100_heft_sweep_fit/heft_k4_uniform_1260.csv",
+        "sha256": "66a7b3ea663eb921d7dd0ed81d83298a9c698f706b2b190b59d7e0cdf8e8dfda",
+        "evidence": "paper_data/qr_sweep_a100_2242983/plans.csv"
+      }
+    ],
+    "gcn": [
+      {
+        "name": "default_k4",
+        "source": "planned_gcn_stf/a100_sweep_20261101/plans/default_k4.csv",
+        "sha256": "87bf0179b5e22d5786bcff583bc3baf747a93039a7a61602a9345fda7e67d507",
+        "evidence": "planned_gcn_stf/a100_sweep_20261101/frozen_predictions.json"
+      },
+      {
+        "name": "heft_k4_uniform_1140",
+        "source": "planned_gcn_stf/a100_sweep_20261101/plans/heft_k4_uniform_1140.csv",
+        "sha256": "248d65bf8bb45486fd6a20101851da5e2fda6dacd12a86575a41456ea7a78517",
+        "evidence": "planned_gcn_stf/a100_sweep_20261101/frozen_predictions.json"
+      }
+    ]
+  },
+  "verification_per_backend": 4,
+  "timing_per_backend": 8,
+  "phase_log_order": [
+    [
+      false,
+      true
+    ],
+    [
+      true,
+      false
+    ]
+  ],
+  "status": "DIAGNOSTIC_PROBE"
+}
+	linux-vdso.so.1 (0x00007fed025a6000)
+	libcuda.so.1 => not found
+	libcublas.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcublas.so.12 (0x00007fecfbc00000)
+	libcudart.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcudart.so.12 (0x00007fecfb600000)
+	libnvidia-ml.so.1 => not found
+	libcusolver.so.11 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcusolver.so.11 (0x00007fece9200000)
+	libcublasLt.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcublasLt.so.12 (0x00007fecb6c00000)
+	libcusparse.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcusparse.so.12 (0x00007fec99800000)
+	libnvJitLink.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libnvJitLink.so.12 (0x00007fec93b77000)
+	libstdc++.so.6 => /gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib/libstdc++.so.6 (0x00007fec93919000)
+	libm.so.6 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libm.so.6 (0x00007fed02492000)
+	libgcc_s.so.1 => /gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib/libgcc_s.so.1 (0x00007fed0246d000)
+	libc.so.6 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libc.so.6 (0x00007fecfba12000)
+	librt.so.1 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/librt.so.1 (0x00007fed02468000)
+	libpthread.so.0 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libpthread.so.0 (0x00007fed02461000)
+	libdl.so.2 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libdl.so.2 (0x00007fed0245c000)
+	/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007fed025a8000)
+	linux-vdso.so.1 (0x00007f05f2fde000)
+	libcuda.so.1 => not found
+	libcublas.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcublas.so.12 (0x00007f05ec600000)
+	libcudart.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcudart.so.12 (0x00007f05ec000000)
+	libnvidia-ml.so.1 => not found
+	libcusparse.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcusparse.so.12 (0x00007f05cec00000)
+	libcublasLt.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcublasLt.so.12 (0x00007f059c600000)
+	libnvJitLink.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libnvJitLink.so.12 (0x00007f0596977000)
+	libstdc++.so.6 => /gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib/libstdc++.so.6 (0x00007f0596719000)
+	libm.so.6 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libm.so.6 (0x00007f05f2eca000)
+	libgcc_s.so.1 => /gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib/libgcc_s.so.1 (0x00007f05f2ea5000)
+	libc.so.6 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libc.so.6 (0x00007f05ec412000)
+	librt.so.1 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/librt.so.1 (0x00007f05f2ea0000)
+	libpthread.so.0 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libpthread.so.0 (0x00007f05f2e9b000)
+	libdl.so.2 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libdl.so.2 (0x00007f05f2e94000)
+	/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f05f2fe0000)

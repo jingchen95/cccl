@@ -1,0 +1,4 @@
+record_kind,operator_type,configuration,requested_clock_mhz,observed_clock_mean_mhz,observed_clock_min_mhz,observed_clock_max_mhz,cuda_device,gpu_uuid,pci_bus_id,gpu_name,sample_or_batch,operations,latency_ms,total_energy_mj,per_operation_energy_mj,measurement_method
+latency,TRANSFORMER_SOFTMAX,CUDA_softmax:FP32:rows=65536;columns=1024,2430,,,,0,GPU-c8bab08a-ae4e-8527-b579-a954c73e7913,0000:89:00.0,NVIDIA RTX PRO 6000 Blackwell Server Edition,0,1,0.37184000015258789,,,CUDA_EVENT
+latency,TRANSFORMER_SOFTMAX,CUDA_softmax:FP32:rows=65536;columns=1024,2430,,,,0,GPU-c8bab08a-ae4e-8527-b579-a954c73e7913,0000:89:00.0,NVIDIA RTX PRO 6000 Blackwell Server Edition,1,1,0.37190398573875427,,,CUDA_EVENT
+energy,TRANSFORMER_SOFTMAX,CUDA_softmax:FP32:rows=65536;columns=1024,2430,565.20000000000005,180,1785,0,GPU-c8bab08a-ae4e-8527-b579-a954c73e7913,0000:89:00.0,NVIDIA RTX PRO 6000 Blackwell Server Edition,0,135,0.37094494854962384,0,0,NVML_TOTAL_ENERGY_BATCH

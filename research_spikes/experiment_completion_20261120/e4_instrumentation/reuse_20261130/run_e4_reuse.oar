@@ -1,0 +1,13 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+#OAR -n e4-reuse-cost
+#OAR -q default
+#OAR -p cluster='chuc' AND network_address <> 'chuc-6.lille.grid5000.fr'
+#OAR -l host=1,walltime=1:00:00
+#OAR -O /home/jchen/g5k/e4_reuse_20261130/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/e4_reuse_20261130/OAR_%jobid%.err
+set -euo pipefail
+cd /home/jchen/g5k/e4_reuse_20261130
+printf '%s  %s\n' 'd4114b273134728373264ed22a72bf9d243fe293974dc9465c8d57afe1cf8df7' run_probe.py | sha256sum -c -
+module load cuda-toolkit/12.9.1
+exec python3 -B run_probe.py data prepared_build "results_${OAR_JOB_ID:?}" --execute --reuse

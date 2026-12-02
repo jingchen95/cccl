@@ -1,0 +1,20 @@
+{
+  "status": "REVALIDATED_TINY_EVIDENCE_ONLY",
+  "remote": "/home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6",
+  "source_sha256": {
+    "validate_evidence_rounded.py": "b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5",
+    "revalidate_frontend.py": "75daf5f7488ae24393cacfe00f35019de05621fe83d8d83e99800e06cdf94483"
+  },
+  "gpu_executed": false,
+  "original_failed_receipts_unchanged": true,
+  "runs": {
+    "static": {
+      "evidence": "VALID_RUN_EVIDENCE",
+      "numeric": "PASS"
+    },
+    "dynamic": {
+      "evidence": "VALID_RUN_EVIDENCE",
+      "numeric": "PASS"
+    }
+  }
+}

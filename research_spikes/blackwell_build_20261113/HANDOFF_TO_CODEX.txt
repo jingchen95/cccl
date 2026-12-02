@@ -1,0 +1,152 @@
+Blackwell Cholesky private sm_120 build and deployment preparation: handoff to Codex
+Date: 2026-11-13. Task: research_spikes/CLAUDE_BLACKWELL_BUILD_TASK_20261113.txt.
+
+STATUS: COMPILED_ONLY_NOT_GPU_VALIDATED. The Nancy front-end CPU checks pass. The production script exists but was NOT
+submitted.
+
+What was not done in this block:
+  - No GPU application run, GPU query, oarsub or queue change.
+  - Nothing was written outside research_spikes/blackwell_build_20261113/ and two new private Nancy directories.
+  - Unchanged: the shared sources, blackwell_cholesky_20261112_v2_fixed_cpu/, CRITERIA, the master table, the paper,
+    the simulator, 2248621, SM 2248556, H100 4259873 and their deployed paths.
+
+1. Source snapshot (tools/make_snapshot.py)
+  Directory: snapshot/, 2685 files.
+  SNAPSHOT_FILES.json (sha dbf07dce...) lists the sha256 of every file.
+  Identity: sha256 of the file map, 220cac43d0bbf55bdf871308ebfaa47311309b786d4b694e253a3b28bd8a9aef.
+
+  Contents (the local working-tree bytes):
+    src/planned_cholesky.cu                1984182719a93cde803f858841f8d1d924e29d855eb60c5c999a5f11d0fa552a
+    local_include/  (headers of cudastf_region_planner/test, including nvml_clock_controller.cuh 31906bc2...)
+    cccl/{cudax/include, libcudacxx/include, cub/cub, thrust/thrust}  (including planned_graph_ctx.cuh e8021ad2...)
+    build_sm120.sh                         781b155c...
+
+  Uncommitted changes: three origins differ from git HEAD 445a52eb. provenance/SOURCE_PROVENANCE.json records each HEAD
+  blob, the actual bytes and the working-tree diff (provenance/diffs/):
+    planned_cholesky.cu   1231 changed lines
+    planned_graph_ctx.cuh  698 changed lines
+    nvml_clock_controller.cuh  199 changed lines
+  These are the accumulated local executor state; nothing was edited for this build. A clean tree was not required.
+
+  Interface checked against the source by reading only, not by running:
+    - --transport staged -> transport=STAGED_D2H_H2D.
+    - --publish none|plan|auto, --inline-capture, --switch-mode drain, --skip-graph-dot, --verify.
+    - peer_copies.csv (region_id,region_gpu,src_device,dst_device,bytes), region_handles.csv, region_edges.csv,
+      task_regions.csv, logical_tasks.csv.
+    - region_runs.csv with the replay column; raw_runs.csv.
+    - verification_<i>.txt with backward_error / threshold / positions / diagonal_ok / skipped_tasks / status.
+    - Every summary.txt key in campaign.SUMMARY_IDENTITY, plus warmup/measured_iterations; qr_buffers=n/a for cholesky.
+  The run parameters are unchanged; the fixed_cpu runner passes them.
+  The source of the L40S 281794 binary is not hash-recorded anywhere I found, so byte equivalence of this source with that
+  binary is NOT established. Only the formats are matched by code reading.
+
+2. sm_120 build: actual result
+  Build root: nancy:/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb. It is new, private, and made a+rX in step 3
+  for the root-run runner.
+  Module: cuda-toolkit/12.9.1. nvcc /gnu/store/ly9vzyrk...-cuda-toolkit-12.9.1/bin/nvcc, V12.9.86.
+  Host compiler, as nvcc actually runs it under its dry-run PATH:
+    /gnu/store/hifwy45g...-gcc-13.3.0/bin/{gcc,g++}, GCC 13.3.0 (sha recorded).
+  Command (build_sm120.sh, matching the cholesky_phase3b CMake Release target):
+    -std=c++20 -O3 -DNDEBUG --expt-relaxed-constexpr --extended-lambda
+    -gencode arch=compute_120,code=[sm_120,compute_120]
+    -I snapshot/{local_include, cccl/cudax/include, cccl/libcudacxx/include, cccl/cub, cccl/thrust}
+    -lcublas -lcusolver -lcuda -lnvidia-ml -pthread -ldl -lrt -rpath <toolkit lib64>
+  Result:
+    - Exit 0 with three unused-function warnings (#177-D) only. No compatibility patch; no semantic change.
+    - Binary: build-sm120/planned_cholesky, sha256 5378ab29ff8120373aa660195f41cb4b96f946f24f17dd6118d82c2a771f7cdc.
+    - ELF: two sm_120 cubins; PTX: sm_120.
+    - NEEDED: libcublas.so.12, libcusolver.so.11, libcuda.so.1, libnvidia-ml.so.1, plus the C++ runtime.
+    - RUNPATH: Guix cuda-toolkit lib64 : glibc-2.41 : gcc-13.3.0-lib. This is the same pattern as the Lille boundary build
+      that already ran.
+    - ldd without LD_LIBRARY_PATH: only libcuda.so.1 and libnvidia-ml.so.1 are missing; they come from the node driver,
+      and the runner adds the NVML path.
+  Included dependencies (nvcc -M), 1087 in total:
+    - 600 snapshot headers, each equal to SNAPSHOT_FILES.json;
+    - 487 toolkit/system headers, all under immutable /gnu/store (cuda-toolkit, gcc-13.3.0, glibc-2.41,
+      linux-libre-headers).
+  BUILD_MANIFEST: build/BUILD_MANIFEST.json, sha256 67db5d606d1c9863ee005c2078c7c92b5430151e0d714a92863a6a66cf032f26.
+    - It binds the binary, the source, the build script and SNAPSHOT_FILES.json.
+    - It binds all 13 build records: build_config (command), nvcc_version, dryrun, dependencies.d, compile/dependency logs,
+      hashes, build_evidence, cuobjdump ELF/PTX, readelf, ldd, exit code.
+    - It also binds the host-compiler resolution, every dependency hash, the architecture and the dynamic linkage.
+  Evidence files: build/receipt.json, build/returned/.
+  Defect in my own collector, recorded rather than hidden:
+    - frontend_build.py's in-build summary resolved gcc/g++ with the outer shell PATH and recorded Debian g++-14.2.
+    - A read-only follow-up (host_compiler_resolution.json, bound to the dryrun sha) resolves them with nvcc's dry-run PATH:
+      Guix GCC 13.3.0.
+    - The manifest uses that record and keeps the superseded value with the reason.
+    - Fix the collector before reusing frontend_build.py.
+
+3. Linux CPU tree, plans and entry
+  chain/:
+    - The 40 SNAPSHOT files of v2_fixed_cpu (4d6989c6, verified before copying).
+    - Exactly two changes, diffs in provenance/chain_diffs/:
+      a) tools/snapshot.py:
+         - verify takes --build-manifest FILE --build-manifest-sha SHA.
+         - build_problems() requires kind/status COMPILED_ONLY_NOT_GPU_VALIDATED, binary_sha256 equal to the executor,
+           and an sm_120 ELF.
+         - It re-hashes in place every build-root file (source, script, SNAPSHOT_FILES, command and records), every
+           snapshot header dependency, and every toolkit/system header.
+         - check() repeats this for calibrate / gen_controls / freeze / analyze. A real snapshot without a build binding
+           is refused.
+         - The old binary-only key=value manifest is no longer accepted.
+      b) scripts/run_chain_blackwell.sh: passes BUILD_MANIFEST_SHA (one line and its comment).
+    - chain/SNAPSHOT.sha256 was regenerated (3753a1cc...). Plans, cost hashes, protocol, grid, M, reference, families and
+      roles are unchanged.
+  cpu_tree/:
+    - The minimal BW_CPU_TREE, 176 files: the region_scheduler_sim/*.py modules, every COST_INPUT_GLOBS file and the input.
+    - It reproduces every generation record's simulator/cost/input hashes and platform fingerprint, locally and on Nancy.
+  deploy/:
+    - check_deploy.py.
+    - DEPLOY_FILES.json: 221 files, content id f2201ac72d7e.
+    - run_granite_production.oar.
+  Nancy deployment: nancy:/home/jchen/g5k/blackwell_chain_20261113_f2201ac72d7e (new private directory, a+rX).
+  Front-end CPU checks (deploy/frontend_check/, receipt FRONTEND_CPU_CHECKS_PASS):
+    - archive sha; all 221 deployed files re-hashed;
+    - bash -n on both chain scripts and the OAR script;
+    - Python syntax of 45 files;
+    - --help of every tool CLI on Python 3.13.5;
+    - budget.py, identical to plans/budget.txt;
+    - snapshot.py verify against the real binary (hashed, never executed), BUILD_MANIFEST and the deployed CPU tree:
+      "VERIFIED at chain entry", synthetic=false;
+    - no bytecode left.
+  CPU tests: tests/test_build_binding.py, 3 targeted tests, all OK (tests/cpu_tests.log).
+    - A bound synthetic build is accepted at entry and re-checked later; a header changed after entry is caught.
+    - Refused: wrong manifest sha, another binary, a missing toolkit header, a failed-status manifest, a changed source,
+      no manifest.
+    - The real manifest is self-consistent with the returned files.
+    - The fixed_cpu 47+16 suite was not rerun, as instructed.
+    - Interface consequence: the fixed_cpu tests that wrote a key=value BUILD_MANIFEST do not apply to this private gate.
+
+4. Production script: deploy/run_granite_production.oar (0755, NOT submitted)
+  OAR: -q production, cluster='granite', host=1, walltime=7:00:00, output to <deployment>/results/.
+  Steps:
+    1. require OAR_JOB_ID and sudo-g5k;
+    2. module load cuda-toolkit/12.9.1;
+    3. check_deploy.py;
+    4. export PLANNED_CHOLESKY_BINARY, BINARY_SHA, BUILD_MANIFEST and BUILD_MANIFEST_SHA (full SHAs), BW_CPU_TREE;
+    5. run run_chain_blackwell.sh <deployment>/results/chain_$OAR_JOB_ID.
+  Protocol fixed and unchanged: HEFT k2 f_max reference, staged, 4096 x 16, the ten-point grid, M=0, five blocks,
+  same-cut controls.
+  The walltime is a choice: about 2.3x the upper predicted replay time. It is not a runtime prediction; adjust it to the
+  queue policy before submitting.
+
+5. Node gates still open (only inside a future allocation; none is claimed passed)
+  - The binary actually loads on granite: driver libcuda/libnvidia-ml, and the Guix RUNPATH from a root (sudo-g5k)
+    process. Root squash on /home NFS is why the deployment and build root were made a+rX; confirm in the job.
+  - The /gnu/store toolkit/system headers re-hash on the node, so they must be visible there. The front end passed; a node
+    without /gnu/store would STOP the entry snapshot rather than skip it.
+  - Node record, actual memory.total admission, reference and staged verification (gamma_(N+1) bound),
+    calibration/materialization coverage, copy-source MATCH, freeze, five blocks and analysis: all in-job, as already
+    declared.
+  - Node python3 and nvidia-smi fields: the front end is Python 3.13.5; the node is unchecked.
+
+6. Process / replay budget (chain/plans/budget.txt, reproduced on Nancy; replay-time indication, not walltime)
+  lower:  37 processes, 89 replays, ~3527 s (~0.98 h) predicted replay time
+  upper: 133 processes, 302 replays, ~11029 s (~3.06 h)
+  Not included: process start, the 16x16x4096 FP64 set-up and verification, input restoration, clock resets, node record
+  and CPU steps.
+
+H100 4259873: Waiting at the 12:52 CET poll. The watcher continues, query/fetch only.
+
+Writing in this block is stopped.

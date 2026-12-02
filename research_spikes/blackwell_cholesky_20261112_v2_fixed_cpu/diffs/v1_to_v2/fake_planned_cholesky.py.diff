@@ -1,0 +1,52 @@
+--- ../blackwell_cholesky_20261112_cpu/tests/fake_planned_cholesky.py	2026-11-12 17:15:22
++++ tests/fake_planned_cholesky.py	2026-11-12 21:27:56
+@@ -2,7 +2,8 @@
+ # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ """SYNTHETIC stand-in for planned_cholesky, CPU self-tests only: writes the files the private tools read, derived from the
+ shared simulator (times = model prediction x FAKE_TIME_FACTOR with a small deterministic per-plan offset; copies = the model's
+-copy log; region edges = data edges only). Nothing it writes is a measurement. Fault injection (regex on the plan name):
++copy log; region edges = data edges only), in planned_cholesky's file formats (verification_<i>.txt fields, region_runs.csv of
++the measured iterations only, region_handles.csv). Nothing it writes is a measurement. Fault injection (regex on the plan name):
+ FAKE_FAIL, FAKE_NAN, FAKE_NO_PEER_COPIES, FAKE_COPY_MISMATCH; FAKE_SUMMARY_TRANSPORT overrides the summary's transport name."""
+ import argparse
+ import csv
+@@ -74,19 +75,32 @@
+             f.write("region_id,region_gpu,src_device,dst_device,bytes\n")
+             for rid, s, d, nb in copies:
+                 f.write(f"{rid},{d},{s},{d},{nb}\n")
++    # planned_cholesky's format; with --verify one VERIFY_COPYOUT task per lower-triangle tile joins a region (SYNTHETIC placement)
++    extra = []
++    if a.verify:
++        tiles = [(i, j) for i in range(campaign.NTILES) for j in range(i + 1)]
++        regions = sorted(region_of.values())
++        extra = [(len(dag.tasks) + n, f"VERIFY_COPYOUT_{i}_{j}", regions[n % len(regions)]) for n, (i, j) in enumerate(tiles)]
+     with open(out / "logical_tasks.csv", "w") as f:
+-        f.write("task_id,symbol\n" + "".join(f"{task.id},{task.label}\n" for task in dag.tasks))
++        f.write("task_id,symbol,predecessor_count,successor_count\n" + "".join(f"{task.id},{task.label},0,0\n" for task in dag.tasks)
++                + "".join(f"{t},{s_},1,0\n" for t, s_, _ in extra))
+     with open(out / "task_regions.csv", "w") as f:
+-        f.write("region_id,task_id\n" + "".join(f"{region_of[task.id]},{task.id}\n" for task in dag.tasks))
+-    with open(out / "region_runs.csv", "w") as f:
+-        f.write("iteration,region_id,execution_ms\n")
+-        for i in range(warm + reps):
++        f.write("task_id,region_id\n" + "".join(f"{task.id},{region_of[task.id]}\n" for task in dag.tasks) + "".join(f"{t},{r}\n" for t, _, r in extra))
++    with open(out / "region_runs.csv", "w") as f:  # planned_cholesky's format: measured iterations only, one row per region and replay
++        f.write("iteration,replay,region_id,gpu,execution_ms,peer_copy_ms,end_ms\n")
++        for i in range(warm, warm + reps):
+             for r in plan.regions:
+                 ms = sum(p.curve(dag.by_id[tid].kind).time_ms(r.mhz or p.f_max) for tid in r.tasks) * factor
+-                f.write(f"{i},{r.id},{ms:.6f}\n")
++                f.write(f"{i},0,{r.id},{r.gpu},{ms:.6f},0,{ms:.6f}\n")
++    with open(out / "region_handles.csv", "w") as f:
++        f.write("region_id,gpu,graph,executable,resource_owner,target_core_clock_mhz,deferred_peer_copies,deferred_peer_copy_bytes\n")
++        for r in plan.regions:
++            f.write(f"{r.id},{r.gpu},0,0,0,{r.mhz},0,0\n")
+     if a.verify:
+         for i in range(warm + reps):
+-            (out / f"verification_{i}.txt").write_text("sampled_scaled_residual=1e-19\nbackward_error=1.0e-15\nthreshold=7.0e-12\n")
++            (out / f"verification_{i}.txt").write_text("sampled_scaled_residual=1.1485237369176279e-19\nbackward_error=1.0957864151021984e-15\n"
++                                                       "threshold=7.2760686365388296e-12\npositions=1056\ndiagonal_ok=true\nworst_row=49151\n"
++                                                       "worst_column=16383\nworst_tile=11,3\nskipped_tasks=0\nstatus=PASS\n")
+     transport = os.environ.get("FAKE_SUMMARY_TRANSPORT", TRANSPORTS[a.transport])
+     s = {"status": "PASS", "verification_failures": "0", "skipped_tasks": "", "mode": "verification" if a.verify else "measurement",
+          "factorization": a.factorization, "tile_size": a.tile_size, "ntiles": a.ntiles, "transport": transport, "transport_pairs": "none",

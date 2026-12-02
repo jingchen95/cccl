@@ -1,0 +1,57 @@
+Boundary timing integration, 2026-11-13
+
+Original timing/, model_v2/, capture and raw evidence are read-only dependencies.
+This directory adds glue only. No GPU, network, upload, job or actual freeze was used during implementation.
+
+1. Actual draft -> checked preview -> explicit freeze
+
+compose_freeze.py --request FILE --request-sha256 SHA --output NEW [--freeze]
+
+Request JSON:
+  schema_version: 1
+  kind: boundary_timing_freeze_request
+  model_draft: {path, sha256}       # model_v2/model_draft.json
+  model_request: {path, sha256}     # original boundary_model_v2_request
+  tiny_gates: {path, sha256}        # JSON {"8": existing_tiny_gate, "16": ..., "32": ...}
+  validator: {path, sha256}         # accepted rounded validator b79688f6...
+  timing_budget_seconds: positive integer
+
+There is no synthetic actual-freeze mode. The default checked_preview.json remains DRAFT_NOT_FROZEN.
+The --freeze switch produces frozen_predictions.json only after actual Inputs validation, bound raw/source identity
+checks, exact per-plan prediction/CSV/config recheck, existing campaign controls/roles/orders/runtime checks and the
+real tiny reference gate for all three K. All picks, aliases and block orders remain the draft's; only null reasons
+and absolute references are normalised. No fitting, new search, new plan or safety margin is introduced.
+Both outputs have an external SHA sidecar; a changed input needs a new output directory.
+
+Actual full costs and three-K tiny gates have not returned yet, so no real output exists from this module.
+The actual-data composition path is implemented but not hardware-data verified by the four focused checks.
+
+2. Timing wrapper
+
+run_timing.py --freeze FILE --freeze-sha256 SHA --node-receipt FILE --node-receipt-sha256 SHA
+  --nvidia-smi FILE --nvidia-smi-sha256 SHA --output NEW --budget-seconds N
+  [--process-timeout-seconds 600] [--execute]
+
+Default preview. The original delivered runner is used through its api injection. The freeze binds the exact
+validator and timing implementation. Each process contract additionally binds the rounded validator and glue source;
+the original collector checks these additional artifacts. No original runner or validator file is changed.
+The whole budget plus existing process cleanup grace must fit a FRESH actual node receipt at preflight. Each process
+timeout is also clipped to the then-current actual receipt; no lease is extended. The CLI cannot exceed the resource
+ceiling declared in the freeze. Runtime receipt freshness/live-allocation checks remain the original process checks.
+An offline freeze does not require a still-live capture node receipt.
+
+3. Analysis wrapper
+
+analyze_timing.py --freeze FILE --freeze-sha256 SHA --timing DIR --output NEW
+
+Reuses original integrity/paired-statistics implementation with the same rounded validator. Contract metadata must
+show that validator bound at execution. If dynamic_pick is null but dynamic_diagnostic exists, the wrapper adds the
+otherwise missing diagnostic-vs-same-cut-mean comparison, explicitly exploratory/secondary. It never makes the
+diagnostic a feasible pick, removes late/negative results or changes primary comparisons.
+
+4. Evidence boundary
+
+Four synthetic CPU tests passed. The contract/TTL check uses the real process helpers and actual rounded module;
+the diagnostic comparison uses the real paired_stats helper. No stand-in is represented as actual runtime evidence.
+Original Claude's six tests were not rerun. Actual capture, data acceptance, genuine freeze, a fresh timing allocation
+and all five completed blocks remain required. No new scientific or author-permission gate is imposed here.

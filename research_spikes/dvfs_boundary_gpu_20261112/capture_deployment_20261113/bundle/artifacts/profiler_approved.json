@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "profiler_approved_runtime",
+  "status": "APPROVED_COMPILE_IDENTITY_NOT_GPU_VALIDATED",
+  "source_sha256": "67c0f5be405eff0b74bd3cbd01f61e76fc7542d7cffd7bcb2dedbcbdc9c4a3ae",
+  "binary_sha256": "a2341136c25f0bce3ab2a3dd01847bd031e779213279297aa0f6f46cfbe1da60",
+  "build_receipt_sha256": "0fd9240552adc7f6e101bd51b041b35d14effe2094eb57a6c03c4cc6fc63335c",
+  "dependency_manifest_sha256": "ac5495bc97f3fb41a3b50c481ffb42dec4e73eb505caafc1867d5114e5053485",
+  "dependency_count": 382
+}

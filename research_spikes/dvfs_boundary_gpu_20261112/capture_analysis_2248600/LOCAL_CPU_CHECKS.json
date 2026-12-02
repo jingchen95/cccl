@@ -1,0 +1,156 @@
+{
+  "status": "ACTUAL_RAW_COMPONENT_AND_NUMERIC_CHECKS_PASS_FULL_IDENTITY_REVALIDATION_PENDING",
+  "formal_result": false,
+  "gpu_executed": false,
+  "reason_full_validator_pending": "Original Lille absolute file paths and ELF must be read on frontend; no relocation or hash bypass performed",
+  "tests": 4,
+  "results": {
+    "static": {
+      "raw_component_checks": {
+        "raw": true,
+        "switches": true,
+        "memory": {
+          "0": {
+            "gpu": "0",
+            "uuid": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6",
+            "pci_bus": "0000:06:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          },
+          "1": {
+            "gpu": "1",
+            "uuid": "GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6",
+            "pci_bus": "0000:46:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          },
+          "2": {
+            "gpu": "2",
+            "uuid": "GPU-b4a24c79-9706-c54e-90e9-6de330e89874",
+            "pci_bus": "0000:85:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          },
+          "3": {
+            "gpu": "3",
+            "uuid": "GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+            "pci_bus": "0000:C7:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          }
+        },
+        "trace": {
+          "trace": true,
+          "spans": 912,
+          "origins": 12,
+          "alignment_scope": "per-GPU event domain plus host origin bracket; no cross-GPU exact alignment"
+        },
+        "clocks": {
+          "sampling": false,
+          "clock_attainment_proven": false
+        },
+        "verification": {
+          "verification": true,
+          "reproducibility": "recorded moments and fixed-index FP32 samples equal",
+          "independent_full_size_accuracy_proven": false,
+          "records": 36,
+          "samples": 2304
+        }
+      },
+      "numeric_status": "PASS",
+      "full_outputs": 36,
+      "maximum_error_over_reference_rms": 1.2370309484356326e-06,
+      "numeric_report_equals_original_linux_report": false
+    },
+    "dynamic": {
+      "raw_component_checks": {
+        "raw": true,
+        "switches": true,
+        "memory": {
+          "0": {
+            "gpu": "0",
+            "uuid": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6",
+            "pci_bus": "0000:06:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          },
+          "1": {
+            "gpu": "1",
+            "uuid": "GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6",
+            "pci_bus": "0000:46:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          },
+          "2": {
+            "gpu": "2",
+            "uuid": "GPU-b4a24c79-9706-c54e-90e9-6de330e89874",
+            "pci_bus": "0000:85:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          },
+          "3": {
+            "gpu": "3",
+            "uuid": "GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+            "pci_bus": "0000:C7:00.0",
+            "total_bytes": "42404806656",
+            "free_before_bytes": "41958047744",
+            "known_data_bytes": "10756",
+            "queried_workspace_bytes": "88",
+            "slots": "2",
+            "free_after_bytes": "41945464832"
+          }
+        },
+        "trace": {
+          "trace": true,
+          "spans": 912,
+          "origins": 12,
+          "alignment_scope": "per-GPU event domain plus host origin bracket; no cross-GPU exact alignment"
+        },
+        "clocks": {
+          "sampling": false,
+          "clock_attainment_proven": false
+        },
+        "verification": {
+          "verification": true,
+          "reproducibility": "recorded moments and fixed-index FP32 samples equal",
+          "independent_full_size_accuracy_proven": false,
+          "records": 36,
+          "samples": 2304
+        }
+      },
+      "numeric_status": "PASS",
+      "full_outputs": 36,
+      "maximum_error_over_reference_rms": 1.2370309484356326e-06
+    }
+  },
+  "reference_sha256": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+  "validator_sha256": "b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5"
+}

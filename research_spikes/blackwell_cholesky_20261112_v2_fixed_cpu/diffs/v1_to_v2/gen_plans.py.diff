@@ -1,0 +1,39 @@
+--- ../blackwell_cholesky_20261112_cpu/tools/gen_plans.py	2026-11-12 15:49:01
++++ tools/gen_plans.py	2026-11-12 20:59:54
+@@ -9,7 +9,9 @@
+ - the deadline reference is always HEFT k=2 at 2430 MHz for every family (the shared default is min(fastest, default));
+ - k in {1, 2} and budgets 5/10/15 % only; the minimum dwell is the platform's drain switch time (shared default);
+ - the output directory must not exist (the shared generator deletes old CSVs); generation_record.json records the cut,
+-  priority order, grid, dwell rule, search cost, plan hashes and the simulator/cost/input hashes before materialization.
++  priority order, grid, dwell rule, search cost, plan hashes and the CPU-tree identity (campaign.tree_identity: simulator,
++  every cost file platforms.blackwell reads, the input, the platform fingerprint) before materialization (v2 record; the
++  v1 record is referenced as `supersedes`, not rewritten).
+   usage: gen_plans.py --family heft|own|heft1 --out DIR
+ """
+ 
+@@ -127,6 +129,12 @@
+         if r.gpu in snapped:
+             r.mhz = snapped[r.gpu]
+     return q, exact, snapped
++
++
++def v1_record(family):
++    """The v1 (nominal) record of the same family, referenced, never rewritten: v2 binds more cost inputs."""
++    path = campaign.SPIKES / "blackwell_cholesky_20261112_cpu" / "plans" / f"plans_blackwell_{family}" / "generation_record.json"
++    return {"path": str(path.relative_to(campaign.SPIKES)), "sha256": campaign.sha(path)} if path.exists() else None
+ 
+ 
+ def digest(obj):
+@@ -240,9 +248,9 @@
+               "search_cost": {"simulate_calls": CALLS["simulate"], "simulate_seconds": round(CALLS["seconds"], 2),
+                               "wall_seconds": round(time.perf_counter() - started, 2)},
+               "plans_sha256": {f.name: campaign.sha(f) for f in sorted(args.out.glob("*.csv"))},
+-              "simulator_sha256": campaign.sim_source_hashes(), "cost_inputs_sha256": campaign.cost_input_hashes(),
+-              "input_sha256": campaign.input_hashes(), "generator_sha256": campaign.sha(__file__),
+-              "campaign_sha256": campaign.sha(campaign.__file__), "identity": campaign.identity()}
++              **campaign.tree_identity(p), "generator_sha256": campaign.sha(__file__),
++              "campaign_sha256": campaign.sha(campaign.__file__), "identity": campaign.identity(), "record_version": campaign.VERSION,
++              "supersedes": v1_record(args.family)}
+     campaign.dump(args.out / "generation_record.json", record)
+     distinct = sum(1 for m in manifest if m["file"])
+     print(f"{p.name} cholesky {campaign.INPUT} {args.family}: {len(cands)} candidates, {distinct} distinct plans -> {args.out} "

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "runner/freeze authored sources and CPU evidence only",
+  "files": [
+    {
+      "path": "costs.py",
+      "sha256": "1528f417d11c8c6b7444544a57e8bff1d035d82c396d3a29f2fd20577aa42e25"
+    },
+    {
+      "path": "draft.py",
+      "sha256": "c68895fd8c1aaa5d69273286f18617942b444cafb886d39f3876ed4c0479c89b"
+    },
+    {
+      "path": "test_contract.py",
+      "sha256": "fa45ba1118428df409f03f0bd9990fa57ec60c3b9aea946af9231ef3c53a192b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "810cb3387d1f709aa2579fa139762b268e3f408a2d7818854ea5b8cb4734061d"
+    },
+    {
+      "path": "HANDOFF_TO_CODEX.md",
+      "sha256": "bc492590fc7cd842a31a8fcd562482544a4d3a9f54ae85bf582826f926479278"
+    },
+    {
+      "path": "targeted_tests.log",
+      "sha256": "ee45760de9d0cfb6af4c1350b6d46686b5b75f56dd3292727bd25ad4638069dd"
+    },
+    {
+      "path": "CPU_VALIDATION.json",
+      "sha256": "0708f7afe63f5d75433efbc3418aca3e2b3a76b3f81c66507334ff38d2ffd221"
+    }
+  ]
+}

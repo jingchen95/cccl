@@ -1,0 +1,5 @@
+input=dft_16x16_tile2048
+ntiles=16
+tile=2048
+platform=L40S
+tasks=816

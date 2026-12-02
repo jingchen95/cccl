@@ -1,0 +1,7 @@
+platform L40S: trsm factor 1.0, staging 0.0 GB/s, copies 14.3 GB/s
+L40S cholesky dft_16x16_tile4096: 14 candidates, 5 distinct plans -> ../cholesky_l40s_chain_20261102/plans_l40s_heft (default k4: 26084.6 ms, 12382.98 J; deadline reference 21252.7 ms)
+  default_k4                   k=4 slack=   - regions=800 T= 26084.6 E=12382.98 J sw=0
+  heft_k4_fmax                 k=4 slack=   - regions=806 T= 21252.7 E=10836.77 J sw=0
+  heft_k4_uniform_s5           k=4 slack= 5.0 regions=806 T= 22287.0 E=10152.10 J sw=0
+  heft_k4_dp_s5                k=4 slack= 5.0 regions=806 T= 21254.9 E=10831.33 J sw=5
+  heft_k4_uniform_s10          k=4 slack=10.0 regions=806 T= 23321.3 E=9478.53 J sw=0

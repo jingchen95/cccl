@@ -1,0 +1,16 @@
+	linux-vdso.so.1 (0x00007f195c5c8000)
+	libcublas.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcublas.so.12 (0x00007f1955c00000)
+	libcusolver.so.11 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcusolver.so.11 (0x00007f1943800000)
+	libcuda.so.1 => not found
+	libnvidia-ml.so.1 => not found
+	libstdc++.so.6 => /gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib/libstdc++.so.6 (0x00007f19435a2000)
+	libm.so.6 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libm.so.6 (0x00007f195c4b6000)
+	libgcc_s.so.1 => /gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib/libgcc_s.so.1 (0x00007f195c491000)
+	libc.so.6 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libc.so.6 (0x00007f1955a12000)
+	/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f195c5ca000)
+	libcublasLt.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcublasLt.so.12 (0x00007f1911000000)
+	librt.so.1 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/librt.so.1 (0x00007f195c48a000)
+	libpthread.so.0 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libpthread.so.0 (0x00007f195c485000)
+	libdl.so.2 => /gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libdl.so.2 (0x00007f195c480000)
+	libnvJitLink.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libnvJitLink.so.12 (0x00007f190b377000)
+	libcusparse.so.12 => /gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/libcusparse.so.12 (0x00007f18ee000000)

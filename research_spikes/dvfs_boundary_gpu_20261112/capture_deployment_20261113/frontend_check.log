@@ -1,0 +1,20 @@
+bundle.tar.gz: OK
+{
+  "status": "FRONTEND_IDENTITY_CHECKED_NOT_GPU_VALIDATED",
+  "snapshot_files": 1114,
+  "driver_binding": {
+    "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json",
+    "sha256": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089"
+  },
+  "profiler_binding": {
+    "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/profiler.json",
+    "sha256": "88b2ddf169b33a92b918ae867ebe2b6d5ecfa083132942243fbf1a35be23a6df"
+  },
+  "probe_binding": {
+    "path": "/home/jchen/g5k/boundary_node_probe_20261112_34e536046904/build/binding.json",
+    "sha256": "d5f7dc1bb5595492457994713efe9e6292257ecfbc73b73deb36059b0c08bb57"
+  },
+  "gpu_queries": false,
+  "applications_run": false
+}
+Prepared /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/capture_job.oar

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "auxiliary_reader_cpu_validation",
+  "status": "CPU_TESTS_PASSED_SYNTHETIC_ONLY",
+  "formal_result": false,
+  "gpu_used": false,
+  "synthetic_fixtures_only": true,
+  "command": "python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py' -v (cwd auxiliary/)",
+  "python": "3.9.6",
+  "tests_run": 30,
+  "tests_ok": 30,
+  "result_line": "OK",
+  "log_sha256": "c793d9e6499242829f72c092cb3e2387f62158ed1bb30702e682668e31c68a52",
+  "reader_sha256": "687cb2860985b3bb95c595d3e88d0f49b12a80e3c5ccbe2a5f26aebded2989b5",
+  "test_sources_sha256": {
+    "tests/fixtures.py": "f60215680d33a349193eda607f3753fa2046952f629fe86da1367d258657baed",
+    "tests/test_read_auxiliary.py": "a78d2bc0321b1c3dc7e02fc8a1a845bd0a89284cfb7986c8b1a44aeb49accb95"
+  },
+  "dependencies_read_only_sha256": {
+    "runner/evidence/validate_evidence.py": "f5245636cb10ac1150e9585a55b864b163005162a2f097a21da34c19fc4c50ff",
+    "executor/reference.py": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+    "executor/phase_boundary.cu": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+    "frontend_build_f17d07cdee27/runtime_bundle/approved_runtime.json": "470133cbf7a839b7a678b0716456881dd30710ca34eb777940d16c2010b5405f",
+    "runner/evidence/test_validate_evidence.py (fixture layout followed, not imported)": "e64bfbca14bf33698598668939c6163234c657e9b4359bfa9686388400eb711f"
+  }
+}

@@ -1,0 +1,1 @@
+c++ -std=c++17 -O2 -I/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/include 

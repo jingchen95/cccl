@@ -1,0 +1,30 @@
+--- submitted/validate_evidence.py
++++ analysis/validate_evidence_rounded.py
+@@ -244,6 +244,13 @@
+     return result
+ 
+ 
++def switch_timing_tolerance(begin, end, cost):
++    """Conservative consistency bound for three independently rounded fields."""
++    def quantum(value):
++        return 10.0 ** (math.floor(math.log10(abs(value))) - 5) if value else 0.0
++    return sum(quantum(value) for value in (begin, end, cost)) / 2 + 8 * math.ulp(max(1.0, begin, end, cost))
++
++
+ def switches_checked(rows, config, expected_switches, raw):
+     patterns = {gpu: [item for item in expected_switches if item[0] == gpu] for gpu in range(config["gpus"])}
+     collected = {(iteration, gpu): [] for iteration in raw for gpu in patterns}
+@@ -254,9 +261,10 @@
+         begin = number(row["start_ms"], "switch start", nonnegative=True)
+         end = number(row["end_ms"], "switch end", nonnegative=True)
+         cost = number(row["cost_ms"], "switch cost", positive=True)
+-        # Switch output uses default six significant digits. Bound round-off
+-        # relative to the host timestamp magnitude rather than forcing exact subtraction.
+-        tolerance = 5e-6 * max(1.0, begin, end, cost)
++        # Each field is printed independently with six significant digits.
++        # Bound the sum of their half-quanta, including decimal-to-binary parse
++        # round-off; a tolerance based on only the largest timestamp is smaller.
++        tolerance = switch_timing_tolerance(begin, end, cost)
+         require(end >= begin and abs((end - begin) - cost) <= tolerance, "switch timing/cost inconsistent")
+         require(end <= raw[iteration]["time_ms"] + tolerance, "switch after completion")
+         observed = integer(row["observed_mhz"], "switch observed clock", 1)

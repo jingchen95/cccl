@@ -1,0 +1,40 @@
+Request-service arithmetic correction, 2026-11-13
+Status: private CPU component correction only. No GPU/network/job/freeze/selection or candidate-result fitting.
+Only actual_mean_cost_20261113/ written. Parent reports waiting2248645 cancelled before launch.
+
+Delivered
+- model.py copied from the private interleaved actual_submission_fix_20261113/model.py.
+  Only read_auxiliary's request statistic changes: every measured(warmup is False) request_return_ms observation
+  matching the directional group's GPU/direction/shape(K included) is retained and arithmetic-averaged.
+  The matched record count must equal existing measured_count; foreign/missing run configuration or mismatched
+  count stops. The pre-existing one-observed-K-group restriction remains, so no silent multi-K pooling is added.
+  Metadata reports statistic/counts and the assumption transferring one observed K/pair group to other K/pairs.
+  Pull medians and median-lag diagnostics are unchanged; the entire Model scoring class is byte-identical.
+- prepare.py keeps the interleaved CSV generation and all selection/roles/controls/order/budget/sensitivity rules.
+  Only ASSUMPTIONS.request now says arithmetic means over ALL measured calls, including long calls.
+- request_mean.diff records the exact two-file changes.
+- verify_actual_arithmetic.py and CPU_ACTUAL_ARITHMETIC.json: one targeted arithmetic check on actual248 measured
+  calls, using the actual auxiliary export AND original switches.csv. No framework or synthetic GPU result.
+
+Actual check passed:
+  GPU    mean up/down ms     observed total per replay ms      16*mean(up)+15*mean(down)
+   0     18.913 /24.544      670.850 /670.667                 670.758735
+   1     18.477 /24.986      636.089 /704.763                 670.426165
+   2     19.600 /26.560      653.613 /770.386                 711.999730
+   3     18.159 /25.206      631.181 /706.095                 668.637790
+Each GPU has32measured up and30down calls across2replays. Weighted directional arithmetic means equal the observed
+mean per-replay aggregate EXACTLY in rational arithmetic; loaded model values match at1e-12ms. AST syntax passed.
+Original pull values and lag dictionaries compare equal, and scorer class bytes compare equal.
+
+Hashes:
+  model.py   181ccf8ffa116100beda9778f297be54a88b41f7421285eb3942bcf9b95f8cc9
+  prepare.py acaf7e82e42081cb3a891c72f4e45cf549b5168eec3e4d5a937e1dce5bc21165
+
+Integration
+Put these two files into ROOT/model_v2/ in a NEW immutable analysis tree, replacing the prior private interleaved
+copy there; leave original model_v2/, the previous interleaved tree, prior draft/freeze/raw untouched. Compose a fresh
+actual draft and freeze through existing glue. No new measurement is needed to correct this additive statistic.
+The resulting selection may change; no claim about gains follows from this check. Mean transfer to the new global
+submission order, other clock pairs and other K remains an explicit approximation to test in formal timing.
+
+Writing stopped.

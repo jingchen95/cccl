@@ -1,0 +1,14 @@
+== 1. integrity
+  5 blocks x 5 plans checked; problems 0
+== 2. medians over blocks
+  default_k4               n=5 T   25710.5 ms (cv 0.01%)  E  11795.9 J | frozen T   26090.4 (+1.48%)  E  12385.9 (+5.00%)
+  heft_k4_fmax             n=5 T   21573.4 ms (cv 0.04%)  E  10626.8 J | frozen T   22249.8 (+3.14%)  E  11156.9 (+4.99%)
+  own_k4_dp_s10            n=5 T   22836.2 ms (cv 0.09%)  E   9952.5 J | frozen T   23267.4 (+1.89%)  E   9979.5 (+0.27%)
+  own_k4_dp_s15            n=5 T   24002.5 ms (cv 0.03%)  E   9937.5 J | frozen T   24390.4 (+1.62%)  E   9750.6 (-1.88%)
+  own_k4_fmax              n=5 T   21686.3 ms (cv 0.08%)  E  10684.5 J | frozen T   22023.6 (+1.56%)  E  11084.5 (+3.74%)
+== 3-4. selected roles against the hardware deadline (reference heft_k4_fmax: 21573.4 ms, 10626.8 J)
+  selected_s5    own_k4_dp_s10            deadline   22652.1 | T   22836.2 (+5.85% vs ref) -> within 1% tolerance  | E   9952.5 = -6.3% vs heft_k4_fmax; -15.6% vs default_k4, -6.9% vs own_k4_fmax | predicted margin 0.41%
+  selected_s10   own_k4_dp_s15            deadline   23730.8 | T   24002.5 (+11.26% vs ref) -> LATE                 | E   9937.5 = -6.5% vs heft_k4_fmax; -15.8% vs default_k4, -7.0% vs own_k4_fmax | predicted margin 0.34%
+  selected_s15   own_k4_dp_s15            deadline   24809.5 | T   24002.5 (+11.26% vs ref) -> strict               | E   9937.5 = -6.5% vs heft_k4_fmax; -15.8% vs default_k4, -7.0% vs own_k4_fmax | predicted margin 4.68%
+== 5. frozen prediction error: time MAPE 1.93% (max 3.14%), energy MAPE 3.18% (max 5.00%)
+Reading: a late role is late; no energy regret is computed for it. Tolerance is reported, never used as feasibility.

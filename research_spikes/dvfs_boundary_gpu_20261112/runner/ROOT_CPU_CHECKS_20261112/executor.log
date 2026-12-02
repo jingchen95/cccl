@@ -1,0 +1,16 @@
+test_complete_fixture_accepts (test_reference.ReferenceTests) ... ok
+test_deep_chain_detects_missing_sparse_and_dense_steps (test_reference.ReferenceTests) ... ok
+test_dense_is_row_major_with_nonidentity_weights (test_reference.ReferenceTests) ... ok
+test_duplicate_record_rejected (test_reference.ReferenceTests) ... ok
+test_fabricated_moment_rejected (test_reference.ReferenceTests) ... ok
+test_long_chain_is_bounded_and_batch_distinct (test_reference.ReferenceTests) ... ok
+test_missing_record_rejected (test_reference.ReferenceTests) ... ok
+test_nan_rejected (test_reference.ReferenceTests) ... ok
+test_wrong_batch_rejected (test_reference.ReferenceTests) ... ok
+test_wrong_math_identity_rejected (test_reference.ReferenceTests) ... ok
+test_wrong_warmup_rejected (test_reference.ReferenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.130s
+
+OK

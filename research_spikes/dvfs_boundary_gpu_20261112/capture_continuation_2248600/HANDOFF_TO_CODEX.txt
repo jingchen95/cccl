@@ -1,0 +1,26 @@
+Minimal continuation implemented and stopped writing. CPU preparation only, no network/GPU/build/upload/job; original capture and evidence remain unchanged.
+
+Deployment:
+- In a NEW cloned boundary tree, substitute this run_capture.py as capture/run_capture.py.
+- Substitute capture_analysis_2248600/validate_evidence_rounded.py as runner/evidence/validate_evidence.py (must SHA-match existing prior revalidator sibling b79688f6...).
+- Retain ORIGINAL driver/profiler bindings and original --profiler-root paths. Profiler adapter requires actual source path equality, not just hash equality, for reused tiny runs. Do not rebase profiler binding/source to new clone merely because bytes are identical.
+- The existing private analysis revalidate_frontend.py + sibling rounded validator may remain at their original new analysis directory; pass its explicit path/SHA. It is called only as CPU Python, never launches an ELF.
+
+New required CLI refs (all path + corresponding -sha256):
+--prior-capture-status /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/capture_status.json
+--prior-revalidation /home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6/revalidation_2248600/REVALIDATION.json (use actual directory from root frontend run)
+--prefix-revalidator /home/jchen/g5k/boundary_capture_analysis_2248600_b79688f6/revalidate_frontend.py
+All previous runtime/probe/nvidia-smi/output/budget arguments stay unchanged. Root supplies exact actual filenames and hashes from frontend receipt, not guessed here.
+
+Execution order:
+1. Check all runtime and prior path/SHA bindings before node query or application; check prior prefix is exactly the four fixed2248600 steps and timestamp failure.
+2. Re-run CPU-only full K8 static/dynamic integrity, independent reference and policy equivalence with the same amended validator on this Python runtime. New numerical receipts go in output/reused_revalidation/; previously stored expected/original evidence refs must match.
+3. Re-run existing profiler adapter raw-run/CLI/source checks and both independent compare_dump calls for the two old tiny wrappers. Seed two profiler wrappers and K8 static/dynamic gates.
+4. Record four REUSED_TINY_REVALIDATED_CPU entries with raw file hashes under reused_steps. Their scope is algorithm accuracy, not reusable performance, topology, node or clock costs.
+5. Query a FRESH allocated node and run EXACT original_schedule()[4:] nine processes, with original configuration/UUID cleanup/time budget unchanged. New steps remain separate; never claim thirteen processes ran in the new job.
+
+Four focused synthetic wiring checks PASS: exact9/original configs+budget; altered prefix SHA refused; two profiler+K8 static/dynamic gates seeded through CPU revalidation; failing tiny numerical check stops seeding. They do not prove real9-stage execution.
+
+Budget:9 new processes,8 driver processes and24 driver replays; full profiler192 frequency/operator units including unlocked and576 measurement windows (pilot/warmup work extra). Timeout ceilings sum6120s, under7100s execution/7200s allocation examples; not a walltime promise. Output success remains CAPTURED_NOT_FROZEN.
+
+No generic resume logic, arbitrary skip-list, new search, new scientific rule, altered controller or extra GPU diagnostic was introduced.

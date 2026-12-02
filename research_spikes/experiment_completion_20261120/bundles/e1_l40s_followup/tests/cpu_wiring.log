@@ -1,0 +1,37 @@
+PASS 1 real 281794 with the declared set -> INCOMPLETE (logical picks untimed there)
+    INCOMPLETE: block 1 heft_k4_uniform_s10: 0 raw_runs files; block 1 heft_k4_uniform_s5: 0 raw_runs files; block 2 heft_k4_uniform_s10: 0 raw_runs files; block 2 heft_k4_uniform_s5: 0 raw_runs files; block 3 heft_k4_uniform_s10: 0 raw_runs files; block 3 heft_k4_uniform_s5: 0 raw_runs files; block 4 heft_k4_uniform_s10: 0 raw_runs files; block 4 heft_k4_uniform_s5: 0 raw_runs files; block 5 heft_k4_uniform_s10: 0 raw_runs files; block 5 heft_k4_uniform_s5: 0 raw_runs files
+PASS 2 real 281794 layout, F_cal roles only -> reproduces paper_data (5/10% late 0/5, 15% strict 6.487%)
+    reference heft_k4_fmax: T=21573.4 ms E=10626.8 J; reference prediction error F_cal +3.14%
+    F_cal_s5   own_k4_dp_s10        pred_rel=1.0457 meas_rel=1.0585 strict=False (0/5) margin=+0.81% saving=None regret=None err_c=+1.89% err_ref=+3.14% err_rel=-1.21%
+    F_cal_s10  own_k4_dp_s15        pred_rel=1.0962 meas_rel=1.1126 strict=False (0/5) margin=+1.14% saving=None regret=None err_c=+1.62% err_ref=+3.14% err_rel=-1.47%
+    F_cal_s15  own_k4_dp_s15        pred_rel=1.0962 meas_rel=1.1126 strict=True (5/5) margin=-3.25% saving=6.487012894133803 regret=0.0 err_c=+1.62% err_ref=+3.14% err_rel=-1.47%
+    pred_err L_raw heft_k4_fmax         edges=254 err_c=-1.49% err_ref=-1.49% err_rel=+0.00% errE_c=+1.98% errE_rel=+0.00%
+    pred_err L_cal heft_k4_fmax         edges=254 err_c=-1.47% err_ref=-1.47% err_rel=+0.00% errE_c=+2.00% errE_rel=+0.00%
+    pred_err F_raw heft_k4_fmax         edges=254 err_c=+3.12% err_ref=+3.12% err_rel=+0.00% errE_c=+4.97% errE_rel=+0.00%
+    pred_err F_cal heft_k4_fmax         edges=254 err_c=+3.14% err_ref=+3.14% err_rel=+0.00% errE_c=+4.99% errE_rel=+0.00%
+    pred_err L_raw own_k4_dp_s10        edges=  0 err_c=+1.87% err_ref=-1.49% err_rel=+3.40% errE_c=+0.25% errE_rel=-1.69%
+    pred_err L_cal own_k4_dp_s10        edges=  0 err_c=+1.89% err_ref=-1.47% err_rel=+3.41% errE_c=+0.27% errE_rel=-1.69%
+    pred_err F_raw own_k4_dp_s10        edges=  0 err_c=+1.87% err_ref=+3.12% err_rel=-1.21% errE_c=+0.25% errE_rel=-4.49%
+    pred_err F_cal own_k4_dp_s10        edges=  0 err_c=+1.89% err_ref=+3.14% err_rel=-1.21% errE_c=+0.27% errE_rel=-4.49%
+    pred_err L_raw own_k4_dp_s15        edges=  0 err_c=+1.60% err_ref=-1.49% err_rel=+3.13% errE_c=-1.90% errE_rel=-3.80%
+    pred_err L_cal own_k4_dp_s15        edges=  0 err_c=+1.62% err_ref=-1.47% err_rel=+3.13% errE_c=-1.88% errE_rel=-3.80%
+PASS 3 SYNTHETIC complete 5 blocks, frozen order -> analysed; late roles stay late, energy compared only where both strict; all 5 plans x 4 variants prediction errors reported
+    reference heft_k4_fmax: T=21503.0 ms E=10320.0 J; reference prediction error F_cal +3.47%, L_cal -1.15%
+    L_cal_s5   heft_k4_uniform_s5   pred_rel=1.0487 meas_rel=1.0465 strict=True (5/5) margin=-0.33% saving=-4.651162790697683 regret=4.651162790697683 err_c=-0.94% err_ref=-1.15% err_rel=+0.21%
+    L_cal_s10  heft_k4_uniform_s10  pred_rel=1.0973 meas_rel=1.0930 strict=True (5/5) margin=-0.64% saving=-9.302325581395344 regret=9.302325581395344 err_c=-0.75% err_ref=-1.15% err_rel=+0.40%
+    L_cal_s15  heft_k4_uniform_s10  pred_rel=1.0973 meas_rel=1.0930 strict=True (5/5) margin=-4.96% saving=-9.302325581395344 regret=9.302325581395344 err_c=-0.75% err_ref=-1.15% err_rel=+0.40%
+    F_cal_s5   own_k4_dp_s10        pred_rel=1.0457 meas_rel=1.0605 strict=False (0/5) margin=+1.00% saving=None regret=None err_c=+2.04% err_ref=+3.47% err_rel=-1.39%
+    F_cal_s10  own_k4_dp_s15        pred_rel=1.0962 meas_rel=1.1163 strict=False (0/5) margin=+1.48% saving=None regret=None err_c=+1.61% err_ref=+3.47% err_rel=-1.80%
+    F_cal_s15  own_k4_dp_s15        pred_rel=1.0962 meas_rel=1.1163 strict=True (5/5) margin=-2.93% saving=-11.627906976744185 regret=11.627906976744185 err_c=+1.61% err_ref=+3.47% err_rel=-1.80%
+    s=5: both strict=False L-F energy (% of ref) = None
+    s=10: both strict=False L-F energy (% of ref) = None
+    s=15: both strict=True L-F energy (% of ref) = -2.3255813953488373
+    pred_err L_raw heft_k4_fmax         edges=254 err_c=-1.16% err_ref=-1.16% err_rel=+0.00% errE_c=+5.01% errE_rel=+0.00%
+    pred_err L_cal heft_k4_fmax         edges=254 err_c=-1.15% err_ref=-1.15% err_rel=+0.00% errE_c=+5.03% errE_rel=+0.00%
+    pred_err F_raw heft_k4_fmax         edges=254 err_c=+3.46% err_ref=+3.46% err_rel=+0.00% errE_c=+8.09% errE_rel=+0.00%
+    pred_err F_cal heft_k4_fmax         edges=254 err_c=+3.47% err_ref=+3.47% err_rel=+0.00% errE_c=+8.11% errE_rel=+0.00%
+PASS 4 SYNTHETIC swapped order in block 1 -> INCOMPLETE
+    INCOMPLETE: block 1: actual order ['own_k4_dp_s15', 'heft_k4_uniform_s10', 'own_k4_dp_s10', 'heft_k4_uniform_s5', 'heft_k4_fmax'] != frozen ['heft_k4_uniform_s10', 'own_k4_dp_s15', 'own_k4_dp_s10', 'heft_k4_uniform_s5', 'heft_k4_fmax']
+PASS 5 SYNTHETIC block 5 missing -> INCOMPLETE
+    INCOMPLETE: block 5 heft_k4_fmax: 0 raw_runs files; block 5 heft_k4_uniform_s10: 0 raw_runs files; block 5 heft_k4_uniform_s5: 0 raw_runs files; block 5 own_k4_dp_s10: 0 raw_runs files; block 5 own_k4_dp_s15: 0 raw_runs files
+ALL PASS

@@ -1,0 +1,21 @@
+{
+  "status": "INTEGRATED_CPU_FIXES_NOT_GPU_READY",
+  "base": "/Users/chjing/Documents/cccl/research_spikes/blackwell_cholesky_20261112_v2_cpu",
+  "base_snapshot_sha256": "3e841a64ff19a5fb9ebc8b96ebfaf779dcfd192de73fd4cebbf18abcfc835e05",
+  "fixed": "/Users/chjing/Documents/cccl/research_spikes/blackwell_cholesky_20261112_v2_fixed_cpu",
+  "fixed_snapshot_sha256": "4d6989c6482c94c7398fe9acbff2254a37cf574051fa9e669910b92b5515ed81",
+  "source_patch_sha256": "9d3cd7ba3f7ac7bebefea79eb252baeb8caa389f92b00d67035bbfad0aeb177a",
+  "changed_tools": {
+    "tools/calibrate_chol.py": "5aa3db005fda0a4bb6898d923609f8d71db02698f2a8ce8857953194d75b6fb2",
+    "tools/freeze_chol.py": "e5b3047cc2ad7398b4435c8b6592e765ddb03dfcf899ff11a7f3a47d410db2ed"
+  },
+  "plans_changed": false,
+  "protocol_changed": false,
+  "source_v2_untouched": true,
+  "unlisted_copies_preserved_in_original": 25,
+  "full47_exit_code": 0,
+  "targeted16_exit_code": 0,
+  "elapsed_seconds": 125.008099833,
+  "validation": "PASS",
+  "base_snapshot_still_matches": true
+}

@@ -1,0 +1,8 @@
+{
+  "status": "CPU_AUDIT_PASSED",
+  "freeze_sha256": "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c",
+  "plans": 66,
+  "blocks": 5,
+  "replayed": "VALID_RUN_EVIDENCE",
+  "startup_parallelism": "PARALLEL_START_PROVEN"
+}

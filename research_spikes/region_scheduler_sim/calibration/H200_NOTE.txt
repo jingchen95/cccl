@@ -1,0 +1,1 @@
+# H200 factors from the single-GPU CUDASTF pipeline (sm_partition_energy pipe_2231453, unsplit rows at default=1785 and 1140 MHz); replace with calibrate_energy.py output once planned_gcn_stf replays exist on H200

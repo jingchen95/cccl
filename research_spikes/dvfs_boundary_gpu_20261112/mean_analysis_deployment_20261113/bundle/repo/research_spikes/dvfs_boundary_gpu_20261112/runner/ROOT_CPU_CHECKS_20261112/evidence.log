@@ -1,0 +1,38 @@
+test_argv_shape_and_duplicate_flags_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_binary_plan_or_source_changed_is_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_changed_plan_structure_and_unsupported_metadata_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_clock_mismatch_reported_without_fake_attainment_pass (test_validate_evidence.EvidenceTests) ... ok
+test_clock_missing_foreign_nonfinite_and_truncated_coverage_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_exit_missing_failure_or_not_launched_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_full_dump_cross_checks_gathered_samples (test_validate_evidence.EvidenceTests) ... ok
+test_memory_identity_workspace_and_reserve_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_pci_domain_formats_match_and_nvml_capacity_is_not_cuda_capacity (test_validate_evidence.EvidenceTests) ... ok
+test_raw_duplicate_missing_warmup_or_zero_measurement_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_raw_gpu_energy_sum_and_gpu_coverage_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_sampling_zero_measurement_cannot_pass (test_validate_evidence.EvidenceTests) ... ok
+test_sidecar_fail_mode_and_duplicate_field_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_static_plan_must_have_zero_switch_rows (test_validate_evidence.EvidenceTests) ... ok
+test_switch_identity_count_timing_and_order_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_timing_requires_tiny_node_and_frozen_clock_policy (test_validate_evidence.EvidenceTests) ... ok
+test_tiny_gate_wrong_k_and_reference_source_fail (test_validate_evidence.EvidenceTests) ... ok
+test_tiny_receipt_is_recomputed_not_trusted (test_validate_evidence.EvidenceTests) ... ok
+test_trace_equivalence_cannot_hide_frequency_change (test_validate_evidence.EvidenceTests) ... ok
+test_trace_equivalence_requires_same_outputs_and_tiny_gate (test_validate_evidence.EvidenceTests) ... ok
+test_trace_host_brackets_are_not_exact_alignment (test_validate_evidence.EvidenceTests) ... ok
+test_trace_missing_duplicate_foreign_and_overlap_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_trace_that_necessarily_violates_drain_is_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_two_gpu_event_domains_and_calls_are_independent (test_validate_evidence.EvidenceTests) ... ok
+test_valid_calibration_covers_trace_switches_and_clocks (test_validate_evidence.EvidenceTests) ... ok
+test_verification_zero_energy_allowed_and_outputs_reproducible (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_cleanup_or_postflight_failure_cannot_hide_behind_app_zero (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_contract_and_actual_referenced_files_are_reread (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_duplicate_json_keys_and_nonobjects_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_missing_completion_flags_fail_closed (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_missing_or_forged_contract_invocation_rejected (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_relative_references_use_original_contract_directory (test_validate_evidence.EvidenceTests) ... ok
+test_wrapper_synthetic_cannot_masquerade_as_real (test_validate_evidence.EvidenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.502s
+
+OK

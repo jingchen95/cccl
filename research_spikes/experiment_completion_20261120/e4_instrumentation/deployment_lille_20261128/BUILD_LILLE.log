@@ -1,0 +1,12 @@
+2026-11-28T09:22:58Z
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+f6f99a6afe0027c3d5af1d0104cabec3bcd588a91c729e80eab8c27a95e290e3  /home/jchen/g5k/cccl_headers/cudax/include/cuda/experimental/stf.cuh
+d1a9129be95bba20bce5b8cb72f2ad2977b27d8d082c11917d194dd368434a4d  /home/jchen/g5k/cccl_headers/cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh
+CMake Error: CMake was unable to find a build program corresponding to "Ninja".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+CMake Error: CMAKE_CUDA_COMPILER not set, after EnableLanguage
+-- Configuring incomplete, errors occurred!

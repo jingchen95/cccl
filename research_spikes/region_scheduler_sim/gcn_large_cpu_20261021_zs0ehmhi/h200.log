@@ -1,0 +1,13 @@
+H200 gcn: 12 candidates, 8 distinct plans -> /Users/chjing/Documents/cccl/research_spikes/region_scheduler_sim/gcn_large_cpu_20261021_zs0ehmhi/h200  (default k4: 5025 ms, 11295 J; deadline reference 5025 ms, 2 slots per GPU)
+  default_k1                         k=1 slack=   - split=0            T= 20099.2 E=11294.9 J sw=0
+  default_k2                         k=2 slack=   - split=0;0          T= 10049.6 E=11294.9 J sw=0
+  default_k4                         k=4 slack=   - split=0;0;0;0      T=  5024.8 E=11294.9 J sw=0
+  heft_k1_fmax                       k=1 slack=   - split=0            T= 20099.5 E=11297.0 J sw=0
+  heft_k2_fmax                       k=2 slack=   - split=0;0          T= 10049.9 E=11297.0 J sw=0
+  heft_k4_fmax                       k=4 slack=   - split=0;0;0;0      T=  5025.1 E=11297.1 J sw=0
+  heft_k4_uniform_s5                 k=4 slack= 5.0 split=0;0;0;0      T=  5182.3 E=10864.3 J sw=0
+  heft_k4_uniform_s10                k=4 slack=10.0 split=0;0;0;0      T=  5352.6 E= 9937.4 J sw=0
+  (alias) heft_k4_static_s5 = heft_k4_uniform_s5
+  (alias) heft_k4_static_s10 = heft_k4_uniform_s10
+  (alias) heft_k4_uniform_s15 = heft_k4_uniform_s10
+  (alias) heft_k4_static_s15 = heft_k4_uniform_s10

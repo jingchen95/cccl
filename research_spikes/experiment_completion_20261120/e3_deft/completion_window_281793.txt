@@ -1,0 +1,12 @@
+r1_B1_heft                 DEFT_COMPLETION ms=3062.230 energy_j=1420.996 gpus=4 edge_gap_ms=20.3 native_wall_ms=3038.0 native_wall_energy_j=1410.950
+r1_B2_energy_aware_E       DEFT_COMPLETION ms=3110.580 energy_j=1443.054 gpus=4 edge_gap_ms=43.6 native_wall_ms=3087.0 native_wall_energy_j=1425.629
+r1_B3_energy_aware_EDP     DEFT_COMPLETION ms=3123.010 energy_j=1461.296 gpus=4 edge_gap_ms=21.3 native_wall_ms=3099.0 native_wall_energy_j=1437.400
+r1_B4_heft_oracle_global   DEFT_COMPLETION ms=3929.210 energy_j=1402.232 gpus=4 edge_gap_ms=20.4 native_wall_ms=3898.0 native_wall_energy_j=1401.494
+r2_B1_heft                 DEFT_COMPLETION ms=3082.320 energy_j=1449.863 gpus=4 edge_gap_ms=19.7 native_wall_ms=3058.0 native_wall_energy_j=1443.517
+r2_B2_energy_aware_E       DEFT_COMPLETION ms=3094.740 energy_j=1435.773 gpus=4 edge_gap_ms=19.8 native_wall_ms=3070.0 native_wall_energy_j=1435.773
+r2_B3_energy_aware_EDP     DEFT_COMPLETION ms=3075.710 energy_j=1428.998 gpus=4 edge_gap_ms=24.1 native_wall_ms=3051.0 native_wall_energy_j=1411.266
+r2_B4_heft_oracle_global   DEFT_COMPLETION ms=3816.460 energy_j=1386.224 gpus=4 edge_gap_ms=53.9 native_wall_ms=3785.0 native_wall_energy_j=1373.116
+r3_B1_heft                 DEFT_COMPLETION ms=3090.700 energy_j=1442.723 gpus=4 edge_gap_ms=21.6 native_wall_ms=3066.0 native_wall_energy_j=1422.704
+r3_B2_energy_aware_E       DEFT_COMPLETION ms=3092.040 energy_j=1438.064 gpus=4 edge_gap_ms=24.7 native_wall_ms=3068.0 native_wall_energy_j=1430.812
+r3_B3_energy_aware_EDP     DEFT_COMPLETION ms=3072.080 energy_j=1430.523 gpus=4 edge_gap_ms=37.7 native_wall_ms=3048.0 native_wall_energy_j=1427.616
+r3_B4_heft_oracle_global   DEFT_COMPLETION ms=3873.050 energy_j=1387.348 gpus=4 edge_gap_ms=23.9 native_wall_ms=3842.0 native_wall_energy_j=1375.841

@@ -1,0 +1,699 @@
+{
+  "fetch": {
+    "copied": [
+      "results_2248600",
+      "OAR_2248600.out",
+      "OAR_2248600.err",
+      "frontend_check.json",
+      "capture_job.oar",
+      "bindings"
+    ],
+    "errors": [],
+    "formal_result": false,
+    "local_artifacts": {
+      "OAR_2248600.err": {
+        "bytes": 148,
+        "sha256": "eba6264b9299386bd8f99846cb9a6c675cce5fa71cfeb78d41d17a91153ccd3d"
+      },
+      "OAR_2248600.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "bindings/driver.json": {
+        "bytes": 307124,
+        "sha256": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089"
+      },
+      "bindings/profiler.json": {
+        "bytes": 95455,
+        "sha256": "88b2ddf169b33a92b918ae867ebe2b6d5ecfa083132942243fbf1a35be23a6df"
+      },
+      "capture_job.oar": {
+        "bytes": 2265,
+        "sha256": "f3944a6c5eae9fb89a1c17450a35fabe87448b665b0ab87f7ec20e456047574c"
+      },
+      "frontend_check.json": {
+        "bytes": 754,
+        "sha256": "f8d0f31096d2fa84147b9639da186e079d8136f2b1db7126e6bbba758457afbf"
+      },
+      "results_2248600/capture_status.json": {
+        "bytes": 3318,
+        "sha256": "cd4454b892ece53139454cfb9c9c778103185f4503b7ba3cba0de0bb756d0d23"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/contract_input.json": {
+        "bytes": 2789,
+        "sha256": "dcd2412767c74333ec84311bfb30633718ed7d6cdc0ee369610551f2bf4e96d2"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/evidence.json": {
+        "bytes": 122,
+        "sha256": "56733e65111a1624410363c65f7a56cc5c4e42c23054050dafd68d5bb5458418"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/expected.json": {
+        "bytes": 1747,
+        "sha256": "1a7c475e9945c806144412814b2f4a0b1be29b487d5199da31a71fa5eea336de"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/plan.csv": {
+        "bytes": 9858,
+        "sha256": "4af25a8990653b1e4e9598c0fefe76cb7d58a61d78c065231ad8f96a8d7c61c5"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/clock_samples.csv": {
+        "bytes": 50,
+        "sha256": "750110ccb8a60a023d4a75791c9a9d590534336ab0d200c0355ef9ac494a4ea5"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/execution.txt": {
+        "bytes": 1065,
+        "sha256": "56371355b7b0285e3d0816c7d7edc8b71ea229c1e30234c337920d81d519a900"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/memory.csv": {
+        "bytes": 523,
+        "sha256": "15f876012fbb1e8a447ef5d8b5eccd94a2b70c6074e612eb84843478daf6f768"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b0.f32": {
+        "bytes": 2048,
+        "sha256": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b1.f32": {
+        "bytes": 2048,
+        "sha256": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b10.f32": {
+        "bytes": 2048,
+        "sha256": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b11.f32": {
+        "bytes": 2048,
+        "sha256": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b2.f32": {
+        "bytes": 2048,
+        "sha256": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b3.f32": {
+        "bytes": 2048,
+        "sha256": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b4.f32": {
+        "bytes": 2048,
+        "sha256": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b5.f32": {
+        "bytes": 2048,
+        "sha256": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b6.f32": {
+        "bytes": 2048,
+        "sha256": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b7.f32": {
+        "bytes": 2048,
+        "sha256": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b8.f32": {
+        "bytes": 2048,
+        "sha256": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b9.f32": {
+        "bytes": 2048,
+        "sha256": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b0.f32": {
+        "bytes": 2048,
+        "sha256": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b1.f32": {
+        "bytes": 2048,
+        "sha256": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b10.f32": {
+        "bytes": 2048,
+        "sha256": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b11.f32": {
+        "bytes": 2048,
+        "sha256": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b2.f32": {
+        "bytes": 2048,
+        "sha256": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b3.f32": {
+        "bytes": 2048,
+        "sha256": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b4.f32": {
+        "bytes": 2048,
+        "sha256": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b5.f32": {
+        "bytes": 2048,
+        "sha256": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b6.f32": {
+        "bytes": 2048,
+        "sha256": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b7.f32": {
+        "bytes": 2048,
+        "sha256": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b8.f32": {
+        "bytes": 2048,
+        "sha256": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b9.f32": {
+        "bytes": 2048,
+        "sha256": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b0.f32": {
+        "bytes": 2048,
+        "sha256": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b1.f32": {
+        "bytes": 2048,
+        "sha256": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b10.f32": {
+        "bytes": 2048,
+        "sha256": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b11.f32": {
+        "bytes": 2048,
+        "sha256": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b2.f32": {
+        "bytes": 2048,
+        "sha256": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b3.f32": {
+        "bytes": 2048,
+        "sha256": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b4.f32": {
+        "bytes": 2048,
+        "sha256": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b5.f32": {
+        "bytes": 2048,
+        "sha256": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b6.f32": {
+        "bytes": 2048,
+        "sha256": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b7.f32": {
+        "bytes": 2048,
+        "sha256": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b8.f32": {
+        "bytes": 2048,
+        "sha256": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b9.f32": {
+        "bytes": 2048,
+        "sha256": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/raw_runs.csv": {
+        "bytes": 325,
+        "sha256": "1bedf63a0d18c21d322e88e15a87b4dad70b49db9ecca8676d71022fb7e6ae0e"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/samples.csv": {
+        "bytes": 59016,
+        "sha256": "32e7052d8e45ee8d3a6e54e25fb6c824a3a859dbd04616099e0f25a7c06163b2"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/switches.csv": {
+        "bytes": 2988,
+        "sha256": "fe4efa934e8516460f14a431fc57182a9b5ab8e0c86d127186d0439013178f0e"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/task_trace.csv": {
+        "bytes": 41934,
+        "sha256": "623f1006832c39c46f0c3802c6c7422848e167b32527ed4d84be7a77b71b65da"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/trace_origins.csv": {
+        "bytes": 500,
+        "sha256": "f28d84c21c97ed822082a14b06f4d5c36da83af58996af9a0ed85ceb4177dcc2"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/application/verification.csv": {
+        "bytes": 4001,
+        "sha256": "bf05085cf94b95798f8baae5e3894a3312167dc2a387e813ac1f74172d2bb8fe"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/argv.json": {
+        "bytes": 679,
+        "sha256": "41866c1c1f66c0009145aed36ede779d0a810b7e9cbb42c00149546ef6a2fb47"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/cleanup_stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/cleanup_stdout.log": {
+        "bytes": 10,
+        "sha256": "b5beef4bc94886d8c1e0f6630d3f5d06680be63af63b29c6157ef6549af80c58"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/contract.json": {
+        "bytes": 2789,
+        "sha256": "dcd2412767c74333ec84311bfb30633718ed7d6cdc0ee369610551f2bf4e96d2"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/exit_code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/invocation.json": {
+        "bytes": 3316,
+        "sha256": "2d092740c6b5a8175d1f036f942406035f5a76abd9d6ce4f3d3d6570cce93394"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/plan.csv": {
+        "bytes": 9858,
+        "sha256": "4af25a8990653b1e4e9598c0fefe76cb7d58a61d78c065231ad8f96a8d7c61c5"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/process_result.json": {
+        "bytes": 1041,
+        "sha256": "9a964701882f14d145494a23c73f289fad9801b6915aab5eb7333d5b59a25170"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/driver_tiny_k8_dynamic/run/stdout.log": {
+        "bytes": 75,
+        "sha256": "2158688bed14ba5cfa81b45c81a0beb22dc2d2b2a43ff6a068763c0cc056c965"
+      },
+      "results_2248600/driver_tiny_k8_static/contract_input.json": {
+        "bytes": 2788,
+        "sha256": "09ba20d372a54bbd7a5e66e0d919fbd7978f9b11c044a99ec9cfb14082529c1b"
+      },
+      "results_2248600/driver_tiny_k8_static/evidence.json": {
+        "bytes": 14124,
+        "sha256": "1b04b619ac42d56827de3b4b66ed5f3dfeebddaf942e1209b465e9196d6bac96"
+      },
+      "results_2248600/driver_tiny_k8_static/expected.json": {
+        "bytes": 1746,
+        "sha256": "c43fb43efa2bcaa44301f8aa77b6c1de2641a837e66416018c00c4c7ee874310"
+      },
+      "results_2248600/driver_tiny_k8_static/plan.csv": {
+        "bytes": 9858,
+        "sha256": "272fbe304b20d4b710d7edcbc0e3f53fad790bb36933e9857670acf4811796f0"
+      },
+      "results_2248600/driver_tiny_k8_static/reference.json": {
+        "bytes": 7708,
+        "sha256": "3289631fb944cebd61e6ac484a16a147f3fa4be476c97a47d90d62ec9cda4a69"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/clock_samples.csv": {
+        "bytes": 50,
+        "sha256": "750110ccb8a60a023d4a75791c9a9d590534336ab0d200c0355ef9ac494a4ea5"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/execution.txt": {
+        "bytes": 1064,
+        "sha256": "9f904399c541aad9d6545ac96021e7a7eaaebc11843be6d773b249b2c4ee3f1a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/memory.csv": {
+        "bytes": 523,
+        "sha256": "15f876012fbb1e8a447ef5d8b5eccd94a2b70c6074e612eb84843478daf6f768"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b0.f32": {
+        "bytes": 2048,
+        "sha256": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b1.f32": {
+        "bytes": 2048,
+        "sha256": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b10.f32": {
+        "bytes": 2048,
+        "sha256": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b11.f32": {
+        "bytes": 2048,
+        "sha256": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b2.f32": {
+        "bytes": 2048,
+        "sha256": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b3.f32": {
+        "bytes": 2048,
+        "sha256": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b4.f32": {
+        "bytes": 2048,
+        "sha256": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b5.f32": {
+        "bytes": 2048,
+        "sha256": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b6.f32": {
+        "bytes": 2048,
+        "sha256": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b7.f32": {
+        "bytes": 2048,
+        "sha256": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b8.f32": {
+        "bytes": 2048,
+        "sha256": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i0_b9.f32": {
+        "bytes": 2048,
+        "sha256": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b0.f32": {
+        "bytes": 2048,
+        "sha256": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b1.f32": {
+        "bytes": 2048,
+        "sha256": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b10.f32": {
+        "bytes": 2048,
+        "sha256": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b11.f32": {
+        "bytes": 2048,
+        "sha256": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b2.f32": {
+        "bytes": 2048,
+        "sha256": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b3.f32": {
+        "bytes": 2048,
+        "sha256": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b4.f32": {
+        "bytes": 2048,
+        "sha256": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b5.f32": {
+        "bytes": 2048,
+        "sha256": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b6.f32": {
+        "bytes": 2048,
+        "sha256": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b7.f32": {
+        "bytes": 2048,
+        "sha256": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b8.f32": {
+        "bytes": 2048,
+        "sha256": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i1_b9.f32": {
+        "bytes": 2048,
+        "sha256": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b0.f32": {
+        "bytes": 2048,
+        "sha256": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b1.f32": {
+        "bytes": 2048,
+        "sha256": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b10.f32": {
+        "bytes": 2048,
+        "sha256": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b11.f32": {
+        "bytes": 2048,
+        "sha256": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b2.f32": {
+        "bytes": 2048,
+        "sha256": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b3.f32": {
+        "bytes": 2048,
+        "sha256": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b4.f32": {
+        "bytes": 2048,
+        "sha256": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b5.f32": {
+        "bytes": 2048,
+        "sha256": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b6.f32": {
+        "bytes": 2048,
+        "sha256": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b7.f32": {
+        "bytes": 2048,
+        "sha256": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b8.f32": {
+        "bytes": 2048,
+        "sha256": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/output_i2_b9.f32": {
+        "bytes": 2048,
+        "sha256": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/raw_runs.csv": {
+        "bytes": 308,
+        "sha256": "91b697b4d3b266c39527a5ff3926e2c598a2d582853d080bfb3f5dc7147c5f3e"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/samples.csv": {
+        "bytes": 59016,
+        "sha256": "32e7052d8e45ee8d3a6e54e25fb6c824a3a859dbd04616099e0f25a7c06163b2"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/switches.csv": {
+        "bytes": 82,
+        "sha256": "ca4246d1020c6c9dd0065f0e4540a5d596cef770284541931ea37e2d40b181ae"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/task_trace.csv": {
+        "bytes": 41878,
+        "sha256": "a776211d5e8ee91b867a8fa86657c517c5c1731bb5f3fd247dc9159fcf7c37c5"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/trace_origins.csv": {
+        "bytes": 527,
+        "sha256": "a1e8db9c1a2d78c225a758aa4ee130c21240a60f072998c8c3210ff3d54cb23a"
+      },
+      "results_2248600/driver_tiny_k8_static/run/application/verification.csv": {
+        "bytes": 4001,
+        "sha256": "bf05085cf94b95798f8baae5e3894a3312167dc2a387e813ac1f74172d2bb8fe"
+      },
+      "results_2248600/driver_tiny_k8_static/run/argv.json": {
+        "bytes": 677,
+        "sha256": "ddfae5b42f4e3c4afb58fd26d4c3a61875ad30f15659612886d01bf53a75b02f"
+      },
+      "results_2248600/driver_tiny_k8_static/run/cleanup_stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/driver_tiny_k8_static/run/cleanup_stdout.log": {
+        "bytes": 10,
+        "sha256": "b5beef4bc94886d8c1e0f6630d3f5d06680be63af63b29c6157ef6549af80c58"
+      },
+      "results_2248600/driver_tiny_k8_static/run/contract.json": {
+        "bytes": 2788,
+        "sha256": "09ba20d372a54bbd7a5e66e0d919fbd7978f9b11c044a99ec9cfb14082529c1b"
+      },
+      "results_2248600/driver_tiny_k8_static/run/exit_code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "results_2248600/driver_tiny_k8_static/run/invocation.json": {
+        "bytes": 3310,
+        "sha256": "229c2e8cae2eb9ef0bce5ff3425d4795b62dafe32780ac443a179e9a2c9ca539"
+      },
+      "results_2248600/driver_tiny_k8_static/run/plan.csv": {
+        "bytes": 9858,
+        "sha256": "272fbe304b20d4b710d7edcbc0e3f53fad790bb36933e9857670acf4811796f0"
+      },
+      "results_2248600/driver_tiny_k8_static/run/process_result.json": {
+        "bytes": 1041,
+        "sha256": "c4c929cc92550eaab26a516b1c0ec271a5d1ca2a9ab441042cd0811d49ed6f7d"
+      },
+      "results_2248600/driver_tiny_k8_static/run/stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/driver_tiny_k8_static/run/stdout.log": {
+        "bytes": 75,
+        "sha256": "2158688bed14ba5cfa81b45c81a0beb22dc2d2b2a43ff6a068763c0cc056c965"
+      },
+      "results_2248600/node.json": {
+        "bytes": 9245,
+        "sha256": "eb6ddeaff12b896ef218d7545b7d82db4715e3a1bcd7f947e7143046cf6b87b0"
+      },
+      "results_2248600/node.probe.exit_code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "results_2248600/node.probe.json": {
+        "bytes": 3727,
+        "sha256": "0e776884e1346884d55dc994feeb5fffa0ae2a5053453d55fadbd80eb3222d33"
+      },
+      "results_2248600/node.probe.stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/contract_input.json": {
+        "bytes": 1936,
+        "sha256": "92dc894bbf139fbf2437460f5ffb1fc4716f29b4faf15fd05607ba8d22d546e6"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/reference.json": {
+        "bytes": 794,
+        "sha256": "a05cf7a089675f1c6bf3f4cee0f8cbd452d803fc8af7b81ab935d926de4092e6"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/command.txt": {
+        "bytes": 475,
+        "sha256": "58a7c88548269e9dbf35a9419818cb51ec188083baff478e51a358375265680c"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/dump.csv": {
+        "bytes": 124,
+        "sha256": "099e25ab14396f8c1d27c094584b37ae54d56aac0a06d5cf9fa532ea84c839b0"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/environment.txt": {
+        "bytes": 1055,
+        "sha256": "6d4363b20477d7780920d2858b03b2919766bf99aeb25185d54e54eefcd51680"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/execution.txt": {
+        "bytes": 364,
+        "sha256": "4a9192eac056c04ed955e4d885acfbb07836614ff0847147c559705c41054a82"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/identity.txt": {
+        "bytes": 1317,
+        "sha256": "c71e99d5df491de769d3bafe9fc2e57c91ce2db432df544117dd5770a0ca2898"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/output_gemm.f32": {
+        "bytes": 1048576,
+        "sha256": "90cd918d404a0f75fc05430988572ef2547211beb32af1c597feec6019c00671"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/output_init.f32": {
+        "bytes": 1048576,
+        "sha256": "736ca86f567edf90ff7767efbe474c0fe517ab90ea97f5750f95ecc103c87143"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/application/output_spmm.f32": {
+        "bytes": 1048576,
+        "sha256": "92837a5b13d931ae877edb8aabbe8b8d7b0071a8654e44ad348ce69379172610"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/argv.json": {
+        "bytes": 648,
+        "sha256": "356dbf9501faee160a4c03ab8cdb51aec75dc95d437ff4bc08c365dbc5d1671f"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/contract.json": {
+        "bytes": 1936,
+        "sha256": "92dc894bbf139fbf2437460f5ffb1fc4716f29b4faf15fd05607ba8d22d546e6"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/exit_code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/invocation.json": {
+        "bytes": 4536,
+        "sha256": "44caf3edf947ed09ad4d4678727ca254673a741350384106de2a335c635c9418"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/process_result.json": {
+        "bytes": 775,
+        "sha256": "7617316a121ac28c3e3700e30b50cbc5f1facc83f10e75dc7c35da2cb4607fab"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/profiler_tiny_1024_16_256/run/stdout.log": {
+        "bytes": 77,
+        "sha256": "5c5e0fce3ecbd4b8cae9378485b88ffcd13f1987fd20a9c21dea308170dc585a"
+      },
+      "results_2248600/profiler_tiny_64_4_8/contract_input.json": {
+        "bytes": 1931,
+        "sha256": "c05aec0e23502c3e78c437dd85c77b95d07cd8bbc857f6879fd1277cc5ca033a"
+      },
+      "results_2248600/profiler_tiny_64_4_8/reference.json": {
+        "bytes": 796,
+        "sha256": "2764bfed3822e5f4f1c7571a06181610363dde5210d0a240372ed148aa748c62"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/command.txt": {
+        "bytes": 465,
+        "sha256": "1b585b8d25bad613af8c40709c28df88075cca3d57160ef67496e89acb31b414"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/dump.csv": {
+        "bytes": 115,
+        "sha256": "315000ed77ab4d104ee20b54c4cf59807e2845076a7eebff6216b0b892956784"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/environment.txt": {
+        "bytes": 1051,
+        "sha256": "27e27f433144f27f5330b623affdc8783b1f006d5467fceaf5a7ca6a0a0f58c7"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/execution.txt": {
+        "bytes": 364,
+        "sha256": "4a9192eac056c04ed955e4d885acfbb07836614ff0847147c559705c41054a82"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/identity.txt": {
+        "bytes": 1312,
+        "sha256": "51a3f78a2f512b7aadccc1bcbb201da8998350f130714ca89b3ade11de80cedc"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/output_gemm.f32": {
+        "bytes": 2048,
+        "sha256": "5aa86da6c542618792fc3bfb66c563dc0a726b184c73d95fa50cdbfeab972796"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/output_init.f32": {
+        "bytes": 2048,
+        "sha256": "9af6a1d0aab126c068ca842a33aa17b62d3b4926865803dfe3521ddc3fcaa3fc"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/application/output_spmm.f32": {
+        "bytes": 2048,
+        "sha256": "7711681582c4fb2105babb66a3124ad3f82aa5eb411afa1500a0660926024e5f"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/argv.json": {
+        "bytes": 638,
+        "sha256": "a5213d5774604a7e6ed4d275cdc027b7289c0b05869b57f9dc6033a412ae95f4"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/contract.json": {
+        "bytes": 1931,
+        "sha256": "c05aec0e23502c3e78c437dd85c77b95d07cd8bbc857f6879fd1277cc5ca033a"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/exit_code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/invocation.json": {
+        "bytes": 4511,
+        "sha256": "3b5d1de5e55d9b392fad936a6c4e3729734823f51fa0bdb018faf55e3a71a113"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/process_result.json": {
+        "bytes": 775,
+        "sha256": "7c9dc7d2d182f75edfc46f9c2979d87e7572f5cdf419ed4aeb43e2d5ac420eca"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "results_2248600/profiler_tiny_64_4_8/run/stdout.log": {
+        "bytes": 77,
+        "sha256": "5c5e0fce3ecbd4b8cae9378485b88ffcd13f1987fd20a9c21dea308170dc585a"
+      },
+      "results_2248600/schedule.json": {
+        "bytes": 8262,
+        "sha256": "67f2ffb21121993fed9e4a9e53ab9b6c7f8320f4f7444558aa6cebc9210a8ee2"
+      }
+    },
+    "missing": [],
+    "scope": "retrieval only; scheduler completion and copied files are not an experimental PASS",
+    "status": "TERMINAL_EVIDENCE_FETCHED"
+  },
+  "fetch_directory": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/capture_deployment_20261113/watch_2248600/fetch_000026",
+  "formal_result": false,
+  "job_id": 2248600,
+  "last_poll": {
+    "stockholm": "2026-11-13T11:44:00.216663+01:00",
+    "utc": "2026-11-13T10:44:00.216663+00:00"
+  },
+  "operations": "query and retrieve only; no submit/resubmit/cancel/analyze",
+  "poll_count": 26,
+  "query_errors": 0,
+  "remote_root": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7",
+  "schema_version": 1,
+  "started": {
+    "stockholm": "2026-11-13T09:38:02.642107+01:00",
+    "utc": "2026-11-13T08:38:02.642107+00:00"
+  },
+  "state": "Terminated",
+  "status": "TERMINAL_EVIDENCE_FETCHED",
+  "terminal": true,
+  "watcher_pid": 35202
+}

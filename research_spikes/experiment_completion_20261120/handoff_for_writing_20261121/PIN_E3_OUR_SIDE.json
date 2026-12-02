@@ -1,0 +1,13 @@
+{
+ "pinned_utc": "2026-11-21",
+ "basis": "Slurm 288286 predeclared verdict READY_TO_PIN (bundles/e3_stamp_check/RESULTS_288286.md); unflagged post-hoc tendency of the patched build (+0.45%/+0.77% median time vs frozen) disclosed there, not used to change the rule",
+ "scope": "all of OUR E3 items: reference, calibration, verification, materialization and timed plans; historical campaigns (281794, 288073) keep the frozen binary 392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e",
+ "source": {"path": "e3_window_stamps/src/planned_cholesky_winstamp.cu", "sha256": "ff46471ece2ac165db17c9fd5600257a9ea9ae0fd6b7995d56a61af7a9c0bfb0", "base_sha256": "1984182719a93cde803f858841f8d1d924e29d855eb60c5c999a5f11d0fa552a", "patch_sha256": "8401bbb83149bf8683327e5dbef51f9e4f0d91b01175d4a993db597d858e6fe8"},
+ "build": {"script": "e3_window_stamps/build_minerva.sh", "sha256": "64e519a2bc8efdf255d02c0ee61e26068604270ea85963ebd58a9cfe2f0af523", "nvcc": "12.4.131", "host": "g++ 13.3.0", "arch": "sm_89"},
+ "binary": {"minerva_path": "research_spikes/experiment_completion_20261120/e3_window_stamps/build/winstamp/planned_cholesky", "sha256": "a07a51105ac8a8ab245138d30c6240635244e0a1446ef54f3f5567a428747af7"},
+ "flag": "--window-stamps (runner EXTRA_ARGS)",
+ "runner": {"path": "cholesky_l40s_chain_20261102/run_chol_minerva.sh", "sha256": "9cdf22113ef0e0d8b7ec1614aa12f69fff2538a56be6f51211b764f36b3e2af7"},
+ "monitor": {"path": "DEFT_paper_071de88/cudax/examples/stf/linear_algebra/gpu_monitor.py", "sha256": "b044f8f769652b9a6663cd588dd97aa20a96d2b5fbac19e48afe9e272104bc15", "interval_s": 0.01, "note": "10 ms sampling; the L40S counter itself updates about every 100 ms"},
+ "estimator": {"path": "e3_deft/tools/common_window_energy.py", "sha256": "a670a2a32acca0d6662d00d75cf4067378e1da1ee3bee0f4280da0aba8db0a18", "primary": "B (update-point interpolation)", "sensitivity": "A (raw-sample interpolation)"},
+ "not_yet_applied": "the formal E3 bundle (bundles/e3_deft_formal) still names the frozen binary and stays on hold until the DEFT artifact identity is confirmed; it is rebuilt with this pin then"
+}

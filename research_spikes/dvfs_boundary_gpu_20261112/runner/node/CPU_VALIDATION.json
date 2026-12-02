@@ -1,0 +1,17 @@
+{
+  "status": "CPU_TESTS_AND_COMPILED_HELPER_HASHES_ONLY",
+  "test_methods": 13,
+  "exit_code": 0,
+  "gpu_queries": false,
+  "gpu_execution": false,
+  "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/profiler_integration_20261113/node_regression_13.log",
+  "source_sha256": {
+    "inspect_node.cpp": "54807a928a2a084ac335df50331480eef9d96765857864c7badeac135209ea61",
+    "node_preflight.py": "50e242dafd8815c1b5dd7e395e688b18655a951f3e8a4e899766cc9847e95558",
+    "compile_probe.py": "45c1d3cc7766e322e7fc8e89203a622b401d86ff281e4e251be4bfcf910526ac",
+    "build_probe.sh": "9a69aa5b9ee974dd0bfdd28fb919af460299a1aa57a1c61b2976a3ed03210f2b",
+    "test_node_preflight.py": "15350b8453ecfa5beb80681982cffad3940c2f15241e017d8f64c948b3ba521a",
+    "README.md": "e706ae8fa50fb44c5f14e506e46b69415bb6b26a6aac536e2ed2a0fef3156470"
+  },
+  "prior_receipt_preserved": "superseded_unset_visibility/CPU_VALIDATION_20261112.json"
+}

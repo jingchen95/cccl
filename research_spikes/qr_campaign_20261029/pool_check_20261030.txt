@@ -1,0 +1,19 @@
+  heft_k4_dp_s10.csv           regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_dp_s15.csv           regions  649 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_dp_s5.csv            regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_dpmean_s10.csv       regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_dpmean_s15.csv       regions  649 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_dpmean_s5.csv        regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_fmax.csv             regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_uniform_s10.csv      regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_uniform_s15.csv      regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft_k4_uniform_s5.csv       regions  648 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  ownc_k2_fmax.csv             regions  175 pool edges 1140 (628 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  ownc_k4_fmax.csv             regions  203 pool edges 1124 (528 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  ownc1_k2_fmax.csv            regions  650 pool edges 1140 (1140 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  ownc1_k4_fmax.csv            regions  650 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft1_k4_dp_s5.csv           regions  650 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft1_k4_dpmean_s5.csv       regions  650 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft1_k4_fmax.csv            regions  650 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+  heft1_k4_uniform_s5.csv      regions  650 pool edges 1124 (1124 cross-region) backward    0 cross-GPU 0 region graph acyclic True task graph acyclic True -> OK
+execution-order rule with 4 slots: ALL PLANS OK

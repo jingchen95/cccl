@@ -1,0 +1,188 @@
+host=chuc-3.lille.grid5000.fr job=2242983 start=2026-11-02T19:55:34Z
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-64fe5dfd-0794-1389-45d2-206cbbb0d941)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-87bee20b-66b8-16ab-c94b-a793b7f26124)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-16994608-33fb-3c85-ecfb-4e87ed469c4a)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-b588e206-0c9c-9d11-b0d0-953f37e909cb)
+77fd312a54d72bf141b471d320500624c13f665a371041c7226991586bd020e3  /home/jchen/g5k/executor_g5k/build-g5k7/planned_cholesky
+[2026-11-02T19:55:36Z] step 0: reference plan heft_k4_uniform_1410 -- correctness and memory (verify, 1 measured replay)
+1 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=1
+[2026-11-02T19:56:38Z] step 1a: calibration plan heft1_k4_fmax (one task per region) -- verified first
+1 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft1_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=650 verification_failures=0
+status=PASS plans=1
+[2026-11-02T19:57:35Z] step 1b: calibration replay WITHOUT verification, 1 warm-up + 2 measured replays
+1 plans x 2 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft1_k4_fmax: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=650 verification_failures=0
+status=PASS plans=1
+  GEQRT_4096   @1410 MHz n=  24 measured    43.99 ms (p90    44.10) curve    43.91 -> factor 1.002
+  TSMQR_4096   @1410 MHz n=1012 measured    32.35 ms (p90    32.47) curve    32.55 -> factor 0.994
+  TSQRT_4096   @1410 MHz n= 132 measured    83.57 ms (p90    83.79) curve    82.37 -> factor 1.015
+  UNMQR_4096   @1410 MHz n= 132 measured    12.50 ms (p90    12.55) curve    12.71 -> factor 0.983
+calibration written: /home/jchen/g5k/qr_campaign_20261029/results/sweep_2242983/calibration.json
+[2026-11-02T19:58:22Z] step 2: materialization of the whole pool -- verified, 2 measured replays, structure exported
+14 plans x 2 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1005: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1335: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1200: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1140: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_static_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1275: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1260: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=14
+[2026-11-02T20:13:47Z] step 2b: island diagnostic (requests vs planned, confirmed/contradicted) and traced replays of dp_s10 / dp_s5
+heft_k4_dp_s5            requests/replay [19, 16, 16] planned [19, 16, 16] | median 7.25 ms, total per replay [162.3, 138.3, 134.0] ms | confirmed applied [11, 9, 9] contradicted [4, 3, 3] unconfirmed(last per GPU) [4, 4, 4]
+   FLAG replay 0: 4 requests whose successor observed another clock
+   FLAG replay 1: 3 requests whose successor observed another clock
+   FLAG replay 2: 3 requests whose successor observed another clock
+heft_k4_dp_s10           requests/replay [43, 41, 41] planned [43, 41, 41] | median 7.29 ms, total per replay [374.0, 341.5, 419.4] ms | confirmed applied [26, 22, 23] contradicted [13, 16, 15] unconfirmed(last per GPU) [4, 3, 3]
+   FLAG replay 0: 13 requests whose successor observed another clock
+   FLAG replay 1: 16 requests whose successor observed another clock
+   FLAG replay 2: 15 requests whose successor observed another clock
+heft_k4_dp_s15           requests/replay [11, 8, 8] planned [11, 8, 8] | median 6.82 ms, total per replay [84.8, 72.0, 68.7] ms | confirmed applied [3, 1, 1] contradicted [4, 3, 3] unconfirmed(last per GPU) [4, 4, 4]
+   FLAG replay 0: 4 requests whose successor observed another clock
+   FLAG replay 1: 3 requests whose successor observed another clock
+   FLAG replay 2: 3 requests whose successor observed another clock
+heft_k4_dpmean_s15       requests/replay [4] planned [4] | median 6.9 ms, total per replay [31.9] ms | confirmed applied [0] contradicted [0] unconfirmed(last per GPU) [4]
+heft_k4_uniform_1260     requests/replay [4] planned [4] | median 8.86 ms, total per replay [37.3] ms | confirmed applied [0] contradicted [0] unconfirmed(last per GPU) [4]
+Reading (drain mode): requests are synchronous and applied before the next region launch; their total duration per replay is the switching cost inside the measured window. A contradicted request means the hardware ran the following regions at another clock.
+1 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=1
+1 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=1
+[2026-11-02T20:15:11Z] step 3: CPU re-score (own structure + calibration), selection per deadline from the one pool, freeze (--time-all)
+frozen 14 plans; reference heft_k4_uniform_1410 6401.7 ms; timing set ['heft_k4_dp_s10', 'heft_k4_dp_s15', 'heft_k4_dp_s5', 'heft_k4_dpmean_s10', 'heft_k4_dpmean_s15', 'heft_k4_dpmean_s5', 'heft_k4_static_s10', 'heft_k4_uniform_1005', 'heft_k4_uniform_1140', 'heft_k4_uniform_1200', 'heft_k4_uniform_1260', 'heft_k4_uniform_1275', 'heft_k4_uniform_1335', 'heft_k4_uniform_1410'] -> /home/jchen/g5k/qr_campaign_20261029/results/sweep_2242983/freeze
+  selected_s5    -> heft_k4_uniform_1335 (margin 0.39 %, E -9.7 % vs ref; generation picked ['heft_k4_dp_s5', 'heft_k4_dpmean_s5'], same=False)
+  selected_s10   -> heft_k4_uniform_1260 (margin 0.43 %, E -19.0 % vs ref; generation picked ['heft_k4_dp_s10', 'heft_k4_dpmean_s10', 'heft_k4_static_s10'], same=False)
+  selected_s15   -> heft_k4_uniform_1200 (margin 0.51 %, E -24.7 % vs ref; generation picked ['heft_k4_dp_s15', 'heft_k4_dpmean_s15'], same=False)
+  heft_k4_uniform_1410     gen   6403.6 -> frozen   6401.7 ms  E  7826.8 J  copy-order edges 159
+  heft_k4_uniform_1335     gen   6690.5 -> frozen   6695.6 ms  E  7066.6 J  copy-order edges 159
+  heft_k4_uniform_1275     gen   6928.4 -> frozen   6933.1 ms  E  6446.2 J  copy-order edges 159
+  heft_k4_uniform_1260     gen   7006.6 -> frozen   7011.4 ms  E  6341.5 J  copy-order edges 159
+  heft_k4_uniform_1200     gen   7319.7 -> frozen   7324.6 ms  E  5896.1 J  copy-order edges 159
+  heft_k4_uniform_1140     gen   7632.9 -> frozen   7637.9 ms  E  5550.1 J  copy-order edges 159
+  heft_k4_uniform_1005     gen   8529.9 -> frozen   8536.6 ms  E  5818.5 J  copy-order edges 159
+  heft_k4_static_s10       gen   6868.9 -> frozen   6873.7 ms  E  6600.2 J  copy-order edges 159
+  heft_k4_dp_s5            gen   6576.5 -> frozen   6580.2 ms  E  7411.1 J  copy-order edges 159
+  heft_k4_dp_s10           gen   7043.9 -> frozen   7054.2 ms  E  6501.5 J  copy-order edges 159
+  heft_k4_dp_s15           gen   7090.0 -> frozen   7095.6 ms  E  6230.9 J  copy-order edges 159
+  heft_k4_dpmean_s5        gen   6620.0 -> frozen   6601.3 ms  E  7566.7 J  copy-order edges 159
+  heft_k4_dpmean_s10       gen   6993.2 -> frozen   6999.3 ms  E  6463.7 J  copy-order edges 159
+  heft_k4_dpmean_s15       gen   7006.6 -> frozen   7011.4 ms  E  6341.5 J  copy-order edges 159
+[2026-11-02T20:15:12Z] step 4: formal timing -- 5 blocks of all 14 plans, 1 warm-up + 1 measured, per-block order
+14 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1005: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1335: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1200: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1140: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_static_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1275: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1260: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=14
+14 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1140: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1335: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1260: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_static_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1005: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1200: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1275: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=14
+14 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1200: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1335: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1260: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1140: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_static_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1005: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1275: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=14
+14 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1260: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1335: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_static_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1140: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1005: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1275: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1200: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=14
+14 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_uniform_1275: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_uniform_1335: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1005: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1260: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1140: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_static_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s15: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=649 verification_failures=0
+PASS heft_k4_dpmean_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1200: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_uniform_1410: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+PASS heft_k4_dpmean_s10: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=648 verification_failures=0
+status=PASS plans=14
+[2026-11-02T21:01:39Z] step 5: analysis
+== 1. integrity
+  5 blocks x 14 plans checked; problems 0
+== 2. medians over blocks
+  heft_k4_dp_s10           n=5 T    7133.4 ms (cv 0.04%)  E   6844.8 J | frozen T    7054.2 (-1.11%)  E   6501.5 (-5.02%)
+  heft_k4_dp_s15           n=5 T    7168.5 ms (cv 0.09%)  E   6574.5 J | frozen T    7095.6 (-1.02%)  E   6230.9 (-5.23%)
+  heft_k4_dp_s5            n=5 T    6667.0 ms (cv 0.46%)  E   7822.4 J | frozen T    6580.2 (-1.30%)  E   7411.1 (-5.26%)
+  heft_k4_dpmean_s10       n=5 T    7080.9 ms (cv 0.02%)  E   6869.5 J | frozen T    6999.3 (-1.15%)  E   6463.7 (-5.91%)
+  heft_k4_dpmean_s15       n=5 T    7093.5 ms (cv 0.01%)  E   6753.2 J | frozen T    7011.4 (-1.16%)  E   6341.5 (-6.10%)
+  heft_k4_dpmean_s5        n=5 T    6676.4 ms (cv 0.04%)  E   8110.3 J | frozen T    6601.3 (-1.13%)  E   7566.7 (-6.70%)
+  heft_k4_static_s10       n=5 T    6958.3 ms (cv 0.01%)  E   6919.4 J | frozen T    6873.7 (-1.22%)  E   6600.2 (-4.61%)
+  heft_k4_uniform_1005     n=5 T    8628.3 ms (cv 0.01%)  E   5799.4 J | frozen T    8536.6 (-1.06%)  E   5818.5 (+0.33%)
+  heft_k4_uniform_1140     n=5 T    7726.6 ms (cv 0.01%)  E   6099.6 J | frozen T    7637.9 (-1.15%)  E   5550.1 (-9.01%)
+  heft_k4_uniform_1200     n=5 T    7391.5 ms (cv 0.03%)  E   6477.3 J | frozen T    7324.6 (-0.90%)  E   5896.1 (-8.97%)
+  heft_k4_uniform_1260     n=5 T    7094.4 ms (cv 0.02%)  E   6720.8 J | frozen T    7011.4 (-1.17%)  E   6341.5 (-5.64%)
+  heft_k4_uniform_1275     n=5 T    7022.8 ms (cv 0.03%)  E   6777.7 J | frozen T    6933.1 (-1.28%)  E   6446.2 (-4.89%)
+  heft_k4_uniform_1335     n=5 T    6764.9 ms (cv 0.02%)  E   7326.7 J | frozen T    6695.6 (-1.02%)  E   7066.6 (-3.55%)
+  heft_k4_uniform_1410     n=5 T    6492.9 ms (cv 0.04%)  E   8483.7 J | frozen T    6401.7 (-1.40%)  E   7826.8 (-7.74%)
+== 3-4. selected roles against the hardware deadline (reference heft_k4_uniform_1410: 6492.9 ms, 8483.7 J)
+  selected_s5    heft_k4_uniform_1335     deadline    6817.5 | T    6764.9 (+4.19% vs ref) -> strict               | E   7326.7 = -13.6% vs heft_k4_uniform_1410 | predicted margin 0.39%
+  selected_s10   heft_k4_uniform_1260     deadline    7142.1 | T    7094.4 (+9.27% vs ref) -> strict               | E   6720.8 = -20.8% vs heft_k4_uniform_1410 | predicted margin 0.43%
+  selected_s15   heft_k4_uniform_1200     deadline    7466.8 | T    7391.5 (+13.84% vs ref) -> strict               | E   6477.3 = -23.7% vs heft_k4_uniform_1410 | predicted margin 0.51%
+== 5. frozen prediction error: time MAPE 1.15% (max 1.40%), energy MAPE 5.64% (max 9.01%)
+Reading: a late role is late; no energy regret is computed for it. Tolerance is reported, never used as feasibility.
+[2026-11-02T21:01:40Z] QR_SWEEP_CHAIN done: /home/jchen/g5k/qr_campaign_20261029/results/sweep_2242983
+QR_SWEEP_JOB done=2026-11-02T21:01:40Z results=/home/jchen/g5k/qr_campaign_20261029/results/sweep_2242983

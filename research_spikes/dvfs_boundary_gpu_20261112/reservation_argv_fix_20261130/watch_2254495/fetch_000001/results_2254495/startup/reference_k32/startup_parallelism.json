@@ -1,0 +1,129 @@
+{
+  "iterations": [
+    {
+      "all_gpus_start_before_any_first_batch_completes": true,
+      "earliest_first_batch_completion_lower_ms": 1995.2490759999998,
+      "iteration": 0,
+      "latest_first_init_upper_ms": 35.9612098,
+      "per_gpu": [
+        {
+          "batch": 0,
+          "final_task_id": 95,
+          "first_batch_completion_host_bracket_ms": [
+            1995.902979,
+            1995.920942
+          ],
+          "gpu": 0,
+          "init_host_bracket_ms": [
+            0.19801670000000016,
+            0.2159797000000001
+          ]
+        },
+        {
+          "batch": 1,
+          "final_task_id": 191,
+          "first_batch_completion_host_bracket_ms": [
+            1995.401402,
+            1995.415398
+          ],
+          "gpu": 1,
+          "init_host_bracket_ms": [
+            25.016179100000002,
+            25.0301751
+          ]
+        },
+        {
+          "batch": 2,
+          "final_task_id": 287,
+          "first_batch_completion_host_bracket_ms": [
+            1995.2490759999998,
+            1995.26219
+          ],
+          "gpu": 2,
+          "init_host_bracket_ms": [
+            30.4432749,
+            30.4563889
+          ]
+        },
+        {
+          "batch": 3,
+          "final_task_id": 383,
+          "first_batch_completion_host_bracket_ms": [
+            1995.692437,
+            1995.704389
+          ],
+          "gpu": 3,
+          "init_host_bracket_ms": [
+            35.9492578,
+            35.9612098
+          ]
+        }
+      ],
+      "warmup": true
+    },
+    {
+      "all_gpus_start_before_any_first_batch_completes": true,
+      "earliest_first_batch_completion_lower_ms": 1930.336836,
+      "iteration": 1,
+      "latest_first_init_upper_ms": 14.424140599999998,
+      "per_gpu": [
+        {
+          "batch": 0,
+          "final_task_id": 95,
+          "first_batch_completion_host_bracket_ms": [
+            1930.336836,
+            1930.354429
+          ],
+          "gpu": 0,
+          "init_host_bracket_ms": [
+            0.3057482,
+            0.32334120000000155
+          ]
+        },
+        {
+          "batch": 1,
+          "final_task_id": 191,
+          "first_batch_completion_host_bracket_ms": [
+            1932.0017659999999,
+            1932.018006
+          ],
+          "gpu": 1,
+          "init_host_bracket_ms": [
+            3.141726100000003,
+            3.157966100000003
+          ]
+        },
+        {
+          "batch": 2,
+          "final_task_id": 287,
+          "first_batch_completion_host_bracket_ms": [
+            1934.144082,
+            1934.159521
+          ],
+          "gpu": 2,
+          "init_host_bracket_ms": [
+            6.172439899999997,
+            6.187878899999998
+          ]
+        },
+        {
+          "batch": 3,
+          "final_task_id": 383,
+          "first_batch_completion_host_bracket_ms": [
+            1943.3802970000002,
+            1943.396277
+          ],
+          "gpu": 3,
+          "init_host_bracket_ms": [
+            14.408160599999999,
+            14.424140599999998
+          ]
+        }
+      ],
+      "warmup": false
+    }
+  ],
+  "rule": "latest first-init upper host bracket < earliest first-own-batch-final-task lower host bracket",
+  "scope": "same-GPU event offsets plus that GPU's host origin bracket; no cross-device event subtraction",
+  "status": "PARALLEL_START_PROVEN"
+}

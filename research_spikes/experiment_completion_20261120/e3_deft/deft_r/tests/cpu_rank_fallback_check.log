@@ -1,0 +1,5 @@
+DAG nodes=956 profiled=816 fallback nodes={'task 1': 1, 'task 5': 1, 'task 9': 1, 'task 13': 1, 'INIT': 136}
+critical path: fallback 0 -> 368.497 ms, fallback 1 -> 369.497 ms
+max |slack(fallback 0) - slack(fallback 1)| over profiled tasks = 0.000000 ms
+profiled tasks with zero slack (critical) = 228; slack quantiles ms: p10=0.00, p25=0.00, p50=17.86, p75=44.66, p90=80.39
+VERDICT: fallback exercised but slack unchanged

@@ -1,0 +1,11 @@
+{
+  "files": {
+    "CPU_VALIDATION.json": "0ec81fb89022e3f3fb8406301d3fadc8bab4dac508fab808fcbd168cb10d2f6f",
+    "HANDOFF_TO_CODEX.md": "222ddb9c13d01e04f3ba42c46c82a78994a5ef59746cfcdadc6a73ad26bf9c91",
+    "README.md": "b5bdefd6e79905e8aa1983f414fc8f3bc0d013351d4b0da06e80054090fbc91b",
+    "cpu_tests.log": "369acc8c7144dbc5182234c360930a1a465e1a18eae28cc6475c85bb1ca1c8a3",
+    "run_contract.py": "15725c54ed13952424f91a152282566242524d57c40555c578988d566a3f241b",
+    "test_run_contract.py": "bd0e01a297671e06cafae24114ff74be318d4f0cd4e2818b2e5595acfa2a90fd"
+  },
+  "status": "CPU_TOOLING_HANDOFF_NOT_GPU_EVIDENCE"
+}

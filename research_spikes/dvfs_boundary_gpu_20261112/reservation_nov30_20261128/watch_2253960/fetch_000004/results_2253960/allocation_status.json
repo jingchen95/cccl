@@ -1,0 +1,38 @@
+{
+  "status": "STARTUP_FAILED",
+  "formal_result": false,
+  "allocation_job": "2253960",
+  "allocation_deadline_utc": "2026-11-30T17:00:00+00:00",
+  "freeze": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json",
+  "steps": [
+    {
+      "name": "startup",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/bundle/launch/startup_diagnostic.py",
+        "--boundary-root",
+        "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112",
+        "--freeze",
+        "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json",
+        "--freeze-sha256",
+        "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9",
+        "--node-receipt",
+        "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/results_2253960/node.json",
+        "--node-receipt-sha256",
+        "aebeb2a2091881983b13cf3fbc706ba5d1d0c778ef10fbfc8811e8094a75ff61",
+        "--nvidia-smi",
+        "/usr/bin/nvidia-smi",
+        "--nvidia-smi-sha256",
+        "b5f7f696f1d8b7ad033ebb4fedbda38afd58f9913ad8c31f0bf23066ec9dc62c",
+        "--timing-budget-seconds",
+        "24100",
+        "--process-timeout-seconds",
+        "600",
+        "--output",
+        "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/results_2253960/startup"
+      ],
+      "exit_code": 1
+    }
+  ]
+}

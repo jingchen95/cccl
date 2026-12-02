@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_PREPARATION_NOT_COMPILED",
+  "scope": "private propagation-dense driver; old curves nominal only",
+  "files": {
+    "phase_boundary.cu": "7e221c1dbb38bb7bb81bc6c872737180bf4cfc0151559fd4b975c515ba4d1b9d",
+    "reference.py": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+    "test_reference.py": "2eb7adac6015f03a0545a8d5291526c3ee4d19b7e8808c43c39d5394237a9002",
+    "build_sm80.sh": "d5eee73b94f0e62874dff3e37f9f6d0ab5606f5d23323fc0a8922de76117a6ff",
+    "INTERFACE.md": "de528dd8aa95e77b6ffa83838f48274dac22003e253ed844f18a85b938fc9bd9",
+    "cpu_validation.json": "77c3565aed85b8d00531770ab1631fbe9316a73b7d973a4e936d44cb284738d6",
+    "ROOT_SOURCE_REVISION.json": "546ac31647f3db455e5f40403dc4dbeeeb6e7d4c884858f156f68c212ca837c0"
+  },
+  "source_reference": "research_spikes/planned_gcn_stf/src/planned_gcn_stf.cu",
+  "source_reference_sha256": "358342a29ef0879884453f48abda6ddf7517dbd9e460064aeb390ccd606e73a7",
+  "actual_gpu_evidence": false,
+  "base_manifest": "superseded_before_enqueue_cleanup/PREPARATION_MANIFEST.json",
+  "root_revision": "ROOT_SOURCE_REVISION.json"
+}

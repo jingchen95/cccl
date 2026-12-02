@@ -1,0 +1,39 @@
+{
+  "status": "BUILD_IDENTITY_ACCEPTED_RETENTION_SUCCESSOR_PREPARED_GPU_NOT_RUN",
+  "binary_sha256": "5378ab29ff8120373aa660195f41cb4b96f946f24f17dd6118d82c2a771f7cdc",
+  "build_manifest_sha256": "67db5d606d1c9863ee005c2078c7c92b5430151e0d714a92863a6a66cf032f26",
+  "snapshot_files_verified": 2685,
+  "snapshot_compile_dependencies_verified": 600,
+  "toolchain_dependencies_frontend_recorded_node_pending": 487,
+  "delivered_cpu_tests": 3,
+  "delivered_suite_rerun": false,
+  "additional_retention_signal_smoke_tests": 1,
+  "runner_sha256": "45461fad9cb11c8826987cf0ce93c237f5a4f9b8d7819ecb5665fed7266236c4",
+  "ready_chain_manifest_sha256": "c1a22949385979787c7b35195abe5be21aa67564df29a09b77f36a9b438bd1cd",
+  "changed_chain_runtime_files": [
+    "scripts/run_chol_blackwell.sh"
+  ],
+  "scientific_parameters_changed": false,
+  "gpu_run": false,
+  "job_submitted": false,
+  "original_delivery_preserved": true,
+  "ready_chain_deployed": false,
+  "next_deployment": "Package ready_chain plus unchanged cpu_tree/BUILD_MANIFEST; refresh deployment file map rather than altering original Nancy deployment",
+  "walltime_policy": {
+    "requested_hours": 7,
+    "granite_node_max_hours": [
+      24,
+      48,
+      168
+    ],
+    "source": "https://www.grid5000.fr/w/Nancy:Hardware#granite"
+  },
+  "remaining_actual_node_gates": [
+    "driver/library loading and sudo-g5k",
+    "gnu/store dependency visibility",
+    "actual memory.total admission",
+    "staged numerical verification",
+    "calibration/materialization and copy-source",
+    "freeze/five blocks/formal analysis"
+  ]
+}

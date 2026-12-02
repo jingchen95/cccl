@@ -1,0 +1,17 @@
+build_inputs.tar.gz: OK
+short_run/CMakeLists.txt: OK
+short_run/README.md: OK
+short_run/chuc_e4_probe.oar: OK
+short_run/data/compare_checksums.py: OK
+short_run/data/default_k4.csv: OK
+short_run/data/gcn_run_contract.py: OK
+short_run/data/heft_k4_uniform_1140.csv: OK
+short_run/data/heft_k4_uniform_1260.csv: OK
+short_run/data/heft_k4_uniform_1410.csv: OK
+short_run/data/inputs.json: OK
+short_run/prepare_inputs.py: OK
+short_run/run_probe.py: OK
+src/nvml_clock_controller.cuh: OK
+src/planned_cholesky.cu: OK
+src_stream/planned_gcn_stf.cu: OK
+bash: -c: line 15: syntax error: unexpected end of file

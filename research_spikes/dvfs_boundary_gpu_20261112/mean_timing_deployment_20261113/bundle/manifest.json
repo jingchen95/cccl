@@ -1,0 +1,19 @@
+{
+  "files": {
+    "ACTUAL_COMPONENT_AMENDMENT.txt": "c51c2f75d241575a518f947776c872982757477f6e62d7ddd252fa0b033bb00f",
+    "launch/HANDOFF.txt": "40a347783c4a93a7fd788e95d855ebec354d9977f206d4bc5f33e57424728bfa",
+    "launch/SOURCE_MANIFEST.json": "94222a2559cd35ed21af9dd45fcb51311edcf5ae7ccc7c2cceebd481921a1298",
+    "launch/run_allocation.py": "64f9ceaf6e74c9b4f2c62e0cd6c2acffc559a0613349c4bdd61694b70ca07f14",
+    "launch/run_oar_entry.sh": "d4d31badfa7acdd05d8ce33555acb2759e322174be4e67e8b7950babdb9657bb",
+    "launch/startup_diagnostic.py": "d50d43c1dfd1a210e1478756ace76ac9f015f7a1d33dc0fbb161ec07255483eb"
+  },
+  "freeze_path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json",
+  "freeze_sha256": "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9",
+  "gpu_executed": false,
+  "physical_plans": 66,
+  "schema_version": 1,
+  "scientific_params": "same original roles/search/control rules; all measured request calls included; GPUinterleaving matched",
+  "superseded_cancelled_job": 2248645,
+  "timing_budget_seconds": 24100,
+  "walltime_seconds": 25200
+}

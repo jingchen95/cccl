@@ -1,0 +1,8 @@
+index,family,plan,csv
+0,own,own_k2_dp_s10,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_own/own_k2_dp_s10.csv
+1,own,own_k2_fmax,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_own/own_k2_fmax.csv
+2,own,own_k2_dpmean_s10,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_own/own_k2_dpmean_s10.csv
+3,heft,heft_k1_fmax,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_heft/heft_k1_fmax.csv
+4,heft,heft_k2_fmax,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_heft/heft_k2_fmax.csv
+5,own,own_k2_dp_s5,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_own/own_k2_dp_s5.csv
+6,heft,default_k2,/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/admitted/plans_blackwell_heft/default_k2.csv

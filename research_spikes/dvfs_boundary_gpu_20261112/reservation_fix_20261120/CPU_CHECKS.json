@@ -1,0 +1,23 @@
+{
+  "status": "CPU_CHECKS_PASS",
+  "checks": [
+    "OAR_delay_23_seconds",
+    "delay_15_minutes",
+    "delay_20_minutes_rejected",
+    "expired_rejected",
+    "naive_time_rejected",
+    "no_job_rejected",
+    "bash_syntax",
+    "scientific_environment_and_original_entry_unchanged",
+    "existing_node_receipt_clipped_to_same_absolute_end"
+  ],
+  "gpu_executed": false,
+  "submitted": false,
+  "script_files": {
+    "reservation_deadline.py": "acce7d559fe5a162a24b67512f16300bb5513d16e8d7283ea2b16072082e3466",
+    "timing_fixed_end.template.oar": "bfbc76f8bb5349d73bdc2c1525fed00173598311663e4cb2b0f122e236af08cc"
+  },
+  "unchanged_freeze_sha256": "1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9",
+  "unchanged_source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+  "unchanged_binary_sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414"
+}

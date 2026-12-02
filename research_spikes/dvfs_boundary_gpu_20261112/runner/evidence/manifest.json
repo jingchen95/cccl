@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "CPU_ONLY_HANDOFF",
+  "formal_result": false,
+  "files": {
+    "HANDOFF_TO_CODEX.md": "f31d6ccdb8541d01958b16ac8d9b0f6a5c30bbba646dfe1234f9f4c1c95a22d0",
+    "README.md": "85892bacdc748cfee9b555b482d0dbdd9c0db1ce3c504f72e065503bf1821f38",
+    "test_output.txt": "67a6d342cc8523b8f15b15565df3fda13dae2f7c5b1d3d2defd68eeef6cf5d6b",
+    "test_receipt.json": "7b9fc8963b827ecbc181641a95281f95bf979d6b6f5345a918c4c8b99b5b7bd0",
+    "test_validate_evidence.py": "e64bfbca14bf33698598668939c6163234c657e9b4359bfa9686388400eb711f",
+    "validate_evidence.py": "f5245636cb10ac1150e9585a55b864b163005162a2f097a21da34c19fc4c50ff"
+  }
+}

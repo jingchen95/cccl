@@ -1,0 +1,64 @@
+{
+  "status": "CPU_PREPARATION_VALIDATED_NOT_GPU_RESULT",
+  "components": [
+    {
+      "directory": "analysis",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research_spikes/dvfs_boundary_gpu_20261112/analysis",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.11960570799999999,
+      "log": "research_spikes/dvfs_boundary_gpu_20261112/analysis_tests_root.log",
+      "log_sha256": "6550c381799ba6b8a85a932e9824ca1a90c1ebfca5fbdb3f0cbed439c60c0c2a"
+    },
+    {
+      "directory": "executor",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research_spikes/dvfs_boundary_gpu_20261112/executor",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.20755674999999998,
+      "log": "research_spikes/dvfs_boundary_gpu_20261112/executor_tests_root.log",
+      "log_sha256": "408352f7a8d237bff2650bac454ef4076b73cdd1a5ea6a4c91a7c0b88bae7c4d"
+    },
+    {
+      "directory": "model",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research_spikes/dvfs_boundary_gpu_20261112/model",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.12681266700000005,
+      "log": "research_spikes/dvfs_boundary_gpu_20261112/model_tests_root.log",
+      "log_sha256": "6b4d66e0c3d21d22267b9b7dde1507040990124bb880200983d475d9caa7a2e1"
+    }
+  ],
+  "bash_syntax": "PASS",
+  "python_syntax": "PASS",
+  "formal_result": false,
+  "benefit_magnitude_stop_rule": null,
+  "previous_cpu_results_preserved": true
+}

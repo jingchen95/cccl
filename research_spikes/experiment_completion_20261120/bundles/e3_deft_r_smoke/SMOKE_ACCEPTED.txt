@@ -1,0 +1,10 @@
+smoke_job=304887
+reviewed_utc=2026-11-29T15:56:29.784095+00:00
+smoke_results_manifest_sha256=b50f4821abc91a31fe910b59c3ed7a235e6fbddc942138c97f761e3c83ef2570
+formal_bundle_manifest_sha256=1a4386bc9cad233f04bee9f154292734966a152b7bf82b4453ab83860f7ed6de
+decision=APPROVED_TO_RUN_GATED_FORMAL_BUNDLE
+The original smoke verdict remains SMOKE_ISSUES. The four-GPU windows and all 816 task identities were checked locally on the original timed smoke outputs.
+The original DEFT source hash was confirmed. ELAPSED follows ctx.finalize() and the CUDA event elapsed-time check.
+Accept a flagged timed exit 139 only for HEFT-G or HEFT-PT, with the completion and four-GPU coverage evidence. Ranking additionally requires the configuration to have passed a separate numerical check with exit 0.
+The formal allocation first runs the new CHECK_RESULT=1 calibration and the DEFT numerical gates. A failure of calibration, HEFT or any native DEFT-R configuration stops before formal timing. Unverified oracle timings remain diagnostics.
+Local wiring checks pass. The corrected numerical path will be tested on the node before the five formal blocks.

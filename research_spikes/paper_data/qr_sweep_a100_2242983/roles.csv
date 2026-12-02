@@ -1,0 +1,4 @@
+role,plan,slack_pct,predicted_deadline_ms,predicted_feasible,predicted_margin,generation_picks_at_this_slack,same_as_generation,hardware_deadline_ms,measured_median_time_ms,strict
+selected_s5,heft_k4_uniform_1335,5.0,6721.784015572489,True,0.003890376894849861,heft_k4_dp_s5;heft_k4_dpmean_s5,False,6817.500468450001,6764.930002,True
+selected_s10,heft_k4_uniform_1260,10.0,7041.868968694989,True,0.004329197292950518,heft_k4_dp_s10;heft_k4_dpmean_s10;heft_k4_static_s10,False,7142.143347900001,7094.422004,True
+selected_s15,heft_k4_uniform_1200,15.0,7361.953921817488,True,0.005069320543666746,heft_k4_dp_s15;heft_k4_dpmean_s15,False,7466.7862273499995,7391.487535,True

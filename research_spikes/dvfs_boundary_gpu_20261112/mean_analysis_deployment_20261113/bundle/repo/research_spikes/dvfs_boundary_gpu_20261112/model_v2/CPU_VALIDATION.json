@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "CPU_TESTS_PASS",
+  "ended_utc": "2026-11-13T10:38:55.671949+00:00",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "research_spikes/dvfs_boundary_gpu_20261112/model_v2",
+    "-p",
+    "test_model.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests": 8,
+  "fixture_scope": "SYNTHETIC_ONLY",
+  "actual_gpu_data_accepted": false,
+  "gpu_run": false,
+  "frozen": false,
+  "output_status": "DRAFT_NOT_FROZEN",
+  "source_sha256": {
+    "model.py": "d0d16d5311be541233d2a021340746cdc7e84eff79282c194efcc7db09daac56",
+    "prepare.py": "29c876b552c206474aab864d1bab2bdc66c1012b48336cf6c48ed691623c8875",
+    "test_model.py": "8fc2cc83bc1e33f82590f348ab0502323b15881b3a46846fe49affaab1d17e5b",
+    "README.md": "2095c60a1a467dec097d1322cf58e07f5402822dce9825f250c4d7fb9ff0796d",
+    "HANDOFF_TO_CODEX.md": "22190a69158fe28f3688cd9d6259fff37267c0d7c5b471939c88c1ee712f5d73"
+  },
+  "log_sha256": "ca824ef0a411c7b4c3d104da8bfa1f9aa507faa494b7d519e360500f4590c5a0"
+}

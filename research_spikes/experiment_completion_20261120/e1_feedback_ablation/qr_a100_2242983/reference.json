@@ -1,0 +1,31 @@
+{
+ "plan": "heft_k4_uniform_1410",
+ "plan_sha256": "09ac17cc0842ddc560b8d1881d8e806fce24ba9e84c951cdf99d784d30b2d198",
+ "measured_median_time_ms": 6492.857589,
+ "measured_median_energy_j": 8483.74,
+ "predicted_by_variant": {
+  "L_raw": {
+   "time_ms": 6403.553288878793,
+   "energy_j": 7848.247727111221,
+   "switches": 0
+  },
+  "L_cal": {
+   "time_ms": 6392.999769599993,
+   "energy_j": 7822.907450567472,
+   "switches": 0
+  },
+  "F_raw": {
+   "time_ms": 6421.889116198983,
+   "energy_j": 7856.462177750666,
+   "switches": 0
+  },
+  "F_cal": {
+   "time_ms": 6401.6990624499895,
+   "energy_j": 7826.80473376427,
+   "switches": 0
+  }
+ },
+ "hardware_deadline_rule": "(1 + s/100) x median measured T(reference) over the same 5 blocks; strict iff median T <= deadline",
+ "predicted_deadline_rule": "(1 + s/100) x T_hat(reference) re-scored under the SAME variant; predicted and measured deadlines never mixed in selection",
+ "reference_eligible": true
+}

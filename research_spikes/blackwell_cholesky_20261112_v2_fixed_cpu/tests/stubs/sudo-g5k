@@ -1,0 +1,4 @@
+#!/bin/bash
+# SYNTHETIC self-test stub: run the command as the current user
+[[ ${1:-} == -n ]] && shift  # sudo-g5k takes no -n; tolerated
+exec "$@"

@@ -1,0 +1,193 @@
+{
+  "status": "VALID_RUN_EVIDENCE",
+  "formal_result": false,
+  "synthetic": false,
+  "independent_full_size_accuracy_proven": false,
+  "structure_sha256": "3774587cd18ea31dd93ab302ce6ebf0355d5046e3c5c0e973d9ff8c6775369a7",
+  "configuration": {
+    "propagation_steps": 8,
+    "dense_steps": 16,
+    "rows": 64,
+    "nnz_per_row": 4,
+    "features": 8,
+    "batches": 12,
+    "gpus": 4,
+    "slots_per_gpu": 2,
+    "warmup": 1,
+    "repeats": 2,
+    "clock_sample_ms": 0,
+    "trace": true,
+    "verify": true,
+    "dump_full": true,
+    "allow_clocks": true
+  },
+  "raw": {
+    "0": {
+      "time_ms": 198.638675,
+      "energy_mj": 66944.0,
+      "per_gpu_energy_mj": {
+        "0": 18516.0,
+        "1": 16120.0,
+        "2": 15978.0,
+        "3": 16330.0
+      },
+      "ending_clock_mhz": {
+        "0": 1410.0,
+        "1": 1410.0,
+        "2": 1005.0,
+        "3": 1410.0
+      }
+    },
+    "1": {
+      "time_ms": 53.336104,
+      "energy_mj": 7474.0,
+      "per_gpu_energy_mj": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 7474.0
+      },
+      "ending_clock_mhz": {
+        "0": 1005.0,
+        "1": 1410.0,
+        "2": 1410.0,
+        "3": 1410.0
+      }
+    },
+    "2": {
+      "time_ms": 61.492879,
+      "energy_mj": 7972.0,
+      "per_gpu_energy_mj": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 7972.0,
+        "3": 0.0
+      },
+      "ending_clock_mhz": {
+        "0": 1410.0,
+        "1": 1005.0,
+        "2": 1410.0,
+        "3": 1005.0
+      }
+    }
+  },
+  "memory": {
+    "0": {
+      "gpu": "0",
+      "uuid": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6",
+      "pci_bus": "0000:06:00.0",
+      "total_bytes": "42404806656",
+      "free_before_bytes": "41958047744",
+      "known_data_bytes": "10756",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "free_after_bytes": "41945464832"
+    },
+    "1": {
+      "gpu": "1",
+      "uuid": "GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6",
+      "pci_bus": "0000:46:00.0",
+      "total_bytes": "42404806656",
+      "free_before_bytes": "41958047744",
+      "known_data_bytes": "10756",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "free_after_bytes": "41945464832"
+    },
+    "2": {
+      "gpu": "2",
+      "uuid": "GPU-b4a24c79-9706-c54e-90e9-6de330e89874",
+      "pci_bus": "0000:85:00.0",
+      "total_bytes": "42404806656",
+      "free_before_bytes": "41958047744",
+      "known_data_bytes": "10756",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "free_after_bytes": "41945464832"
+    },
+    "3": {
+      "gpu": "3",
+      "uuid": "GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db",
+      "pci_bus": "0000:C7:00.0",
+      "total_bytes": "42404806656",
+      "free_before_bytes": "41958047744",
+      "known_data_bytes": "10756",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "free_after_bytes": "41945464832"
+    }
+  },
+  "trace": {
+    "trace": true,
+    "spans": 912,
+    "origins": 12,
+    "alignment_scope": "per-GPU event domain plus host origin bracket; no cross-GPU exact alignment"
+  },
+  "clocks": {
+    "sampling": false,
+    "clock_attainment_proven": false
+  },
+  "verification": {
+    "verification": true,
+    "reproducibility": "recorded moments and fixed-index FP32 samples equal",
+    "independent_full_size_accuracy_proven": false,
+    "records": 36,
+    "samples": 2304
+  },
+  "tiny_gate": null,
+  "evidence_sha256": {
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/clock_samples.csv": "750110ccb8a60a023d4a75791c9a9d590534336ab0d200c0355ef9ac494a4ea5",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/execution.txt": "56371355b7b0285e3d0816c7d7edc8b71ea229c1e30234c337920d81d519a900",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/memory.csv": "15f876012fbb1e8a447ef5d8b5eccd94a2b70c6074e612eb84843478daf6f768",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b0.f32": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b1.f32": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b10.f32": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b11.f32": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b2.f32": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b3.f32": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b4.f32": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b5.f32": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b6.f32": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b7.f32": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b8.f32": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i0_b9.f32": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b0.f32": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b1.f32": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b10.f32": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b11.f32": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b2.f32": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b3.f32": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b4.f32": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b5.f32": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b6.f32": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b7.f32": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b8.f32": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i1_b9.f32": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b0.f32": "7ae7b5135a74cc58866e8c8be08574058bc0c2d37df1de7d29602dff2cf6fda6",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b1.f32": "42def811e2c496a4a63e68b0f992ec7632e325efa06532227467955154c54608",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b10.f32": "83aa0cefc8c94c6cde97501026fbda085899214bb247f59a3802db2b7db5f48f",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b11.f32": "0a53e4575ef07949b0b48c99f49713aeb571a3770c65c9a270c6823b9a3dd971",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b2.f32": "b566c11e8202e6a2bea934c0b59cb300630d640c6444e94fcdd4aa7d7524535d",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b3.f32": "cd05fd47e46ea765e957f84935366f4c69dd784566414c8711584ab1f47bd43c",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b4.f32": "235ff62c7a279e51d12c43cb21ec8bed51d3a843acc83efad25845005b75288a",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b5.f32": "727a45f1adad4a52e449854160fab400af7972accb9212a77b8eb15fa886a364",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b6.f32": "bd7d576e978e3fd79f0a9bc30d7f69b41af2ffa26232ef120a49187728110479",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b7.f32": "bdffbb1e8ebecfabc720ddccfda782bec19367870eb0fc74d1cc42395e42828a",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b8.f32": "1e40e80bb692400a60cebdb8649d9a1d9fc17d438c1601d774d297eb8b3d4a0f",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/output_i2_b9.f32": "0e2b7df6e5037516e98b9b60e5d528e8f43533f43188d8f4ef69bc97269fc97e",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/raw_runs.csv": "1bedf63a0d18c21d322e88e15a87b4dad70b49db9ecca8676d71022fb7e6ae0e",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/samples.csv": "32e7052d8e45ee8d3a6e54e25fb6c824a3a859dbd04616099e0f25a7c06163b2",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/switches.csv": "fe4efa934e8516460f14a431fc57182a9b5ab8e0c86d127186d0439013178f0e",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/task_trace.csv": "623f1006832c39c46f0c3802c6c7422848e167b32527ed4d84be7a77b71b65da",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/trace_origins.csv": "f28d84c21c97ed822082a14b06f4d5c36da83af58996af9a0ed85ceb4177dcc2",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/application/verification.csv": "bf05085cf94b95798f8baae5e3894a3312167dc2a387e813ac1f74172d2bb8fe",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/argv.json": "41866c1c1f66c0009145aed36ede779d0a810b7e9cbb42c00149546ef6a2fb47",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/contract.json": "dcd2412767c74333ec84311bfb30633718ed7d6cdc0ee369610551f2bf4e96d2",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/invocation.json": "2d092740c6b5a8175d1f036f942406035f5a76abd9d6ce4f3d3d6570cce93394",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_dynamic/run/process_result.json": "9a964701882f14d145494a23c73f289fad9801b6915aab5eb7333d5b59a25170",
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/node.json": "eb6ddeaff12b896ef218d7545b7d82db4715e3a1bcd7f947e7143046cf6b87b0"
+  },
+  "limits": "one process only; campaign freeze/roles/all-five-block integrity remain separate; cleanup checked through the bound wrapper receipt"
+}

@@ -1,0 +1,14 @@
+platform L40S: trsm factor 1.0, staging 0.0 GB/s, copies 14.3 GB/s
+L40S cholesky qr_12x12_tile4096: 18 candidates, 12 distinct plans -> ../qr_campaign_20261029/plans_l40s_heft (default k4: 71633.7 ms, 39057.51 J; deadline reference 53930.5 ms)
+  default_k1                   k=1 slack=   - regions=  1 T=201363.6 E=32243.82 J sw=0
+  default_k2                   k=2 slack=   - regions=627 T=115358.6 E=34592.10 J sw=0
+  default_k4                   k=4 slack=   - regions=627 T= 71633.7 E=39057.51 J sw=0
+  heft_k1_fmax                 k=1 slack=   - regions=  1 T=201363.6 E=32243.82 J sw=0
+  heft_k2_fmax                 k=2 slack=   - regions=615 T=103846.0 E=32750.09 J sw=0
+  heft_k4_fmax                 k=4 slack=   - regions=645 T= 53930.5 E=33392.50 J sw=0
+  heft_k4_uniform_s5           k=4 slack= 5.0 regions=645 T= 56614.2 E=32612.19 J sw=0
+  heft_k4_dp_s5                k=4 slack= 5.0 regions=645 T= 53994.6 E=33288.86 J sw=21
+  heft_k4_uniform_s10          k=4 slack=10.0 regions=645 T= 59297.8 E=31841.22 J sw=0
+  heft_k4_dp_s10               k=4 slack=10.0 regions=645 T= 59322.9 E=31788.42 J sw=13
+  heft_k4_uniform_s15          k=4 slack=15.0 regions=645 T= 60894.5 E=31565.22 J sw=0
+  heft_k4_dp_s15               k=4 slack=15.0 regions=645 T= 59339.1 E=31781.63 J sw=11

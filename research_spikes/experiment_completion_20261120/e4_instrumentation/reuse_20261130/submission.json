@@ -1,0 +1,22 @@
+{
+  "status": "SUBMITTED",
+  "job_id": 2254496,
+  "utc": "2026-11-30T20:58:43.383500+01:00",
+  "remote": "/home/jchen/g5k/e4_reuse_20261130",
+  "walltime_seconds": 3600,
+  "binaries": {
+    "qr": "bbd4a21022af5d1afbb45a46381d74182e6f32ee3c035454faaa82c41a4ca5a1",
+    "gcn": "cf0fb4c8e1107d16512c2420a17ae4793da5ea7b584d63ad0bd926cb62bdb237"
+  },
+  "scheduler": {
+    "state": "Waiting",
+    "queue": "default",
+    "message": "R=32,W=1:0:0,J=B,N=e4-reuse-cost,P=inria-bso,T=monitor=prom_.*default_metrics",
+    "scheduled_start": null,
+    "assigned_network_address": [],
+    "walltime": null
+  },
+  "stdout": "OAR_JOB_ID=2254496\n",
+  "stderr": "",
+  "returncode": 0
+}

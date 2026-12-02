@@ -1,0 +1,531 @@
+--- ../blackwell_cholesky_20261112_cpu/tools/freeze_chol.py	2026-11-12 17:20:36
++++ tools/freeze_chol.py	2026-11-12 21:27:46
+@@ -1,72 +1,113 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ """Structure-aware freeze of the Blackwell Cholesky campaign after materialization, BEFORE any formal timing (private copy of
+-qr_campaign_20261029/freeze_qr.py, base hash in ../BASE_SOURCES.sha256). Kept from the base: every distinct plan of every
+-family must be materialized and verified, its own region_edges.csv is imported and the plan re-scored with the calibrated
+-simulator, deadlines D_s = (1 + s/100) x T_ref(frozen), re-selection by lowest frozen energy among predicted-feasible plans,
+-qr_buffers=n/a for Cholesky, per-family timing ownership. Changed for this protocol, each a STOP when violated:
+-- transport staged end to end: runner token transport=staged and summary transport=STAGED_D2H_H2D (never direct_src);
+-- full binary sha256 (no prefix), equal for both families and the calibration; GPU count and name from the runner;
+-- admission from the node's actual memory.total (admission.json ADMITTED, not PENDING) and the generation record's
+-  simulator / cost / input hashes equal to the tree that freezes;
+-- the actual copy-source check (copy_source.check) MATCH for every plan; MISSING or MISMATCH stops the freeze;
+-- fixed reference heft_k2_fmax, fixed families/budgets/blocks, M=0; an empty feasible set returns the reference;
+-- physical plans deduplicated across families by plan hash with every role kept;
+-- the protocol's controls are fixed in the timing set before timing: the reference, admitted default k2 and owner k2 at
+-  f_max, the one-GPU f_max plan, per budget the model-selected uniform and per-GPU static plans on the selected plan's
+-  placement/cut, and for a returned island its fixed-cut mean-clock plan. A required control that is missing is a STOP.
++qr_campaign_20261029/freeze_qr.py, base hash in ../BASE_SOURCES.sha256; v2 after Codex's review of v1). Kept from the base:
++every distinct plan of every family is materialized and verified, its own region_edges.csv imported and the plan re-scored
++with the calibrated simulator; D_s = (1 + s/100) x T_ref(frozen); re-selection by lowest frozen energy among predicted-
++feasible plans; qr_buffers=n/a; one owner family per physical plan. Every item below is a STOP:
++- entry snapshot (snapshot.check: tools, scripts, plans, CPU tree) and the runner sha256 of every environment.txt;
++- calibration receipt: its files re-read, hashed and the factors recomputed (calibrate_chol.verify_receipt);
++- generation records (heft, own, heft1, ctl): CPU-tree identity, campaign identity, fixed reference; the admitted manifest is
++  the generated one minus exactly the admission's exclusions; the ctl record names this calibration and snapshot;
++- per materialized run: runner token transport=staged, verify=1, repetitions 2; run_log exactly the family's plans, exit 0;
++  summary identity (STAGED_D2H_H2D, inline, publish none, drain, device input, 1 + 2 replays); verification_0/1/2 each with
++  status=PASS, diagonal_ok=true, skipped_tasks=0, positions > 0 and finite 0 <= backward_error <= threshold, finite
++  residual (a summary PASS alone is not accepted); raw_runs exactly iterations 0 warm-up, 1, 2 measured, batch 1, finite;
++  executor regions and the executor's task -> region -> GPU map (task_regions.csv, region_handles.csv; VERIFY_* copy-out
++  tasks excluded, any other extra task a STOP) equal to the plan;
++  region edges = data + copy-order; copy sources MATCH (copy_source.check);
++- controls: per budget, on the SELECTED plan's cut (same fingerprint: placement, order, regions, lanes), the f_max plan, the
++  lowest-frozen-energy feasible uniform and per-GPU static plans of that cut, and for a returned island its dpmean on the
++  same cut; plus the reference, admitted default k2 / owner k2 f_max and the one-GPU f_max plan. Missing = STOP;
++- the per-block timing order: one seeded permutation of all timed physical plans across families per block, written before
++  timing (timing_order_block_<b>.csv: index, family, plan, csv), each plan once per block, owner family kept.
+ SYNTHETIC inputs are refused unless --allow-synthetic; the output is then labelled SYNTHETIC and is not a freeze.
+-  usage: freeze_chol.py --campaign ADMITTED_DIR --materialize DIR --calibration calibration.json --binary-sha SHA256 --out DIR
++  usage: freeze_chol.py --campaign ADMITTED --controls ADMITTED_CTL --materialize DIR --calibration calibration.json
++                        --snapshot snapshot.json --binary-sha SHA256 --out DIR [--allow-synthetic]
+ """
+ import argparse
+-import json
+ import csv
+ import datetime
++import json
+ import math
++import random
+ import sys
+ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
++import calibrate_chol  # noqa: E402
+ import campaign  # noqa: E402
+ import copy_source  # noqa: E402
+ import model  # noqa: E402
++import snapshot  # noqa: E402
+ import workloads  # noqa: E402
+ from executor_structure import import_region_edges, plan_from_executor_csv  # noqa: E402
+ from simulator import simulate  # noqa: E402
+ 
+ ONE_GPU_CONTROL = "heft_k1_fmax"
+ FIXED_CONTROLS = (campaign.REFERENCE, "default_k2", "own_k2_fmax", ONE_GPU_CONTROL)
++ORDER_SEED = "blackwell-cholesky-v2-block-{b}"
++VERIFICATION_ITERATIONS = (0, 1, 2)
+ 
+ 
+-def check_run(fam, name, run, csv_path, used, s, problems):
+-    """Execution identity of one materialization run (summary, plan file, verification, raw rows)."""
+-    exp = dict(campaign.SUMMARY_IDENTITY, **campaign.STEPS["verify"])
+-    problems += [f"{fam}/{name}: summary {k}={s.get(k)!r} (expected {v!r})" for k, v in exp.items() if s.get(k) != v]
+-    if not used.exists() or campaign.sha(used) != campaign.sha(csv_path):
+-        problems.append(f"{fam}/{name}: the plan file the runner used differs from the admitted plan")
+-    vers = sorted(run.glob("verification_*.txt"))
+-    if len(vers) != 3:
+-        problems.append(f"{fam}/{name}: {len(vers)} verification records (expected 3)")
+-    for v in vers:
+-        r = campaign.kv(v)
+-        try:
+-            be, th = float(r.get("backward_error", "nan")), float(r.get("threshold", "nan"))
+-        except ValueError:
+-            be, th = math.nan, math.nan
+-        if not (math.isfinite(be) and math.isfinite(th) and 0 <= be <= th):
+-            problems.append(f"{fam}/{name}: {v.name} backward error {r.get('backward_error')} not finite or above threshold {r.get('threshold')}")
++def finite(x):
++    try:
++        return math.isfinite(float(x))
++    except (TypeError, ValueError):
++        return False
++
++
++def check_verification(tag, run, problems):
++    files = sorted(f.name for f in run.glob("verification_*.txt"))
++    if files != [f"verification_{i}.txt" for i in VERIFICATION_ITERATIONS]:
++        problems.append(f"{tag}: verification records {files}, expected one per iteration {list(VERIFICATION_ITERATIONS)}")
++        return
++    for i in VERIFICATION_ITERATIONS:
++        r = campaign.kv(run / f"verification_{i}.txt")
++        ok = r.get("status") == "PASS" and r.get("diagonal_ok") == "true" and r.get("skipped_tasks") == "0" \
++            and str(r.get("positions", "")).isdigit() and int(r["positions"]) > 0 \
++            and all(finite(r.get(k)) for k in ("backward_error", "threshold", "sampled_scaled_residual"))
++        if ok:
++            be, th, res = float(r["backward_error"]), float(r["threshold"]), float(r["sampled_scaled_residual"])
++            ok = th > 0 and 0 <= be <= th and res >= 0
++        if not ok:
++            problems.append(f"{tag}: verification_{i} not a valid PASS (status {r.get('status')}, diagonal_ok {r.get('diagonal_ok')}, "
++                            f"skipped {r.get('skipped_tasks')}, positions {r.get('positions')}, backward {r.get('backward_error')} / threshold {r.get('threshold')})")
++
++
++def check_raw(tag, run, iterations, problems):
++    """raw_runs.csv rows exactly (iteration, warm-up flag) in order, batch 1, finite positive time and energy."""
+     rows = list(csv.DictReader(open(run / "raw_runs.csv"))) if (run / "raw_runs.csv").exists() else []
+-    if len(rows) != 3 or sorted(r["warmup"] for r in rows) != ["0", "0", "1"] or any(r["batch_repetitions"] != "1" for r in rows) \
+-            or not all(campaign.finite_positive(r["makespan_ms"]) and campaign.finite_positive(r["total_gpu_energy_mj"]) for r in rows):
+-        problems.append(f"{fam}/{name}: raw_runs {len(rows)} rows; expected 1 warm-up + 2 measured, batch 1, finite positive")
++    got = [(r.get("iteration"), r.get("warmup"), r.get("batch_repetitions")) for r in rows]
++    want = [(str(i), "1" if i == 0 else "0", "1") for i in iterations]
++    if got != want or not all(campaign.finite_positive(r["makespan_ms"]) and campaign.finite_positive(r["total_gpu_energy_mj"]) for r in rows):
++        problems.append(f"{tag}: raw_runs {got} -- expected exactly {want} with finite positive time and energy")
++        return []
+     return rows
+ 
+ 
++def executor_map_fingerprint(run, plan_csv):
++    """The executor's own task -> (region, GPU) map of the plan's computation tasks, in the cut_fingerprint form (symbols from
++    logical_tasks.csv, GPUs from region_handles.csv). In verification mode planned_cholesky adds VERIFY_* copy-out tasks
++    (ids beyond the factorisation) to the regions; they are excluded here, and any other extra task is reported.
++    -> (fingerprint, extra non-verification tasks)."""
++    import hashlib
++    ids = {int(r["task_id"]) for r in csv.DictReader(open(plan_csv))}
++    sym = {int(r["task_id"]): r["symbol"] for r in csv.DictReader(open(run / "logical_tasks.csv"))}
++    gpu = {int(r["region_id"]): int(r["gpu"]) for r in csv.DictReader(open(run / "region_handles.csv"))}
++    pairs = [(int(r["task_id"]), int(r["region_id"])) for r in csv.DictReader(open(run / "task_regions.csv"))]
++    extra = sorted(sym.get(t, f"task {t}") for t, _ in pairs if t not in ids and not sym.get(t, "").startswith("VERIFY_"))
++    rows = sorted((t, sym[t], reg, gpu[reg]) for t, reg in pairs if t in ids)
++    return hashlib.sha256(json.dumps(rows).encode()).hexdigest(), extra
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+-    ap.add_argument("--campaign", type=Path, required=True, help="admission output: plans_blackwell_<family>/ and admission.json")
+-    ap.add_argument("--materialize", type=Path, required=True, help="<family>/runs/<plan>/ and <family>/environment.txt")
++    ap.add_argument("--campaign", type=Path, required=True, help="admission output: plans_blackwell_{heft,own,heft1}/ and admission.json")
++    ap.add_argument("--controls", type=Path, required=True, help="admission output of the ctl family: plans_blackwell_ctl/ and admission.json")
++    ap.add_argument("--materialize", type=Path, required=True, help="<family>/runs/<plan>/, <family>/environment.txt, <family>/run_log.csv")
+     ap.add_argument("--calibration", type=Path, required=True)
++    ap.add_argument("--snapshot", type=Path, required=True)
+     ap.add_argument("--binary-sha", required=True)
+     ap.add_argument("--out", type=Path, required=True)
+     ap.add_argument("--allow-synthetic", action="store_true", help="CPU self-test only")
+@@ -78,56 +119,70 @@
+     model.DEFAULT_REGION_DEPS = True
+     p = campaign.platform()
+     problems, synthetic = [], False
+-    # --- campaign-level identity: admission, generation records, calibration
+-    adm = json.loads((a.campaign / "admission.json").read_text()) if (a.campaign / "admission.json").exists() else {}
+-    if not str(adm.get("status", "")).startswith("ADMITTED"):
+-        problems.append(f"admission status {adm.get('status')!r}: actual node capacity not admitted")
+-    for fam in campaign.FAMILIES + (campaign.CALIBRATION_FAMILY,):
+-        rec_path = a.campaign / f"plans_{campaign.PLATFORM.lower()}_{fam}" / "generation_record.json"
+-        rec = json.loads(rec_path.read_text()) if rec_path.exists() else {}
+-        if rec.get("simulator_sha256") != campaign.sim_source_hashes():
+-            problems.append(f"{fam}: generation simulator hashes differ from this tree")
+-        if rec.get("cost_inputs_sha256") != campaign.cost_input_hashes() or rec.get("input_sha256") != campaign.input_hashes():
+-            problems.append(f"{fam}: generation cost/input hashes differ from this tree")
++    problems += snapshot.check(a.snapshot, a.allow_synthetic)
++    snap = json.loads(a.snapshot.read_text()) if a.snapshot.exists() else {}
++    if snap.get("binary_sha256") != a.binary_sha:
++        problems.append(f"binary {a.binary_sha} is not the entry snapshot's {snap.get('binary_sha256')}")
++    cal, more = calibrate_chol.verify_receipt(a.calibration, snap, p, a.allow_synthetic)
++    problems += more
++    cal = cal or {}
++    synthetic |= str(cal.get("status", "")).startswith("SYNTHETIC") or bool(snap.get("synthetic"))
++    # --- generation records and admission
++    dirs = {fam: a.campaign / f"plans_{campaign.PLATFORM.lower()}_{fam}" for fam in campaign.FAMILIES + (campaign.CALIBRATION_FAMILY,)}
++    dirs[campaign.CONTROL_FAMILY] = a.controls / f"plans_{campaign.PLATFORM.lower()}_{campaign.CONTROL_FAMILY}"
++    admissions = {}
++    for top in (a.campaign, a.controls):
++        adm = json.loads((top / "admission.json").read_text()) if (top / "admission.json").exists() else {}
++        if not str(adm.get("status", "")).startswith("ADMITTED"):
++            problems.append(f"{top.name}: admission status {adm.get('status')!r}: actual node capacity not admitted")
++        admissions.update(adm.get("families", {}))
++    for fam, d in dirs.items():
++        rec = json.loads((d / "generation_record.json").read_text()) if (d / "generation_record.json").exists() else {}
++        diff = campaign.tree_differences(rec, p)
++        if diff:
++            problems.append(f"{fam}: generation CPU-tree identity differs from this tree: {diff}")
+         if rec.get("identity") != campaign.identity():
+             problems.append(f"{fam}: generation identity differs from campaign.py")
+         if rec.get("reference", {}).get("plan") != campaign.REFERENCE:
+             problems.append(f"{fam}: generation reference {rec.get('reference', {}).get('plan')!r}")
++        if fam == campaign.CONTROL_FAMILY and (rec.get("calibration_sha256") != (campaign.sha(a.calibration) if a.calibration.exists() else None)
++                                             or rec.get("snapshot_sha256") != (campaign.sha(a.snapshot) if a.snapshot.exists() else None)):
++            problems.append("ctl: controls were generated from another calibration / snapshot")
+         for f, h in rec.get("plans_sha256", {}).items():
+-            path = rec_path.parent / (f if f != "manifest.csv" else "manifest_generated.txt")
+-            if path.exists() and campaign.sha(path) != h:
+-                problems.append(f"{fam}/{f}: admitted plan differs from the generated plan")
+-        gen_path = rec_path.parent / "manifest_generated.txt"
+-        if not gen_path.exists() or "manifest.csv" not in rec.get("plans_sha256", {}):
+-            problems.append(f"{fam}: generated manifest or its recorded hash missing")
++            path = d / (f if f != "manifest.csv" else "manifest_generated.txt")
++            if f != "manifest.csv" and not path.exists():
++                continue
++            if f == "manifest.csv" and fam == campaign.CONTROL_FAMILY:
++                continue
++            if not path.exists() or campaign.sha(path) != h:
++                problems.append(f"{fam}/{f}: admitted file differs from the generated one")
++        gen_path = d / "manifest_generated.txt"
++        if not gen_path.exists():
++            problems.append(f"{fam}: generated manifest missing")
+         else:
+-            excluded = {p_ for p_, v in adm.get("families", {}).get(rec_path.parent.name, {}).items() if v.get("fits") is False}
+-            generated = list(csv.DictReader(open(gen_path)))
+-            admitted = list(csv.DictReader(open(rec_path.parent / "manifest.csv")))
+-            if admitted != [m for m in generated if m["plan"] not in excluded]:
++            excluded = {p_ for p_, v in admissions.get(d.name, {}).items() if v.get("fits") is False}
++            if list(csv.DictReader(open(d / "manifest.csv"))) != [m for m in csv.DictReader(open(gen_path)) if m["plan"] not in excluded]:
+                 problems.append(f"{fam}: admitted manifest is not the generated manifest minus the admission's exclusions {sorted(excluded)}")
+-    cal = json.loads(a.calibration.read_text()) if a.calibration.exists() else {}
+-    if cal.get("binary_sha256") != a.binary_sha or cal.get("plan") != f"{campaign.CALIBRATION_PLAN}.csv" or cal.get("transport") != campaign.TRANSPORT_SUMMARY:
+-        problems.append(f"calibration identity: binary {cal.get('binary_sha256')}, plan {cal.get('plan')}, transport {cal.get('transport')}")
+-    kinds = cal.get("kinds", {})
+-    if sorted(kinds) != sorted(f"{k}_{campaign.TILE}" for k in ("POTRF", "TRSM", "SYRK", "GEMM")) or \
+-            not all(v.get("applied") and campaign.finite_positive(v.get("factor")) for v in kinds.values()):
+-        problems.append("calibration: the four kinds with finite positive applied factors are required")
+-    if str(cal.get("status", "")).startswith("SYNTHETIC"):
+-        synthetic = True
+-    p.kind_time_factor = {k: float(v["factor"]) for k, v in kinds.items() if k in p.curves and campaign.finite_positive(v.get("factor"))}
++    p.kind_time_factor = {k: float(v["factor"]) for k, v in cal.get("kinds", {}).items() if k in p.curves and campaign.finite_positive(v.get("factor"))}
+     dag = workloads.cholesky(campaign.SPIKES / "cost_calibration" / "inputs" / campaign.INPUT)
+-    plans, roles, binaries, by_sha = {}, [], set(), {}
+-    exclusions = {fam: sorted(p_ for p_, v in adm.get("families", {}).get(f"plans_{campaign.PLATFORM.lower()}_{fam}", {}).items() if v.get("fits") is False)
+-                  for fam in campaign.FAMILIES}
+-    for fam in campaign.FAMILIES:
+-        pdir, mdir = a.campaign / f"plans_{campaign.PLATFORM.lower()}_{fam}", a.materialize / fam
++    plans, roles, by_sha = {}, [], {}
++    families = campaign.FAMILIES + (campaign.CONTROL_FAMILY,)
++    for fam in families:
++        pdir, mdir = dirs[fam], a.materialize / fam
++        manifest = list(csv.DictReader(open(pdir / "manifest.csv"))) if (pdir / "manifest.csv").exists() else []
++        files = [m for m in manifest if m["file"]]
++        for m in manifest:
++            roles.append({"role": m["alias"] or m["plan"], "plan": m["plan"], "family": fam, "policy": m["policy"], "k": int(m["k"]),
++                          "slack_pct": float(m["slack_pct"]) if m["slack_pct"] else None})
++        if not files and fam == campaign.CONTROL_FAMILY:
++            continue  # every same-cut control equals an admitted plan: nothing to materialize
+         env = campaign.kv(mdir / "environment.txt") if (mdir / "environment.txt").exists() else {}
+         tokens = campaign.env_tokens(env)
+         synthetic |= campaign.is_synthetic(env)
+-        binaries.add(env.get("binary_sha256", "missing"))
+         if env.get("binary_sha256") != a.binary_sha:
+             problems.append(f"{fam}: materialization binary {env.get('binary_sha256')} != {a.binary_sha}")
++        if env.get("runner_sha256") != snap.get("runner_sha256"):
++            problems.append(f"{fam}: runner script {env.get('runner_sha256')} is not the snapshot's runner")
+         for key, val in dict(campaign.ENV_TOKENS, verify="1", repetitions=campaign.STEPS["verify"]["measured_iterations"]).items():
+             if tokens.get(key) != val:
+                 problems.append(f"{fam}: environment {key}={tokens.get(key)!r} (expected {val!r})")
+@@ -136,63 +191,74 @@
+         status = (mdir / "status.txt").read_text().strip() if (mdir / "status.txt").exists() else "missing"
+         if status != "PASS":
+             problems.append(f"{fam}: runner status {status}")
+-        exits = {r["plan"]: r["exit_code"] for r in csv.DictReader(open(mdir / "exit_codes.csv"))} if (mdir / "exit_codes.csv").exists() else {}
+-        for m in csv.DictReader(open(pdir / "manifest.csv")):
+-            role = {"role": m["alias"] or m["plan"], "plan": m["plan"], "family": fam, "policy": m["policy"], "k": int(m["k"]),
+-                    "slack_pct": float(m["slack_pct"]) if m["slack_pct"] else None}
+-            roles.append(role)
+-            if not m["file"]:
+-                continue
+-            name, csv_path, run = m["plan"], pdir / m["file"], mdir / "runs" / m["plan"]
+-            if exits.get(name) != "0":
+-                problems.append(f"{fam}/{name}: runner exit code {exits.get(name)!r}"); continue
++        log = list(csv.DictReader(open(mdir / "run_log.csv"))) if (mdir / "run_log.csv").exists() else []
++        if sorted(r["plan"] for r in log) != sorted(m["plan"] for m in files) or any(r["exit_code"] != "0" for r in log):
++            problems.append(f"{fam}: run_log {[(r['plan'], r['exit_code']) for r in log]} is not each admitted plan once with exit 0")
++        for m in files:
++            name, csv_path, run = m["plan"], pdir / m["file"], mdir / "runs" / m["plan"]
++            tag = f"{fam}/{name}"
+             if not (run / "summary.txt").exists():
+-                problems.append(f"{fam}/{name}: not materialized"); continue
++                problems.append(f"{tag}: not materialized"); continue
+             s = campaign.kv(run / "summary.txt")
+-            rows = check_run(fam, name, run, csv_path, mdir / "plans" / m["file"], s, problems)
++            exp = dict(campaign.SUMMARY_IDENTITY, **campaign.STEPS["verify"])
++            problems += [f"{tag}: summary {k}={s.get(k)!r} (expected {v!r})" for k, v in exp.items() if s.get(k) != v]
++            used = mdir / "plans" / m["file"]
++            if not used.exists() or campaign.sha(used) != campaign.sha(csv_path):
++                problems.append(f"{tag}: the plan file the runner used differs from the admitted plan")
++            check_verification(tag, run, problems)
++            rows = check_raw(tag, run, VERIFICATION_ITERATIONS, problems)
+             plan = plan_from_executor_csv(csv_path)
+             gpus = {r.gpu for r in plan.regions}
+             clocks = {r.mhz for r in plan.regions}
+             if plan.k != int(m["k"]) or not gpus <= set(range(campaign.GPUS)) or len(gpus) != int(m["k"]):
+-                problems.append(f"{fam}/{name}: plan uses GPUs {sorted(gpus)} but declares k={m['k']} on a {campaign.GPUS}-GPU node")
++                problems.append(f"{tag}: plan uses GPUs {sorted(gpus)} but declares k={m['k']} on a {campaign.GPUS}-GPU node")
+             if not clocks <= set(campaign.GRID) | ({0} if m["policy"] == "default" else set()):
+-                problems.append(f"{fam}/{name}: clocks {sorted(clocks - set(campaign.GRID))} off the declared grid")
++                problems.append(f"{tag}: clocks {sorted(clocks - set(campaign.GRID))} off the declared grid")
+             if s.get("computation_regions") != str(len(plan.regions)) or s.get("materialized_regions") != str(len(plan.regions)):
+-                problems.append(f"{fam}/{name}: executor regions {s.get('computation_regions')}/{s.get('materialized_regions')} vs plan {len(plan.regions)}")
+-            n_copy, _n_pub, mism = import_region_edges(plan, run, publish_mode="none") if (run / "region_edges.csv").exists() else (0, 0, ["missing region_edges.csv"])
++                problems.append(f"{tag}: executor regions {s.get('computation_regions')}/{s.get('materialized_regions')} vs plan {len(plan.regions)}")
++            cut = campaign.cut_fingerprint(csv_path)
++            try:
++                ex_cut, extra = executor_map_fingerprint(run, csv_path)
++                if ex_cut != cut:
++                    problems.append(f"{tag}: the executor's task -> region -> GPU map differs from the plan's cut")
++                if extra:
++                    problems.append(f"{tag}: executor tasks outside the plan that are not verification copy-outs: {extra[:5]}")
++            except (OSError, KeyError, ValueError) as error:
++                problems.append(f"{tag}: executor structure files unreadable: {error}")
++            if not (run / "region_edges.csv").exists():
++                problems.append(f"{tag}: region_edges.csv missing"); continue
++            _n, _p, mism = import_region_edges(plan, run, publish_mode="none")
+             if mism:
+-                problems.append(f"{fam}/{name}: {len(mism)} release mismatches in region_edges"); continue
++                problems.append(f"{tag}: {len(mism)} release mismatches in region_edges"); continue
+             region_of = {t: r.id for r in plan.regions for t in r.tasks}
+             data = {(region_of[q], region_of[t.id]) for t in dag.tasks for q in dag.preds[t.id] if region_of[q] != region_of[t.id]}
+             erows = list(csv.DictReader(open(run / "region_edges.csv")))
+             edges = {(int(r["from_region"]), int(r["to_region"])) for r in erows}
+             marked = {(int(r["from_region"]), int(r["to_region"])) for r in erows if r["copy_order"] == "1"}
+             if len(erows) != len(edges) or len(erows) != int(s.get("region_edges", -1)):
+-                problems.append(f"{fam}/{name}: {len(erows)} edge rows ({len(edges)} distinct) vs summary region_edges={s.get('region_edges')}")
++                problems.append(f"{tag}: {len(erows)} edge rows ({len(edges)} distinct) vs summary region_edges={s.get('region_edges')}")
+             if edges != data | marked:
+-                problems.append(f"{fam}/{name}: edges are not data + copy-order edges ({len(edges - data - marked)} unexplained, {len(data - edges)} data edges missing)")
++                problems.append(f"{tag}: edges are not data + copy-order edges ({len(edges - data - marked)} unexplained, {len(data - edges)} data edges missing)")
+             if len(marked - data) != int(s.get("copy_order_edges", -1)):
+-                problems.append(f"{fam}/{name}: {len(marked - data)} copy-order edges beyond data vs summary copy_order_edges={s.get('copy_order_edges')}")
++                problems.append(f"{tag}: {len(marked - data)} copy-order edges beyond data vs summary copy_order_edges={s.get('copy_order_edges')}")
+             cs = copy_source.check(csv_path, run, dag, p)
+             if cs["status"] != "MATCH":
+-                problems.append(f"{fam}/{name}: copy-source {cs['status']}: {cs.get('detail', '')}")
++                problems.append(f"{tag}: copy-source {cs['status']}: {cs.get('detail', '')}")
+             plan_sha = campaign.sha(csv_path)
+-            if plan_sha in by_sha:  # the same physical plan already materialized by an earlier family: one owner, roles kept
+-                plans[by_sha[plan_sha]]["aliases"].append(f"{fam}/{name}")
++            if plan_sha in by_sha:
++                plans[by_sha[plan_sha]]["aliases"].append(tag)
+                 continue
+             res = simulate(plan, dag, p)
+             if not (math.isfinite(res.time_ms) and math.isfinite(res.energy_mj)):
+-                problems.append(f"{fam}/{name}: non-finite frozen prediction"); continue
++                problems.append(f"{tag}: non-finite frozen prediction"); continue
+             by_sha[plan_sha] = name
+-            plans[name] = {"family": fam, "policy": m["policy"], "k": int(m["k"]), "aliases": [], "plan_sha256": plan_sha,
++            plans[name] = {"family": fam, "policy": m["policy"], "k": int(m["k"]), "aliases": [], "plan_sha256": plan_sha, "csv": str(csv_path.resolve()),
++                           "cut_fingerprint": cut, "clock_pattern": campaign.clock_pattern(csv_path), "clocks_mhz": sorted(clocks),
+                            "structure_sha256": campaign.sha(run / "region_edges.csv"), "peer_copies_sha256": cs.get("peer_copies_sha256"),
+                            "copy_source": {k: v for k, v in cs.items() if k != "detail"}, "regions": len(plan.regions), "copy_order_edges": len(marked - data),
+-                           "qr_buffers": s.get("qr_buffers"), "clocks_mhz": sorted(clocks),
+-                           "generation_prediction": {"time_ms": float(m["pred_time_ms"]), "energy_mj": float(m["pred_energy_mj"])},
++                           "qr_buffers": s.get("qr_buffers"), "generation_prediction": {"time_ms": float(m["pred_time_ms"]), "energy_mj": float(m["pred_energy_mj"])},
+                            "frozen": {"time_ms": res.time_ms, "energy_mj": res.energy_mj, "switches": res.switches},
+                            "materialized_verification_ms": [float(r["makespan_ms"]) for r in rows]}
+-    if len(binaries) != 1:
+-        problems.append(f"binary not unique across families: {binaries}")
+     if synthetic and not a.allow_synthetic:
+         problems.append("SYNTHETIC inputs: refused (CPU self-tests use --allow-synthetic)")
+     for x in problems[:60]:
+@@ -204,102 +270,107 @@
+         for al in v["aliases"]:
+             physical[al] = n
+     role_plan = {}
+-    for r in roles:  # role -> physical plan (manifest alias -> family plan -> cross-family owner)
++    for r in roles:
+         r["physical_plan"] = physical.get(f"{r['family']}/{r['plan']}")
+         role_plan[f"{r['family']}/{r['role']}"] = r["physical_plan"]
+     ref = campaign.REFERENCE
+     if ref not in plans or plans[ref]["family"] != "heft":
+         sys.exit(f"STOP: reference plan {ref} not materialized by the heft family")
+-    t_ref = plans[ref]["frozen"]["time_ms"]
+-    e_ref = plans[ref]["frozen"]["energy_mj"]
++    t_ref, e_ref = plans[ref]["frozen"]["time_ms"], plans[ref]["frozen"]["energy_mj"]
+ 
+-    def feasible(n, dl):
+-        return plans[n]["frozen"]["time_ms"] <= dl * (1 - campaign.MARGIN)
+-
+     def lowest(cands, dl):
+-        feas = sorted((n for n in cands if feasible(n, dl)), key=lambda n: plans[n]["frozen"]["energy_mj"])
+-        return feas
++        return sorted((n for n in cands if plans[n]["frozen"]["time_ms"] <= dl * (1 - campaign.MARGIN)), key=lambda n: plans[n]["frozen"]["energy_mj"])
+ 
++    candidates = [n for n in plans if plans[n]["family"] in campaign.FAMILIES]  # ctl plans are controls, never returned roles
+     selected_roles, control_roles = [], []
+     for s_ in campaign.SLACKS:
+         dl = (1 + s_ / 100) * t_ref
+-        feas = lowest(plans, dl)
++        feas = lowest(candidates, dl)
+         best = feas[0] if feas else ref
+-        sel = {"role": f"selected_s{s_:g}", "slack_pct": s_, "plan": best, "predicted_deadline_ms": dl, "margin_rule": campaign.MARGIN,
+-               "predicted_margin": (dl - plans[best]["frozen"]["time_ms"]) / dl, "predicted_feasible": bool(feas),
+-               "predicted_energy_vs_reference_pct": 100 * (plans[best]["frozen"]["energy_mj"] / e_ref - 1),
+-               "runner_up": feas[1] if len(feas) > 1 else None, "note": None if feas else "empty feasible set: the reference is returned, no predicted saving",
+-               "generation_picks_at_this_slack": sorted({r["physical_plan"] for r in roles if r["slack_pct"] == s_ and r["physical_plan"]})}
+-        selected_roles.append(sel)
+-        fam, k = plans[best]["family"], plans[best]["k"]
+-        prefix = {"heft": "heft", "own": "own"}[fam]
+-        same_cut = [n for n in plans if plans[n]["family"] == fam and plans[n]["k"] == k] + \
+-                   [n for n in plans if any(al.startswith(f"{fam}/") for al in plans[n]["aliases"]) and plans[n]["k"] == k]
+-        policies_of = {n: {r["policy"] for r in roles if r["physical_plan"] == n and r["family"] == fam} for n in set(same_cut)}
+-        uniform = sorted(n for n, pol in policies_of.items() if pol & {f"{prefix}+uniform", f"{prefix}_fmax"})
+-        static = sorted(n for n, pol in policies_of.items() if pol & {f"{prefix}+static", f"{prefix}+uniform", f"{prefix}_fmax"})
++        selected_roles.append({"role": f"selected_s{s_:g}", "slack_pct": s_, "plan": best, "predicted_deadline_ms": dl, "margin_rule": campaign.MARGIN,
++                               "predicted_margin": (dl - plans[best]["frozen"]["time_ms"]) / dl, "predicted_feasible": bool(feas),
++                               "predicted_energy_vs_reference_pct": 100 * (plans[best]["frozen"]["energy_mj"] / e_ref - 1),
++                               "runner_up": feas[1] if len(feas) > 1 else None, "clock_pattern": plans[best]["clock_pattern"],
++                               "note": None if feas else "empty feasible set: the reference is returned, no predicted saving"})
++        if plans[best]["policy"] == "default" or plans[best]["k"] != 2:
++            sys.exit(f"STOP: selected {best} for s={s_:g} has no same-cut clock controls (default or k!=2): protocol controls cannot be closed")
++        pool = [n for n in plans if plans[n]["cut_fingerprint"] == plans[best]["cut_fingerprint"]]
++        fmax = [n for n in pool if plans[n]["clock_pattern"] == "uniform" and plans[n]["clocks_mhz"] == [campaign.F_MAX]]
++        uniform = [n for n in pool if plans[n]["clock_pattern"] == "uniform"]
++        static = [n for n in pool if plans[n]["clock_pattern"] in ("uniform", "static")]
++        if not fmax or len(uniform) < 1 or len(static) < 1:
++            sys.exit(f"STOP: same-cut controls of {best} missing (f_max {fmax}, uniform {uniform}, static {static})")
++        cut = {"cut_of": best, "cut_fingerprint": plans[best]["cut_fingerprint"], "pool": sorted(pool)}
++        control_roles.append(dict(cut, role=f"fmax_cut_control_s{s_:g}", slack_pct=s_, plan=fmax[0]))
+         for kind, cands in (("uniform", uniform), ("static", static)):
+-            if not cands:
+-                sys.exit(f"STOP: no materialized {kind} plan on the selected placement {fam} k={k} for s={s_:g}: required control missing")
+             f_ = lowest(cands, dl)
+-            control_roles.append({"role": f"{kind}_control_s{s_:g}", "slack_pct": s_, "placement": f"{fam} k={k}", "candidates": cands,
+-                                  "plan": f_[0] if f_ else None, "note": None if f_ else f"no {kind} plan on the selected placement is predicted feasible"})
+-        if any(r["policy"] == f"{prefix}+dp" for r in roles if r["physical_plan"] == best):
+-            mean_role = f"{fam}/{best.replace('_dp_', '_dpmean_')}"
+-            if role_plan.get(mean_role) is None:
+-                sys.exit(f"STOP: island {best} returned for s={s_:g} but its mean-clock control {mean_role} is not materialized")
+-            control_roles.append({"role": f"meanclock_control_s{s_:g}", "slack_pct": s_, "island": best, "plan": role_plan[mean_role],
+-                                  "generation_role": mean_role})
++            control_roles.append(dict(cut, role=f"{kind}_cut_control_s{s_:g}", slack_pct=s_, candidates=sorted(cands), plan=f_[0] if f_ else None,
++                                      note=None if f_ else f"no {kind} plan on this cut is predicted feasible"))
++        if plans[best]["clock_pattern"] == "island":
++            dp_roles = [r["role"] for r in roles if r["physical_plan"] == best and r["policy"].endswith("+dp")]
++            means = {role_plan.get(f"{plans[best]['family']}/{r.replace('_dp_', '_dpmean_')}") for r in dp_roles}
++            means.discard(None)
++            if len(means) != 1:
++                sys.exit(f"STOP: island {best} returned for s={s_:g} but its mean-clock control is not materialized ({dp_roles})")
++            mean = means.pop()
++            if plans[mean]["cut_fingerprint"] != plans[best]["cut_fingerprint"]:
++                sys.exit(f"STOP: mean-clock control {mean} of island {best} is on another cut")
++            control_roles.append(dict(cut, role=f"meanclock_cut_control_s{s_:g}", slack_pct=s_, island=best, plan=mean))
+     fixed = []
++    excluded = {fam: {p_ for p_, v in admissions.get(dirs[fam].name, {}).items() if v.get("fits") is False} for fam in campaign.FAMILIES}
+     for c in FIXED_CONTROLS:
+         owner_fam = "own" if c.startswith("own") else "heft"
+         n = role_plan.get(f"{owner_fam}/{c}")
+         if n is None:
+-            if c in exclusions.get(owner_fam, []) and c != ref:
++            if c in excluded.get(owner_fam, set()) and c != ref:
+                 fixed.append({"role": f"control_{c}", "plan": None, "note": "excluded by the actual-capacity admission (recorded, not timed)"}); continue
+             sys.exit(f"STOP: required control {c} is neither materialized nor excluded by admission")
+         fixed.append({"role": f"control_{c}", "plan": n})
+     timed_roles = selected_roles + control_roles + fixed
+     timing_plans = sorted({r["plan"] for r in timed_roles if r.get("plan")})
+     roles_of = {n: sorted(r["role"] for r in timed_roles if r.get("plan") == n) for n in timing_plans}
+-    timing_by_family = {fam: [n for n in timing_plans if plans[n]["family"] == fam] for fam in campaign.FAMILIES}
+-    modes = {v.get("qr_buffers") for v in plans.values()}
+-    if modes != {"n/a"}:
+-        sys.exit(f"STOP: Cholesky plans must report qr_buffers=n/a: {modes}")
++    if {v.get("qr_buffers") for v in plans.values()} != {"n/a"}:
++        sys.exit("STOP: Cholesky plans must report qr_buffers=n/a")
++    order = {}
++    for b in range(1, campaign.BLOCKS + 1):
++        seq = list(timing_plans)
++        random.Random(ORDER_SEED.format(b=b)).shuffle(seq)
++        order[str(b)] = [{"index": i, "family": plans[n]["family"], "plan": n, "csv": plans[n]["csv"]} for i, n in enumerate(seq)]
+     status = ("SYNTHETIC self-test, NOT a freeze" if synthetic else
+-              f"FROZEN after materialization {a.materialize.name}, before timing; structure-aware, calibrated, copy sources checked")
++              f"FROZEN after materialization {a.materialize.name}, before timing; structure-aware, calibrated, copy sources and cuts checked")
+     doc = {"status": status, "frozen_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "identity": campaign.identity(), "qr_buffers": "n/a", "platform": campaign.PLATFORM, "factorization": "cholesky", "input": campaign.INPUT,
+-           "binary_sha256": a.binary_sha, "transport": campaign.TRANSPORT, "transport_summary": campaign.TRANSPORT_SUMMARY, "families": list(campaign.FAMILIES),
++           "binary_sha256": a.binary_sha, "runner_sha256": snap.get("runner_sha256"), "snapshot_sha256": campaign.sha(a.snapshot),
++           "transport": campaign.TRANSPORT, "transport_summary": campaign.TRANSPORT_SUMMARY, "families": list(families),
+            "reference": {"plan": ref, "frozen_time_ms": t_ref, "frozen_energy_mj": e_ref,
+                          "rule": "fixed HEFT k=2 at 2430 MHz; hardware deadline = (1 + s/100) x median measured T(reference) in the same job"},
+-           "timing": {"blocks": campaign.BLOCKS, "per_block": "one runner invocation per family with SHUF_SEED = block over that family's frozen list, 1 warm-up + 1 measured replay, batch 1, drain",
+-                      "tolerance": "1 % reported separately, never as feasibility"},
+-           "plans": plans, "roles": selected_roles, "control_roles": control_roles, "fixed_controls": fixed, "generation_roles": roles,
+-           "timing_plans": timing_plans, "timing_roles": roles_of, "timing_plans_by_family": timing_by_family,
+-           "controls": sorted({r["plan"] for r in control_roles + fixed if r.get("plan")}),
+-           "admission": {"capacity_bytes": adm.get("capacity_bytes"), "usable_bytes_per_gpu": adm.get("usable_bytes_per_gpu"), "excluded": exclusions,
+-                         "sha256": campaign.sha(a.campaign / "admission.json")},
++           "timing": {"blocks": campaign.BLOCKS, "per_block": "one runner invocation per block over timing_order_block_<b>.csv (all families interleaved), 1 warm-up + 1 measured replay, batch 1, drain",
++                      "order_rule": f"random.Random('{ORDER_SEED}').shuffle(sorted timing plans)", "tolerance": "1 % reported separately, never as feasibility"},
++           "timing_order": order, "plans": plans, "roles": selected_roles, "control_roles": control_roles, "fixed_controls": fixed, "generation_roles": roles,
++           "timing_plans": timing_plans, "timing_roles": roles_of, "controls": sorted({r["plan"] for r in control_roles + fixed if r.get("plan")}),
++           "admission": {"excluded": {f: sorted(v) for f, v in excluded.items()}, "sha256": {t.name: campaign.sha(t / "admission.json") for t in (a.campaign, a.controls)}},
+            "calibration": cal, "calibration_sha256": campaign.sha(a.calibration),
+-           "selection_rule": "per budget: lowest frozen energy among materialized plans with frozen T <= (1 + s/100) x T(reference), M=0; empty -> reference",
+-           "comparator_space": "the materialized pool of the two families on the declared 10-point grid; not a complete frequency frontier or an unrestricted oracle",
+-           "simulator_sha256": campaign.sim_source_hashes(), "tools_sha256": {f.name: campaign.sha(f) for f in sorted(Path(__file__).resolve().parent.glob("*.py"))},
+-           "inputs_sha256": {f"plans_{campaign.PLATFORM.lower()}_{fam}/manifest.csv": campaign.sha(a.campaign / f"plans_{campaign.PLATFORM.lower()}_{fam}" / "manifest.csv") for fam in campaign.FAMILIES}}
++           "selection_rule": "per budget: lowest frozen energy among materialized heft/own plans with frozen T <= (1 + s/100) x T(reference), M=0; empty -> reference",
++           "comparator_space": "the materialized heft/own pool on the declared 10-point grid plus same-cut clock controls; not a complete frequency frontier or an unrestricted oracle",
++           "tree": campaign.tree_identity(p)}
+     a.out.mkdir(parents=True, exist_ok=True)
+     campaign.dump(a.out / "frozen_predictions.json", doc)
+     (a.out / "frozen.sha256").write_text(f"{campaign.sha(a.out / 'frozen_predictions.json')}  frozen_predictions.json\n")
+     (a.out / "timing_plans.txt").write_text("\n".join(timing_plans) + "\n")
+-    for fam, names in timing_by_family.items():
+-        (a.out / f"timing_plans_{fam}.txt").write_text("".join(f"{n}\n" for n in names))
+-    print(f"{status}: {len(plans)} physical plans; reference {ref} {t_ref:.1f} ms; timing set {timing_plans} -> {a.out}")
++    for b, seq in order.items():
++        with open(a.out / f"timing_order_block_{b}.csv", "w", newline="") as f:
++            w = csv.DictWriter(f, fieldnames=["index", "family", "plan", "csv"], lineterminator="\n")
++            w.writeheader()
++            w.writerows(seq)
++    print(f"{status}: {len(plans)} physical plans; reference {ref} {t_ref:.1f} ms; timing set ({len(timing_plans)}) {timing_plans} -> {a.out}")
+     for r in selected_roles:
+-        print(f"  {r['role']:14s} -> {r['plan']:24s} margin {100 * r['predicted_margin']:6.3f} %  E {r['predicted_energy_vs_reference_pct']:+.2f} % vs ref  runner-up {r['runner_up']}"
++        print(f"  {r['role']:14s} -> {r['plan']:24s} [{r['clock_pattern']}] margin {100 * r['predicted_margin']:6.3f} %  E {r['predicted_energy_vs_reference_pct']:+.2f} % vs ref  runner-up {r['runner_up']}"
+               + (f"  ({r['note']})" if r["note"] else ""))
+     for r in control_roles + fixed:
+-        print(f"  {r['role']:22s} -> {r.get('plan')}" + (f"  ({r['note']})" if r.get("note") else ""))
++        print(f"  {r['role']:26s} -> {r.get('plan')}" + (f"  ({r['note']})" if r.get("note") else ""))
+     for n, v in plans.items():
+-        print(f"  {n:24s} gen {v['generation_prediction']['time_ms']:8.1f} -> frozen {v['frozen']['time_ms']:8.1f} ms  E {v['frozen']['energy_mj'] / 1000:7.1f} J"
+-              f"  copy-order {v['copy_order_edges']}  copies {v['copy_source']['model_copies']}" + (f"  aliases {v['aliases']}" if v["aliases"] else ""))
++        print(f"  {n:34s} {v['family']:4s} {v['clock_pattern']:8s} cut {v['cut_fingerprint'][:8]} frozen {v['frozen']['time_ms']:8.1f} ms  E {v['frozen']['energy_mj'] / 1000:7.1f} J"
++              + (f"  aliases {v['aliases']}" if v["aliases"] else ""))
+ 
+ 
+ if __name__ == "__main__":

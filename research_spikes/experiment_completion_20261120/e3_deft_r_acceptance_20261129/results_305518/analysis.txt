@@ -1,0 +1,30 @@
+our reference O_heft_k4_fmax: T=3088.7 ms E=1477.8 J (estimator B)
+  O_default_k4               [ours] T=3666.0 E=1646.9 rel=1.1869 EDP=6037.9 invalid_blocks=[] post_window_crash_blocks=[]
+  O_heft_k4_fmax             [ours] T=3088.7 E=1477.8 rel=1.0000 EDP=4565.1 invalid_blocks=[] post_window_crash_blocks=[]
+  O_heft_k4_uniform_s15      [ours] T=3537.3 E=1340.6 rel=1.1452 EDP=4743.8 invalid_blocks=[] post_window_crash_blocks=[]
+  O_own_k4_dp_s10            [ours] T=3243.4 E=1324.5 rel=1.0501 EDP=4295.9 invalid_blocks=[] post_window_crash_blocks=[]
+  O_own_k4_dpmean_s5         [ours] T=3095.3 E=1368.4 rel=1.0021 EDP=4235.4 invalid_blocks=[] post_window_crash_blocks=[]
+  O_own_k4_fmax              [ours] T=2968.9 E=1436.0 rel=0.9612 EDP=4263.3 invalid_blocks=[] post_window_crash_blocks=[]
+  D_G_energy                 [control] INVALID invalid_blocks=[3] post_window_crash_blocks=[1, 2, 3, 4, 5]
+  D_PT_energy                [control] T=3843.3 E=1415.4 rel=1.2443 EDP=5439.9 invalid_blocks=[] post_window_crash_blocks=[1, 2, 3, 4, 5]
+  D_R_e2dp                   [native_deft] T=3076.1 E=1465.3 rel=0.9959 EDP=4507.4 invalid_blocks=[] post_window_crash_blocks=[]
+  D_R_ed2p                   [native_deft] T=3076.5 E=1468.0 rel=0.9960 EDP=4516.1 invalid_blocks=[] post_window_crash_blocks=[]
+  D_R_edp                    [native_deft] T=3081.7 E=1469.1 rel=0.9977 EDP=4537.9 invalid_blocks=[] post_window_crash_blocks=[]
+  D_R_energy                 [native_deft] T=3123.3 E=1456.5 rel=1.0112 EDP=4549.2 invalid_blocks=[] post_window_crash_blocks=[]
+  D_R_time                   [native_deft] T=3083.8 E=1466.8 rel=0.9984 EDP=4522.3 invalid_blocks=[] post_window_crash_blocks=[]
+  D_heft                     [control] T=3085.0 E=1466.3 rel=0.9988 EDP=4523.5 invalid_blocks=[] post_window_crash_blocks=[]
+  planner selected_s5: own_k4_dpmean_s5 strict=True (5/5) saving=7.403199096733893
+  planner selected_s10: own_k4_dp_s10 strict=True (5/5) saving=10.371634105067429
+  planner selected_s15: heft_k4_uniform_s15 strict=True (4/5) saving=9.283954137401352
+  best_feasible_native_deft @ 5% (retrospective): D_R_energy saving=1.4371044526051535
+  best_feasible_native_deft @ 10% (retrospective): D_R_energy saving=1.4371044526051535
+  best_feasible_native_deft @ 15% (retrospective): D_R_energy saving=1.4371044526051535
+  best_feasible_baseline_pool @ 5% (retrospective): D_R_energy saving=1.4371044526051535
+  best_feasible_baseline_pool @ 10% (retrospective): D_R_energy saving=1.4371044526051535
+  best_feasible_baseline_pool @ 15% (retrospective): D_R_energy saving=1.4371044526051535
+  equal-time D_R_e2dp: DEFT T=3076.1 E=1465.3 | ours O_own_k4_fmax E=1435.9977315979004
+  equal-time D_R_ed2p: DEFT T=3076.5 E=1468.0 | ours O_own_k4_fmax E=1435.9977315979004
+  equal-time D_R_edp: DEFT T=3081.7 E=1469.1 | ours O_own_k4_fmax E=1435.9977315979004
+  equal-time D_R_energy: DEFT T=3123.3 E=1456.5 | ours O_own_k4_dpmean_s5 E=1368.3629908142088
+  equal-time D_R_time: DEFT T=3083.8 E=1466.8 | ours O_own_k4_fmax E=1435.9977315979004
+E3_TIMING_ANALYSED

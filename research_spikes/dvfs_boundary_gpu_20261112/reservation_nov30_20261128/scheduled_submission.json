@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-28T09:05:05.601731+00:00",
+  "argv": [
+    "/usr/bin/oarsub",
+    "-p",
+    "cluster='chuc'",
+    "-r",
+    "2026-11-30 10:00:00",
+    "-S",
+    "./timing_nov30_1000.oar"
+  ],
+  "returncode": 0,
+  "stdout": "OAR_JOB_ID=2253960\n# Advance reservation request: waiting for validation...\n# Reservation valid --> OK\n",
+  "stderr": "",
+  "status": "RESERVATION_ACCEPTED",
+  "job_id": 2253960,
+  "reservation_start_cet": "2026-11-30 10:00:00",
+  "reservation_end_cet": "2026-11-30 18:00:00",
+  "embedded_end_utc": "2026-11-30T17:00:00+00:00",
+  "walltime": "8:00:00",
+  "oar_record_after_acceptance": {
+    "state": "Waiting",
+    "reservation": "Scheduled",
+    "start_time": 1796029200,
+    "walltime": 28800,
+    "message": "R=32,W=8:0:0,J=R,N=boundary-fiveblocks-fixed-end,P=inria-bso,T=monitor=prom_.*default_metrics",
+    "properties": "(cluster='chuc') AND maintenance = 'NO'",
+    "reserved_hosts": [
+      "chuc-8.lille.grid5000.fr"
+    ],
+    "reserved_resource_states": [
+      "Alive"
+    ]
+  },
+  "files": {
+    "reservation_deadline.py": "acce7d559fe5a162a24b67512f16300bb5513d16e8d7283ea2b16072082e3466",
+    "timing_nov30_1000.oar": "d5be27ac4ffde394b02e19a8f4156d4e178ad3bfec1a66e62d0b1af94ddf9c86"
+  },
+  "scientific_parameters_unchanged": true
+}

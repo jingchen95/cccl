@@ -1,0 +1,7 @@
+platform L40S: trsm factor 1.0, staging 0.0 GB/s, copies 14.3 GB/s
+reference time 53930.52 ms of this family replaced by the campaign-wide 53930.50 ms
+L40S cholesky qr_12x12_tile4096: 6 candidates, 4 distinct plans -> ../qr_campaign_20261029/plans_l40s_heft1 (default k4: 71633.7 ms, 39057.51 J; deadline reference 53930.5 ms)
+  default_k4                   k=4 slack=   - regions=627 T= 71633.7 E=39057.51 J sw=0
+  heft1_k4_fmax                k=4 slack=   - regions=650 T= 53930.5 E=33392.50 J sw=0
+  heft1_k4_uniform_s5          k=4 slack= 5.0 regions=650 T= 56614.2 E=32612.19 J sw=0
+  heft1_k4_dp_s5               k=4 slack= 5.0 regions=650 T= 53994.6 E=33288.86 J sw=21

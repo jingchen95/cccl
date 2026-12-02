@@ -1,0 +1,13 @@
+plan,alias,policy,k,slack_pct,pred_time_ms,pred_energy_mj,pred_switches,splits,deadline_ms,file
+default_k1,,default,1,,85345.7,22462495,0,0,,default_k1.csv
+default_k2,,default,2,,42672.9,22462495,0,0;0,,default_k2.csv
+default_k4,,default,4,,21336.4,22462495,0,0;0;0;0,,default_k4.csv
+heft_k1_fmax,,heft_fmax,1,,85346.0,22466205,0,0,,heft_k1_fmax.csv
+heft_k2_fmax,,heft_fmax,2,,42673.2,22466229,0,0;0,,heft_k2_fmax.csv
+heft_k4_fmax,,heft_fmax,4,,21336.7,22466277,0,0;0;0;0,,heft_k4_fmax.csv
+heft_k4_uniform_s5,,heft+uniform,4,5.0,22102.0,16628659,0,0;0;0;0,22403.2,heft_k4_uniform_s5.csv
+heft_k4_uniform_s5,heft_k4_static_s5,heft+static,4,5.0,22102.0,16628659,0,0;0;0;0,22403.2,
+heft_k4_uniform_s5,heft_k4_uniform_s10,heft+uniform,4,10.0,22102.0,16628659,0,0;0;0;0,23470.1,
+heft_k4_uniform_s5,heft_k4_static_s10,heft+static,4,10.0,22102.0,16628659,0,0;0;0;0,23470.1,
+heft_k4_uniform_s5,heft_k4_uniform_s15,heft+uniform,4,15.0,22102.0,16628659,0,0;0;0;0,24536.9,
+heft_k4_uniform_s5,heft_k4_static_s15,heft+static,4,15.0,22102.0,16628659,0,0;0;0;0,24536.9,

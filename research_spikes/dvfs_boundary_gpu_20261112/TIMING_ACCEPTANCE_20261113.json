@@ -1,0 +1,23 @@
+{
+  "status": "TIMING_DELIVERY_CPU_INTEGRATED_ACTUAL_DATA_PENDING",
+  "original_tests_delivered": 6,
+  "original_suite_rerun": false,
+  "targeted_glue_tests": 4,
+  "all_declared_checks_pass": true,
+  "original_source_manifest_verified": true,
+  "original_timing_unchanged": true,
+  "gpu_run": false,
+  "actual_full_capture_read": false,
+  "real_freeze_created": false,
+  "accepted_validator_sha256": "b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5",
+  "interface_points": {
+    "null_roles": "all missing roles receive explicit reasons; choices preserved",
+    "node_ttl": "fresh receipt must cover actual whole timing budget plus cleanup; no lease extension",
+    "timestamp_precision": "explicit rounded validator in freeze/contracts/analysis, no GPU rerun for logs",
+    "diagnostic_pair": "late diagnostic vs same-cut mean additionally reported as exploratory",
+    "static_pool": "every timed same-K static, including neighbors/means/mixed unlocked0"
+  },
+  "glue_handoff": "timing_integration_20261113/HANDOFF_TO_CODEX.txt",
+  "next_claude_task_prepared": "research_spikes/CLAUDE_BLACKWELL_BUILD_TASK_20261113.txt",
+  "next_claude_start_confirmed": false
+}

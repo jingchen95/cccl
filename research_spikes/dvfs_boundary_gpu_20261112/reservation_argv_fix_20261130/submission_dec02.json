@@ -1,0 +1,41 @@
+{
+  "status": "RESERVATION_ACCEPTED",
+  "job_id": 2254495,
+  "start_cet": "2026-12-02T10:00:00+01:00",
+  "end_cet": "2026-12-02T18:00:00+01:00",
+  "audit": {
+    "status": "CPU_AUDIT_PASSED",
+    "freeze_sha256": "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c",
+    "plans": 66,
+    "blocks": 5,
+    "replayed": "VALID_RUN_EVIDENCE",
+    "startup_parallelism": "PARALLEL_START_PROVEN"
+  },
+  "launch_manifest_sha256": "a328d5bc98f0612cc32fa56a230716a178ef339aa15ad21b4b5ef0c166163a85",
+  "job_script_sha256": "4eedc0b54e4fc836048e2b8d7968c98cb64c7d61c03c65c8c4f6bf0cd3b239e7",
+  "scheduler": {
+    "state": "Waiting",
+    "reservation": "Scheduled",
+    "start_time": 1796202000,
+    "scheduled_start": 1796202000,
+    "walltime": 28800,
+    "message": "R=32,W=8:0:0,J=R,N=boundary-fiveblocks-argv-fix,P=inria-bso,T=monitor=prom_.*default_metrics",
+    "hosts": [
+      "chuc-6.lille.grid5000.fr"
+    ]
+  },
+  "submission": {
+    "argv": [
+      "/usr/bin/oarsub",
+      "-p",
+      "cluster='chuc' AND network_address IN ('chuc-4.lille.grid5000.fr','chuc-6.lille.grid5000.fr')",
+      "-r",
+      "2026-12-02 10:00:00",
+      "-S",
+      "./timing_dec02_1000.oar"
+    ],
+    "stdout": "OAR_JOB_ID=2254495\n# Advance reservation request: waiting for validation...\n# Reservation valid --> OK\n",
+    "stderr": "",
+    "rc": 0
+  }
+}

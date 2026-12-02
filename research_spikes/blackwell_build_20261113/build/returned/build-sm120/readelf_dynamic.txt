@@ -1,0 +1,36 @@
+
+Dynamic section at offset 0x1a01a0 contains 33 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libcublas.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcusolver.so.11]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcuda.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnvidia-ml.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64:/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib:/gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib]
+ 0x000000000000000c (INIT)               0x408000
+ 0x000000000000000d (FINI)               0x544ed0
+ 0x0000000000000019 (INIT_ARRAY)         0x59c000
+ 0x000000000000001b (INIT_ARRAYSZ)       40 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x59c028
+ 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x4003a0
+ 0x0000000000000005 (STRTAB)             0x4026b8
+ 0x0000000000000006 (SYMTAB)             0x400558
+ 0x000000000000000a (STRSZ)              9564 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x5a0fe8
+ 0x0000000000000002 (PLTRELSZ)           7272 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x4054e8
+ 0x0000000000000007 (RELA)               0x405140
+ 0x0000000000000008 (RELASZ)             936 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x404ee0
+ 0x000000006fffffff (VERNEEDNUM)         6
+ 0x000000006ffffff0 (VERSYM)             0x404c14
+ 0x0000000000000000 (NULL)               0x0

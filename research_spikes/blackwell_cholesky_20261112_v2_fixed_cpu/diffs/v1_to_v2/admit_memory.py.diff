@@ -1,0 +1,16 @@
+--- ../blackwell_cholesky_20261112_cpu/tools/admit_memory.py	2026-11-12 17:20:36
++++ tools/admit_memory.py	2026-11-12 21:06:17
+@@ -98,10 +98,11 @@
+             kept_plans = {p for p, v in fam.items() if v["fits"]}
+             out = a.out / d.name
+             out.mkdir()
+-            manifest = list(csv.DictReader(open(d / "manifest.csv")))
++            reader = csv.DictReader(open(d / "manifest.csv"))
++            manifest = list(reader)
+             kept = [m for m in manifest if m["plan"] in kept_plans]
+             with (out / "manifest.csv").open("w", newline="") as f:
+-                w = csv.DictWriter(f, fieldnames=list(manifest[0].keys()), lineterminator="\n")
++                w = csv.DictWriter(f, fieldnames=reader.fieldnames, lineterminator="\n")
+                 w.writeheader()
+                 w.writerows(kept)
+             for m in kept:

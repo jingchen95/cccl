@@ -1,0 +1,16 @@
+{
+ "created_cet": "2026-11-28 08:39 (frontend clock)",
+ "frontend": "flille (jchen@lille.grid5000.fr via access.grid5000.fr)",
+ "deployment_directory": "/home/jchen/g5k/boundary_fixed_end_20261128_nov30 (new; nothing existing overwritten)",
+ "at_job": 63,
+ "at_time_cet": "2026-11-28 10:05",
+ "command": "python3 -B submit_once_nov30.py > submit_once.log (single attempt, refuses if a boundary job is already queued, no retry)",
+ "reservation_request": "oarsub -p cluster='chuc' -r '2026-11-30 10:00:00' -S ./timing_nov30_1000.oar  (walltime 8:00:00)",
+ "embedded_fixed_end_utc": "2026-11-30T17:00:00+00:00 (= 18:00 CET)",
+ "budget_check": "reservation_deadline.py acce7d55: remaining >= 24100 + 75 s, so the job tolerates a start delay up to about 77 min",
+ "window_choice": "chuc-4..8 held by a deploy reservation (bdjeffal) Sat 11-28 14:00 -> Mon 11-30 09:00; start at 10:00, one hour after that deploy ends; chuc-1/2/3/5 Dead on 2026-11-28 08:37; Monday quota 256 of 512 core-h; window does not cross 09:00 or 19:00",
+ "file_sha256": {"reservation_deadline.py": "acce7d559fe5a162a24b67512f16300bb5513d16e8d7283ea2b16072082e3466",
+                 "timing_nov30_1000.oar": "d5be27ac4ffde394b02e19a8f4156d4e178ad3bfec1a66e62d0b1af94ddf9c86",
+                 "submit_once_nov30.py": "b561b7120d94ce5964df29be5402cff2e14e8cb1cc5766964d8508f5e4c26296"},
+ "unchanged_science": "freeze 1bd0c280, binary 5bd6eaae, 66 plans, five blocks, 24100 s budget, original analyzer"
+}

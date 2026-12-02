@@ -1,0 +1,37 @@
+GPU 0: NVIDIA L40S (UUID: GPU-6755bd3b-01b2-2c3d-ffd4-0bd39bfa5cbf)
+GPU 1: NVIDIA L40S (UUID: GPU-f86d44b5-2a98-9fec-5dfa-846305de5c6e)
+GPU 2: NVIDIA L40S (UUID: GPU-486e3468-ebed-0ab2-d394-075b52e54509)
+GPU 3: NVIDIA L40S (UUID: GPU-cf1b5b7d-8763-6525-9981-6475b78f93ef)
+[2026-10-31T18:13:10Z] step 0: reference plan heft_k4_fmax -- correctness and memory (verify, 1 measured replay)
+1 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+status=PASS plans=1
+[2026-10-31T18:15:35Z] step 1a: calibration plan heft1_k4_fmax (one task per region) -- verified first (verification adds check-copy tasks to the regions)
+1 plans x 1 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft1_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=650 verification_failures=0
+status=PASS plans=1
+[2026-10-31T18:17:59Z] step 1b: calibration replay WITHOUT verification (singleton regions), 1 warm-up + 2 measured replays
+1 plans x 2 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft1_k4_fmax: PLANNED_CHOLESKY_PASS mode=measurement tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=650 verification_failures=0
+status=PASS plans=1
+  GEQRT_4096   @2520 MHz n=  24 measured   150.06 ms (p90   150.11) curve   149.93 -> factor 1.001
+  TSMQR_4096   @2520 MHz n=1012 measured   337.36 ms (p90   337.46) curve   337.79 -> factor 0.999
+  TSQRT_4096   @2520 MHz n= 132 measured   315.94 ms (p90   316.07) curve   315.42 -> factor 1.002
+  UNMQR_4096   @2520 MHz n= 132 measured   118.25 ms (p90   118.29) curve   118.56 -> factor 0.997
+calibration written: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/qr_campaign_20261029/results/chain_279862/calibration.json
+[2026-10-31T18:21:02Z] step 2: materialization -- every fitting candidate, verified, 2 measured replays, structure exported
+9 plans x 2 repetitions, ntiles=12 tile=4096, GPUs 0,1,2,3, switch_mode=drain
+PASS heft_k4_dp_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+PASS heft_k4_uniform_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+PASS heft_k4_fmax: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+FAILED default_k4: PLANNED_CHOLESKY_FAIL: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh(138) [device 0] CUDA error in allocate: out of memory (cudaErrorMemoryAllocation).
+PASS heft_k4_dp_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+FAILED heft_k2_fmax: PLANNED_CHOLESKY_FAIL: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh(138) [device 0] CUDA error in allocate: out of memory (cudaErrorMemoryAllocation).
+PASS heft_k4_dp_s10: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+PASS heft_k4_uniform_s15: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+PASS heft_k4_uniform_s5: PLANNED_CHOLESKY_PASS mode=verification tile_size=4096 ntiles=12 transport=DIRECT_P2P_SRC_STREAM regions=645 verification_failures=0
+failures:
+FAILED default_k4: PLANNED_CHOLESKY_FAIL: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh(138) [device 0] CUDA error in allocate: out of memory (cudaErrorMemoryAllocation).
+FAILED heft_k2_fmax: PLANNED_CHOLESKY_FAIL: /data/users/chjing/cccl-cudastf-region-spike-d10a88a/cudax/include/cuda/experimental/__stf/graph/planned_graph_ctx.cuh(138) [device 0] CUDA error in allocate: out of memory (cudaErrorMemoryAllocation).
+status=FAIL failed_plans=2 completed=9/9
+[2026-10-31T18:46:32Z] STOP: materialization of the main family heft failed (see failures.txt)

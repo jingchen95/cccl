@@ -1,0 +1,173 @@
+{
+  "8": {
+    "expected": {
+      "binary_path": "/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/build-sm80/phase_boundary",
+      "binary_sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414",
+      "config": {
+        "allow_clocks": true,
+        "batches": 12,
+        "clock_sample_ms": 0,
+        "dense_steps": 16,
+        "dump_full": true,
+        "features": 8,
+        "gpus": 4,
+        "nnz_per_row": 4,
+        "propagation_steps": 8,
+        "repeats": 2,
+        "rows": 64,
+        "slots_per_gpu": 2,
+        "trace": true,
+        "verify": true,
+        "warmup": 1
+      },
+      "contract_sha256": "09ba20d372a54bbd7a5e66e0d919fbd7978f9b11c044a99ec9cfb14082529c1b",
+      "node_gpus": {
+        "0": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:06:00.0",
+          "uuid": "GPU-a0c80bd5-a6b9-e2e6-ff8c-0808f70bf8a6"
+        },
+        "1": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:46:00.0",
+          "uuid": "GPU-32a85e21-93e5-182c-bfc4-9492d7bc32e6"
+        },
+        "2": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:85:00.0",
+          "uuid": "GPU-b4a24c79-9706-c54e-90e9-6de330e89874"
+        },
+        "3": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:C7:00.0",
+          "uuid": "GPU-83e8f0e8-5340-0bb0-6227-3ae349abe3db"
+        }
+      },
+      "plan_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_static/run/plan.csv",
+      "plan_sha256": "272fbe304b20d4b710d7edcbc0e3f53fad790bb36933e9857670acf4811796f0",
+      "source_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/phase_boundary.cu",
+      "source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+      "stage": "verification",
+      "synthetic": false
+    },
+    "receipt_path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/reused_revalidation/static_reference.json",
+    "receipt_sha256": "1b59fdb74787bb29e6dfd1ae01a95a9beb195855a39d5eeed9ee181fbafd27a7",
+    "reference_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/reference.py",
+    "reference_sha256": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+    "wrapper_dir": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/results_2248600/driver_tiny_k8_static/run"
+  },
+  "16": {
+    "expected": {
+      "binary_path": "/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/build-sm80/phase_boundary",
+      "binary_sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414",
+      "config": {
+        "allow_clocks": true,
+        "batches": 12,
+        "clock_sample_ms": 0,
+        "dense_steps": 32,
+        "dump_full": true,
+        "features": 8,
+        "gpus": 4,
+        "nnz_per_row": 4,
+        "propagation_steps": 16,
+        "repeats": 2,
+        "rows": 64,
+        "slots_per_gpu": 2,
+        "trace": true,
+        "verify": true,
+        "warmup": 1
+      },
+      "contract_sha256": "495c97036c1847beca7ce0aab76144cd33d07432d3c10a8bfd349ed6393da9bb",
+      "node_gpus": {
+        "0": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:06:00.0",
+          "uuid": "GPU-f2bbaffd-866f-df95-d844-2a34804ff48e"
+        },
+        "1": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:46:00.0",
+          "uuid": "GPU-86c1e5f8-0820-3520-508e-383a6311fad3"
+        },
+        "2": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:85:00.0",
+          "uuid": "GPU-5f0516f0-d76f-50e9-8c71-b04631298c7f"
+        },
+        "3": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:C7:00.0",
+          "uuid": "GPU-e0a9c4c0-f728-b25e-0215-abd3e92f8c31"
+        }
+      },
+      "plan_path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k16_static/run/plan.csv",
+      "plan_sha256": "5ab855afc56cf5ad98b9ec920d22f10aaa400df1037e71e3a8853d781552d443",
+      "source_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/phase_boundary.cu",
+      "source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+      "stage": "verification",
+      "synthetic": false
+    },
+    "receipt_path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k16_static/reference.json",
+    "receipt_sha256": "da08b899215fc37aea8d6d509a0ec8d4ba4694e5d2c6ca68f8264243b8ba3d47",
+    "reference_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/reference.py",
+    "reference_sha256": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+    "wrapper_dir": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k16_static/run"
+  },
+  "32": {
+    "expected": {
+      "binary_path": "/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/build-sm80/phase_boundary",
+      "binary_sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414",
+      "config": {
+        "allow_clocks": true,
+        "batches": 12,
+        "clock_sample_ms": 0,
+        "dense_steps": 64,
+        "dump_full": true,
+        "features": 8,
+        "gpus": 4,
+        "nnz_per_row": 4,
+        "propagation_steps": 32,
+        "repeats": 2,
+        "rows": 64,
+        "slots_per_gpu": 2,
+        "trace": true,
+        "verify": true,
+        "warmup": 1
+      },
+      "contract_sha256": "465849e8e39d4dcf51a42b7ab04fee6b72ef286d9be25ee9f9e301554ce51602",
+      "node_gpus": {
+        "0": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:06:00.0",
+          "uuid": "GPU-f2bbaffd-866f-df95-d844-2a34804ff48e"
+        },
+        "1": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:46:00.0",
+          "uuid": "GPU-86c1e5f8-0820-3520-508e-383a6311fad3"
+        },
+        "2": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:85:00.0",
+          "uuid": "GPU-5f0516f0-d76f-50e9-8c71-b04631298c7f"
+        },
+        "3": {
+          "cuda_total_bytes": 42404806656,
+          "pci_bus": "0000:C7:00.0",
+          "uuid": "GPU-e0a9c4c0-f728-b25e-0215-abd3e92f8c31"
+        }
+      },
+      "plan_path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_static/run/plan.csv",
+      "plan_sha256": "1fde4a33c812aa126d2fec50b66544494a3080f76bc6884833fb7edfe07ae211",
+      "source_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/phase_boundary.cu",
+      "source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+      "stage": "verification",
+      "synthetic": false
+    },
+    "receipt_path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_static/reference.json",
+    "receipt_sha256": "e227b6374864a88216554c937bcacdbd78858b52955a2821f185928e2cea942e",
+    "reference_path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/reference.py",
+    "reference_sha256": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+    "wrapper_dir": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_static/run"
+  }
+}

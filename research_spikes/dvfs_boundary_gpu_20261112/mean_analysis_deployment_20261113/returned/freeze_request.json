@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "boundary_timing_freeze_request",
+  "model_draft": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/draft/model_draft.json",
+    "sha256": "f367804ce3f8754080d65cdafecfae73f79cc18b0c8128e396b2db042705d100"
+  },
+  "model_request": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/model_request.json",
+    "sha256": "a0540a04914ca5d19880c07403375008f59082cc9bce27f876a4994587d54afb"
+  },
+  "tiny_gates": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/tiny_gates.json",
+    "sha256": "b9f695a33597d54c9907920498b9bfd94f433c9266b9dc4ba41667f8e31df5c3"
+  },
+  "validator": {
+    "path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/runner/evidence/validate_evidence.py",
+    "sha256": "b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5"
+  },
+  "timing_budget_seconds": 24100
+}

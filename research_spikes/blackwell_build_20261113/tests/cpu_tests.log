@@ -1,0 +1,8 @@
+test_bound_build_accepted_at_entry_and_rechecked_later (test_build_binding.BuildBindingTests) ... ok
+test_identity_gaps_refused (test_build_binding.BuildBindingTests) ... ok
+test_real_manifest_is_self_consistent (test_build_binding.BuildBindingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.755s
+
+OK

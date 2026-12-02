@@ -1,0 +1,50 @@
+{
+  "fetch": {
+    "copied": [
+      "OAR_2251061.out",
+      "OAR_2251061.err",
+      "frontend_check.json"
+    ],
+    "errors": [],
+    "formal_result": false,
+    "local_artifacts": {
+      "OAR_2251061.err": {
+        "bytes": 743,
+        "sha256": "72c90b97bcef6f2cf72015f59bca4d1adab3de9d01f3e48e7607d29ee9d2edf6"
+      },
+      "OAR_2251061.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frontend_check.json": {
+        "bytes": 1886,
+        "sha256": "3234733e1c1a095b288e158b05d5a0524916f4d3579923eb73cbfa58b4042eb4"
+      }
+    },
+    "missing": [
+      "results_2251061"
+    ],
+    "scope": "retrieval only; scheduler completion and copied files are not an experimental PASS",
+    "status": "TERMINAL_INCOMPLETE_EVIDENCE"
+  },
+  "fetch_directory": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/reservation_fix_20261120/watch_2251061/fetch_000007",
+  "formal_result": false,
+  "job_id": 2251061,
+  "last_poll": {
+    "stockholm": "2026-11-23T10:12:58.758272+01:00",
+    "utc": "2026-11-23T09:12:58.758272+00:00"
+  },
+  "operations": "query and retrieve only; no submit/resubmit/cancel/analyze",
+  "poll_count": 7,
+  "query_errors": 0,
+  "remote_root": "/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f",
+  "schema_version": 1,
+  "started": {
+    "stockholm": "2026-11-23T09:39:08.329171+01:00",
+    "utc": "2026-11-23T08:39:08.329171+00:00"
+  },
+  "state": "Terminated",
+  "status": "TERMINAL_INCOMPLETE_EVIDENCE",
+  "terminal": true,
+  "watcher_pid": 78405
+}

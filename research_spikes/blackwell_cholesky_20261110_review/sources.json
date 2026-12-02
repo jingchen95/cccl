@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-10",
+  "operation": "Read-only DEFT and L40S result audit; new Blackwell protocol draft. No new GPU run and no executable changes.",
+  "remote_profile_sha256": "0c8d40dae89a2d71531d60846b85cf0a12aeb0bf0e42c17ade22eec0d4476e05",
+  "remote_matches_local_profile": true,
+  "source_sha256": {
+    "/Users/chjing/Documents/cccl/research_spikes/cholesky_l40s_chain_20261102/results/chain_281794/analysis.txt": "cee85fb9ace406e3ee8b5f81f429c40ff611b7bfa6353f592120a539821d6f72",
+    "/Users/chjing/Documents/cccl/research_spikes/cholesky_l40s_chain_20261102/results/chain_281794/freeze/frozen_predictions.json": "089a7294ffdc0fc906ea3064293ddf730a3ef5351d6faefb4da3df744b7c0dcc",
+    "/Users/chjing/Documents/cccl/research_spikes/cholesky_l40s_chain_20261102/run_chol_chain_minerva.sh": "de4a98ab6f11f29cfcfd9bfea6174e2fe1a6ad6dcf0a5cb24fecb9e2ee2dbf62",
+    "/Users/chjing/Documents/cccl/research_spikes/qr_campaign_20261029/freeze_qr.py": "2a822475bbfd464299f0ec7195394b28c6c0c196fb2e32a99ac6290e43bce689",
+    "/Users/chjing/Documents/cccl/research_spikes/qr_campaign_20261029/analyze_qr.py": "f3acc40d043416c8daac253f6b7add7ca23a642238c38b1ab13832626cb77905",
+    "/Users/chjing/Documents/cccl/research_spikes/region_scheduler_sim/platforms.py": "5a5b7fd96c6eec10484313adf499346ed22dde284ec3a1933545d4f141a4d89c",
+    "/Users/chjing/Documents/cccl/research_spikes/deft_comparison_20261101/analyze_deft_calib.py": "fbe68a5c092b722d2b948d4f0ff7ab75b7ff453505fbea36b971f7c19d411678",
+    "/Users/chjing/Documents/cccl/research_spikes/deft_comparison_20261101/uranus_deft_calib.sbatch": "abc4745ca7f59ea5fc18458b4afece6c6ca328ce38ff2fced96b53af50324586",
+    "/Users/chjing/Documents/DEFT_Code/cudax/include/cuda/experimental/__stf/internal/scheduler.cuh": "facb4f5e8ba93212c399b84e3ea875caa3f1b5ba51aa45f958c8492a508e6660",
+    "/Users/chjing/Documents/DEFT_Code/cudax/examples/stf/linear_algebra/L40S_2048_profile.csv": "0c8d40dae89a2d71531d60846b85cf0a12aeb0bf0e42c17ade22eec0d4476e05",
+    "/Users/chjing/Documents/DEFT_Code/cudax/examples/stf/linear_algebra/07-cholesky.cu": "eafaca10887229b6e16df18e5d4a3e5d2889e6a951975bb148efd1c9dc8e5f80",
+    "/private/tmp/deft_281793_readonly/cholesky_32768_2048.dot": "03162b7df63aaa31eb5b7a887be43c05973b13a2caa556af2ab01a3605a3bcd7"
+  },
+  "blackwell_protocol_status": "Prepared, not a runnable/frozen/submitted campaign",
+  "paper_current_directory": "/Users/chjing/Documents/RegionPlanner_ICS27_revised"
+}

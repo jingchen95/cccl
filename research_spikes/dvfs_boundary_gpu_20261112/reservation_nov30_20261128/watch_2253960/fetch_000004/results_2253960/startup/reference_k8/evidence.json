@@ -1,0 +1,7 @@
+{
+  "errors": [
+    "argv.json differs from expected exact invocation"
+  ],
+  "formal_result": false,
+  "status": "INVALID_RUN_EVIDENCE"
+}

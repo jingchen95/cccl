@@ -1,0 +1,13 @@
+L40S gcn: 12 candidates, 7 distinct plans -> /Users/chjing/Documents/cccl/research_spikes/region_scheduler_sim/gcn_large_cpu_20261021_zs0ehmhi/l40s  (default k4: 21336 ms, 22462 J; deadline reference 21336 ms, 2 slots per GPU)
+  default_k1                         k=1 slack=   - split=0            T= 85345.7 E=22462.5 J sw=0
+  default_k2                         k=2 slack=   - split=0;0          T= 42672.9 E=22462.5 J sw=0
+  default_k4                         k=4 slack=   - split=0;0;0;0      T= 21336.4 E=22462.5 J sw=0
+  heft_k1_fmax                       k=1 slack=   - split=0            T= 85346.0 E=22466.2 J sw=0
+  heft_k2_fmax                       k=2 slack=   - split=0;0          T= 42673.2 E=22466.2 J sw=0
+  heft_k4_fmax                       k=4 slack=   - split=0;0;0;0      T= 21336.7 E=22466.3 J sw=0
+  heft_k4_uniform_s5                 k=4 slack= 5.0 split=0;0;0;0      T= 22102.0 E=16628.7 J sw=0
+  (alias) heft_k4_static_s5 = heft_k4_uniform_s5
+  (alias) heft_k4_uniform_s10 = heft_k4_uniform_s5
+  (alias) heft_k4_static_s10 = heft_k4_uniform_s5
+  (alias) heft_k4_uniform_s15 = heft_k4_uniform_s5
+  (alias) heft_k4_static_s15 = heft_k4_uniform_s5

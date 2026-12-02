@@ -1,0 +1,33 @@
+{
+  "status": "COMPILED_ONLY_NOT_GPU_VALIDATED",
+  "remote": "/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27",
+  "source_hashes": {
+    "phase_boundary.cu": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+    "reference.py": "aeec63e932ae2ed9ca5ce95d442469c4dcfd06767bda366d2415d311456e255b",
+    "test_reference.py": "2eb7adac6015f03a0545a8d5291526c3ee4d19b7e8808c43c39d5394237a9002",
+    "build_sm80.sh": "d5eee73b94f0e62874dff3e37f9f6d0ab5606f5d23323fc0a8922de76117a6ff",
+    "INTERFACE.md": "de528dd8aa95e77b6ffa83838f48274dac22003e253ed844f18a85b938fc9bd9",
+    "cpu_validation.json": "77c3565aed85b8d00531770ab1631fbe9316a73b7d973a4e936d44cb284738d6",
+    "ROOT_SOURCE_REVISION.json": "0913220ef1bf195fa97c26211a263375b8f27cd62449cce09efb10a7dbe1786d",
+    "PREPARATION_MANIFEST.json": "3ef927acd008c5113850290a696d85f1eea9a6c8cdb658e4f080c3a408d1e942"
+  },
+  "archive_sha256": "da4fbc52069d457a51b7083a3c73d1c89e7f0eb55dcc16a821a7d7add2882273",
+  "scope": "front-end compile only; no application/GPU/job invocation",
+  "init.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upload.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile_remote.log": {
+    "exit_code": 0,
+    "sha256": "c484a9a11a5cca41ce884fb2e78a658bde8f139400c1d686980463b157036f6c"
+  },
+  "fetch.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_unchanged_after_compile": true
+}

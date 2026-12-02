@@ -1,0 +1,9 @@
+Blackwell build accepted, GPU-not-validated. No job submitted.
+
+The original delivery and Nancy directories are preserved. ready_chain/ is a private successor with only the SIGTERM/EXIT retention fix and refreshed source manifest; binary and all scientific inputs/parameters are unchanged. Package it as a new deployment identity before submission, copying the unchanged176-file CPU tree and realBUILD_MANIFEST. Do not use the original unpatched runner if interruption retention is required.
+
+Official Nancy hardware documentation checked2026-11-13 lists granite[1-5] max24h,[6-10]48h,[11-18]168h: https://www.grid5000.fr/w/Nancy:Hardware#granite . The requested7h is below all those node caps. User/queue admission still occurs at realsubmission;7h is not a runtime prediction. There is no policy-derived requirement to cut it to4h.
+
+Existing SM/boundary priorities remain. No new CPU audit suite or GPU microjob is a prerequisite: actual loading/memory/transport/calibration/selection/timing are already gated in one complete allocation. Missing oldL40S sourcehash prevents a byte-identical software claim, not this independentlyboundnewcampaign.
+
+Future heavy builds should use reservedCPU resources under the current frontend-light-use policy; this compiledbinary needs no metadata-driven recompile. https://www.grid5000.fr/w/Grid5000:UsagePolicy#Usage_of_sites'_frontend_machines

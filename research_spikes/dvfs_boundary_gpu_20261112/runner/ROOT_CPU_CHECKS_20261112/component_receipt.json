@@ -1,0 +1,36 @@
+{
+  "status": "CPU_COMPONENT_TESTS_ONLY",
+  "gpu_execution": false,
+  "checks": [
+    {
+      "block": "executor",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/executor.log",
+      "log_sha256": "458f40dd31b5934d86aee17c66233feb7aba004df140f86f72348c23143656df"
+    },
+    {
+      "block": "node",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/node.log",
+      "log_sha256": "715d9b2e5a5ac9793c591e217d1d9bc46e4811dcdb6ef8b2753c8d9e5a0da0b1"
+    },
+    {
+      "block": "cost_draft",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/cost_draft.log",
+      "log_sha256": "28d96c6483aac60b97f426d921f8a1460027e551785d362f19875318bee3ec90"
+    },
+    {
+      "block": "process",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/process.log",
+      "log_sha256": "0478a4cca627711fcaf6ec46b4c5ea68df00e9a500fb020df7823153deca7bc6"
+    },
+    {
+      "block": "evidence",
+      "exit_code": 0,
+      "log": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/evidence.log",
+      "log_sha256": "8b362073a40c22ac0cf40ed37f096d4c7b4b9cbb787ac907f27848b2f77ec1a9"
+    }
+  ]
+}

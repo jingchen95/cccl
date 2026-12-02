@@ -1,0 +1,23 @@
+== 1. integrity
+  5 blocks x 14 plans checked; problems 0
+== 2. medians over blocks
+  heft_k4_dp_s10           n=5 T    7133.4 ms (cv 0.04%)  E   6844.8 J | frozen T    7054.2 (-1.11%)  E   6501.5 (-5.02%)
+  heft_k4_dp_s15           n=5 T    7168.5 ms (cv 0.09%)  E   6574.5 J | frozen T    7095.6 (-1.02%)  E   6230.9 (-5.23%)
+  heft_k4_dp_s5            n=5 T    6667.0 ms (cv 0.46%)  E   7822.4 J | frozen T    6580.2 (-1.30%)  E   7411.1 (-5.26%)
+  heft_k4_dpmean_s10       n=5 T    7080.9 ms (cv 0.02%)  E   6869.5 J | frozen T    6999.3 (-1.15%)  E   6463.7 (-5.91%)
+  heft_k4_dpmean_s15       n=5 T    7093.5 ms (cv 0.01%)  E   6753.2 J | frozen T    7011.4 (-1.16%)  E   6341.5 (-6.10%)
+  heft_k4_dpmean_s5        n=5 T    6676.4 ms (cv 0.04%)  E   8110.3 J | frozen T    6601.3 (-1.13%)  E   7566.7 (-6.70%)
+  heft_k4_static_s10       n=5 T    6958.3 ms (cv 0.01%)  E   6919.4 J | frozen T    6873.7 (-1.22%)  E   6600.2 (-4.61%)
+  heft_k4_uniform_1005     n=5 T    8628.3 ms (cv 0.01%)  E   5799.4 J | frozen T    8536.6 (-1.06%)  E   5818.5 (+0.33%)
+  heft_k4_uniform_1140     n=5 T    7726.6 ms (cv 0.01%)  E   6099.6 J | frozen T    7637.9 (-1.15%)  E   5550.1 (-9.01%)
+  heft_k4_uniform_1200     n=5 T    7391.5 ms (cv 0.03%)  E   6477.3 J | frozen T    7324.6 (-0.90%)  E   5896.1 (-8.97%)
+  heft_k4_uniform_1260     n=5 T    7094.4 ms (cv 0.02%)  E   6720.8 J | frozen T    7011.4 (-1.17%)  E   6341.5 (-5.64%)
+  heft_k4_uniform_1275     n=5 T    7022.8 ms (cv 0.03%)  E   6777.7 J | frozen T    6933.1 (-1.28%)  E   6446.2 (-4.89%)
+  heft_k4_uniform_1335     n=5 T    6764.9 ms (cv 0.02%)  E   7326.7 J | frozen T    6695.6 (-1.02%)  E   7066.6 (-3.55%)
+  heft_k4_uniform_1410     n=5 T    6492.9 ms (cv 0.04%)  E   8483.7 J | frozen T    6401.7 (-1.40%)  E   7826.8 (-7.74%)
+== 3-4. selected roles against the hardware deadline (reference heft_k4_uniform_1410: 6492.9 ms, 8483.7 J)
+  selected_s5    heft_k4_uniform_1335     deadline    6817.5 | T    6764.9 (+4.19% vs ref) -> strict               | E   7326.7 = -13.6% vs heft_k4_uniform_1410 | predicted margin 0.39%
+  selected_s10   heft_k4_uniform_1260     deadline    7142.1 | T    7094.4 (+9.27% vs ref) -> strict               | E   6720.8 = -20.8% vs heft_k4_uniform_1410 | predicted margin 0.43%
+  selected_s15   heft_k4_uniform_1200     deadline    7466.8 | T    7391.5 (+13.84% vs ref) -> strict               | E   6477.3 = -23.7% vs heft_k4_uniform_1410 | predicted margin 0.51%
+== 5. frozen prediction error: time MAPE 1.15% (max 1.40%), energy MAPE 5.64% (max 9.01%)
+Reading: a late role is late; no energy regret is computed for it. Tolerance is reported, never used as feasibility.

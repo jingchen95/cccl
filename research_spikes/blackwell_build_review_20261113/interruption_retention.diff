@@ -1,0 +1,47 @@
+--- research_spikes/blackwell_build_20261113/chain/scripts/run_chol_blackwell.sh
++++ research_spikes/blackwell_build_review_20261113/patched/run_chol_blackwell.sh
+@@ -52,8 +52,33 @@
+ ntiles=$(sed -n 's/^ntiles=//p' "${workload}"); tile=$(sed -n 's/^tile=//p' "${workload}"); cp "${workload}" "${output_dir}/"
+ temporary_dir=$(mktemp -d "${TMPDIR:-/tmp}/planned_cholesky.XXXXXX"); chmod 777 "${temporary_dir}"
+ reset_clocks() { sudo-g5k nvidia-smi -i "${all_gpus}" -rgc >/dev/null 2>&1 || true; }
+-cleanup() { reset_clocks; sudo-g5k rm -rf -- "${temporary_dir}" >/dev/null 2>&1 || true; }
+-trap cleanup EXIT INT TERM
++# Preserve partial diagnostics before removing the root-owned temporary files.
++outputs_preserved=0
++preservation_failed=0
++preserve_outputs() {
++  if ! sudo-g5k chmod -R a+rX "${temporary_dir}" || ! cp -a "${temporary_dir}/." "${output_dir}/runs/"; then
++    preservation_failed=1
++    echo "Could not preserve all outputs; temporary evidence retained at ${temporary_dir}" >&2
++    return 1
++  fi
++  outputs_preserved=1
++}
++cleanup() {
++  local rc=$?
++  trap - EXIT INT TERM
++  reset_clocks
++  if [[ -d ${temporary_dir} ]]; then
++    if [[ ${outputs_preserved} -eq 1 ]] || { [[ ${preservation_failed} -eq 0 ]] && preserve_outputs; }; then
++      sudo-g5k rm -rf -- "${temporary_dir}" >/dev/null 2>&1 || echo "Temporary evidence remains at ${temporary_dir}" >&2
++    else
++      echo "Temporary evidence retained at ${temporary_dir}" >&2
++    fi
++  fi
++  exit "${rc}"
++}
++trap cleanup EXIT
++trap 'exit 130' INT
++trap 'exit 143' TERM
+ { echo "date_utc=$(date -u +%FT%TZ)"; echo "host=$(hostname)"; echo "oar_job_id=${OAR_JOB_ID:-none}"; echo "binary_sha256=${actual_sha}"; echo "runner_sha256=${runner_sha}"
+   echo "plan_dir=${plan_dir} ntiles=${ntiles} tile=${tile} repetitions=${repetitions} energy_batch_repetitions=1 switch_mode=drain verify=${VERIFY:-} factorization=cholesky qr_buffers=none transport=staged capture=inline publish=none order=${order_token}"
+   echo "gpu_count=${#gpus[@]}"; echo "gpu_names=${gpu_names}"; echo "cuda_device_order=PCI_BUS_ID"; echo "synthetic=${SYNTHETIC:-0}"; echo "library_path=${library_path}"
+@@ -79,7 +104,7 @@
+   index=$((index + 1))
+   reset_clocks
+ done
+-sudo-g5k chmod -R a+rX "${temporary_dir}"; cp -a "${temporary_dir}/." "${output_dir}/runs/"
++preserve_outputs
+ # status: PASS only when every selected plan ran with exit 0 and produced its directory
+ expected=${#entries[@]}; completed=$(ls -d "${output_dir}"/runs/*/ 2>/dev/null | wc -l | tr -d ' ')
+ if [[ -e "${output_dir}/runs/failures.txt" ]]; then

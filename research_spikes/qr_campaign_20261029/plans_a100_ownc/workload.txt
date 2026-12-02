@@ -1,0 +1,5 @@
+input=qr_12x12_tile4096
+ntiles=12
+tile=4096
+platform=A100
+tasks=650

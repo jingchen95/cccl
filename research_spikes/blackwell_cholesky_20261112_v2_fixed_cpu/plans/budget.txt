@@ -1,0 +1,10 @@
+step                                                                           processes  replays  replay s
+0b reference verify (1 warm-up + 1)                                                    1        2        63
+1a calibration verify (1 + 1)                                                          1        2        63
+1b calibration replay (1 + 2, no verification)                                         1        3        94
+2 materialization, both families (1 + 2 each; 14 family plans)                        14       42      1726
+2b materialization of ctl, upper bound: 3 cuts x 7 (each ~ the slowest k=2 plan)        21       63      2219
+4 timing, 5 blocks x (1 + 1), lower: 4 fixed controls                                 20       40      1582
+4 timing, 5 blocks x (1 + 1), upper: 19 physical plans                                95      190      6865
+TOTAL (lower: no new ctl plan, 4 timed plans)                                         37       89      3527  (~0.98 h of predicted replay time; not a walltime)
+TOTAL (upper: all ctl bounds, 19 timed plans)                                        133      302     11029  (~3.06 h of predicted replay time; not a walltime)

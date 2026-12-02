@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "CPU_GLUE_CHECKS_PASS_ACTUAL_DATA_BLOCKED",
+  "ended_utc": "2026-11-13T11:51:27.941631+00:00",
+  "tests": 4,
+  "command": "python3 -I -m unittest discover -s research_spikes/dvfs_boundary_gpu_20261112/timing_integration_20261113 -p test_glue.py -v",
+  "exit_code": 0,
+  "seconds": 0.097,
+  "fixture_scope": "SYNTHETIC_ONLY; real process/reference/statistic helpers where stated",
+  "actual_gpu_outputs_read": false,
+  "actual_model_composition_verified": false,
+  "gpu_executed": false,
+  "real_freeze_created": false,
+  "source_sha256": {
+    "HANDOFF_TO_CODEX.txt": "0d626ec677d956391f8a9d4fae37671b687e8caeb5507e44a53d90d4dae93028",
+    "INTERFACE.txt": "800cb9eea98284137d8a0119b0737c606ec4498b9576906f557a44cd01bd456e",
+    "analyze_timing.py": "77cf53f278b8127ba2da841fc3700272c7ea1248455ae913cb9f6a4b0a2a4239",
+    "compose_freeze.py": "6885c1892d8d8c6154dd64849d1c437b29f9781e7510393944e1ed16a8ec7f9e",
+    "glue.py": "3f5b54a4267db77a9fd3def9d72de18131da8fc009157da6063b334a19252791",
+    "run_timing.py": "b6931781dac8800122aa9bcaf1f5d642c5199e54c03fda0ab9bc5333aa2eea3b",
+    "test_glue.py": "69b0c986225e28784d2dbfe162c189d89097e837262085d9083b3d11506e4a76"
+  }
+}

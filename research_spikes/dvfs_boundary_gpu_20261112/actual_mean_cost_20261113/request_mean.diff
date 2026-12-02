@@ -1,0 +1,69 @@
+--- prior_interleaved/model.py
++++ mean_cost/model.py
+@@ -8,7 +8,7 @@
+ import json
+ import math
+ from pathlib import Path
+-from statistics import median
++from statistics import mean, median
+ 
+ 
+ GRID = tuple(range(480, 1411, 15))
+@@ -212,7 +212,10 @@
+ 
+     def read_auxiliary(self, document):
+         pulls = {g: [] for g in range(self.shape["gpus"])}
+-        reuse = {"pull_observed_k": {}, "request_observed_k": {}, "reuse": "observed per-GPU medians transferred across K and clocks"}
++        reuse = {"pull_observed_k": {}, "request_observed_k": {}, "request_measured_counts": {},
++                 "request_statistic": "arithmetic mean of all measured per-GPU/direction request-return calls",
++                 "reuse": "observed per-GPU pull medians and request means transferred across K and clocks",
++                 "request_transfer_assumption": "one observed K/pair group per GPU/direction transferred to other K and clock pairs"}
+         for row in document["shared_pull"]["groups"]:
+             config = self.parse_shape(row["shape"])
+             if row["requested_mhz_during_pull"] != 1410:
+@@ -228,6 +231,7 @@
+         if any(not values for values in pulls.values()):
+             raise Blocked("actual per-GPU 1410 pull data missing")
+         requests, lags = {}, {}
++        run_configs = {run["label"]: run["configuration"] for run in document["inputs"]["runs"]}
+         for row in document["switches"]["groups_by_direction"]:
+             config = self.parse_shape(row["shape"])
+             key = row["gpu"], row["direction"]
+@@ -235,12 +239,24 @@
+                 raise Blocked("actual directional request observations invalid")
+             if key in requests:
+                 raise Blocked("multiple observed-K request groups require an explicit pooling amendment")
+-            requests[key] = positive(row["request_return_median_ms"], "measured request/return")
++            values = []
++            for record in document["switches"]["records"]:
++                if record.get("warmup") is not False or (record["gpu"], record["direction"]) != key:
++                    continue
++                observed_config = run_configs.get(record["run"])
++                if observed_config is None:
++                    raise Blocked("measured request record has no bound run configuration")
++                if all(observed_config.get(field) == value for field, value in config.items()):
++                    values.append(positive(record["request_return_ms"], "measured request/return"))
++            if len(values) != row["measured_count"]:
++                raise Blocked("measured request count differs from directional group")
++            requests[key] = mean(values)
++            reuse["request_measured_counts"][f"{key[0]}:{key[1]}"] = len(values)
+             lags[key] = (positive(row["lag_upper_bound_median_ms"], "observed lag", zero=True)
+                          if row["lag_status"] == "FIRST_MATCH_UPPER_BOUND" else None)
+             reuse["request_observed_k"][f"{key[0]}:{key[1]}"] = config["propagation_steps"]
+         if set(requests) != {(g, d) for g in pulls for d in ("up", "down")}:
+-            raise Blocked("actual request medians for both directions/every GPU missing")
++            raise Blocked("actual request means for both directions/every GPU missing")
+         return {g: median(v) for g, v in pulls.items()}, requests, lags, reuse
+ 
+ 
+--- prior_interleaved/prepare.py
++++ mean_cost/prepare.py
+@@ -44,7 +44,7 @@
+     "operator": "measured median host_ms/operations and whole-card mJ/operations, including init; GPU0 profiles transfer to homogeneous allocated GPUs",
+     "dispatch": "additional dispatch=0 above profiler loop; unmodelled overhead, NOT measured zero",
+     "pull": "per-GPU measured1410 pull medians pooled over observed K and transferred across K/clocks; serialized local prologue",
+-    "request": "per-GPU measured up/down request-return medians transferred from observed K/pairs to all K/pairs",
++    "request": "per-GPU arithmetic means over all measured up/down request-return calls transferred from one observed K/pair group to all K/pairs; long calls retained",
+     "power": "ASSUMED historical-platform transfer: locked112W, unlocked58.8W; not newly measured",
+     "auxiliary_energy": "pull and request energy = assumed idle power times observed duration; request interval uses target state",
+     "accounting": "all-in operator board energy plus auxiliary intervals plus allocated-GPU idle tails to global completion; no second active idle charge",

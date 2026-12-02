@@ -1,0 +1,45 @@
+test_all_zero_outputs_stop (tests.test_profiler.ParserTests) ... ok
+test_capped_short_windows_are_exported_as_not_valid (tests.test_profiler.ParserTests) ... ok
+test_clock_sample_count_mismatch_stops (tests.test_profiler.ParserTests) ... ok
+test_duplicate_measured_window_number_stops (tests.test_profiler.ParserTests) ... ok
+test_energy_counter_backwards_stops (tests.test_profiler.ParserTests) ... ok
+test_export_never_overwrites (tests.test_profiler.ParserTests) ... ok
+test_gemm_shape_of_the_old_screen_stops (tests.test_profiler.ParserTests) ... ok
+test_good_profile_exports_complete_table (tests.test_profiler.ParserTests) ... ok
+test_layout_mismatch_stops (tests.test_profiler.ParserTests) ... ok
+test_math_mode_and_algorithm_mismatch_stop (tests.test_profiler.ParserTests) ... ok
+test_measured_op_counts_differ_stops (tests.test_profiler.ParserTests) ... ok
+test_missing_grid_points_are_reported_missing_not_filled (tests.test_profiler.ParserTests) ... ok
+test_missing_measured_window_stops (tests.test_profiler.ParserTests) ... ok
+test_nonfinite_value_stops (tests.test_profiler.ParserTests) ... ok
+test_other_profiler_source_stops (tests.test_profiler.ParserTests) ... ok
+test_other_shape_stops (tests.test_profiler.ParserTests) ... ok
+test_per_op_not_window_over_ops_stops (tests.test_profiler.ParserTests) ... ok
+test_pilot_continuing_past_pilot_ms_stops (tests.test_profiler.ParserTests) ... ok
+test_schedule_not_from_the_declared_seed_stops (tests.test_profiler.ParserTests) ... ok
+test_scheduled_unit_without_a_record_stops (tests.test_profiler.ParserTests) ... ok
+test_short_window_labelled_measured_stops (tests.test_profiler.ParserTests) ... ok
+test_snapped_request_stops (tests.test_profiler.ParserTests) ... ok
+test_supported_clock_reported_unsupported_stops (tests.test_profiler.ParserTests) ... ok
+test_unlocked_control_is_a_separately_named_point (tests.test_profiler.ParserTests) ... ok
+test_unsupported_frequency_is_reported_and_not_measured (tests.test_profiler.ParserTests) ... ok
+test_wrong_unit_header_stops (tests.test_profiler.ParserTests) ... ok
+test_gemm_on_a_column_major_reinterpretation_fails (tests.test_profiler.ReferenceTests) ... ok
+test_gemm_with_transposed_weights_fails (tests.test_profiler.ReferenceTests) ... ok
+test_good_dump_passes (tests.test_profiler.ReferenceTests) ... ok
+test_init_must_match_bit_for_bit (tests.test_profiler.ReferenceTests) ... ok
+test_single_operator_math_composes_to_the_executor_chain_reference (tests.test_profiler.ReferenceTests) ... ok
+test_skipped_operator_output_equal_to_input_fails (tests.test_profiler.ReferenceTests) ... ok
+test_spmm_with_transposed_matrix_fails (tests.test_profiler.ReferenceTests) ... ok
+test_upstream_reference_hash_is_enforced (tests.test_profiler.ReferenceTests) ... ok
+test_wrong_size_and_identity_fail (tests.test_profiler.ReferenceTests) ... ok
+test_default_grid_is_the_declared_63_points (tests.test_profiler.SourceIdentityTests) ... ok
+test_execution_units_text_matches_the_parser (tests.test_profiler.SourceIdentityTests) ... ok
+test_generators_and_normaliser_are_verbatim_executor_code (tests.test_profiler.SourceIdentityTests) ... ok
+test_identity_strings_written_by_the_binary_are_the_parser_expectation (tests.test_profiler.SourceIdentityTests) ... ok
+test_library_calls_match_the_executor_call (tests.test_profiler.SourceIdentityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.746s
+
+OK

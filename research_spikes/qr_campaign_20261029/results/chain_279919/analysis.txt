@@ -1,0 +1,13 @@
+== 1. integrity
+  5 blocks x 4 plans checked; problems 0
+== 2. medians over blocks
+  heft_k4_fmax             n=5 T   53268.0 ms (cv 0.01%)  E  34713.4 J | frozen T   53881.3 (+1.15%)  E  33354.8 (-3.91%)
+  heft_k4_uniform_s10      n=5 T   58626.1 ms (cv 0.02%)  E  31449.6 J | frozen T   59234.5 (+1.04%)  E  31803.2 (+1.12%)
+  heft_k4_uniform_s15      n=5 T   60092.2 ms (cv 0.02%)  E  31062.8 J | frozen T   60826.8 (+1.22%)  E  31526.8 (+1.49%)
+  heft_k4_uniform_s5       n=5 T   55797.3 ms (cv 0.02%)  E  32637.9 J | frozen T   56557.9 (+1.36%)  E  32574.3 (-0.19%)
+== 3-4. selected roles against the hardware deadline (reference heft_k4_fmax: 53268.0 ms, 34713.4 J)
+  selected_s5    heft_k4_uniform_s5       deadline   55931.4 | T   55797.3 (+4.75% vs ref) -> strict               | E  32637.9 = -6.0% vs heft_k4_fmax | predicted margin 0.03%
+  selected_s10   heft_k4_uniform_s10      deadline   58594.8 | T   58626.1 (+10.06% vs ref) -> within 1% tolerance  | E  31449.6 = -9.4% vs heft_k4_fmax | predicted margin 0.06%
+  selected_s15   heft_k4_uniform_s15      deadline   61258.2 | T   60092.2 (+12.81% vs ref) -> strict               | E  31062.8 = -10.5% vs heft_k4_fmax | predicted margin 1.83%
+== 5. frozen prediction error: time MAPE 1.19% (max 1.36%), energy MAPE 1.68% (max 3.91%)
+Reading: a late role is late; no energy regret is computed for it. Tolerance is reported, never used as feasibility.

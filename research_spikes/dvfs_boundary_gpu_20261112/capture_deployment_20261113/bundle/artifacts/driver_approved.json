@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "boundary_approved_runtime",
+  "status": "APPROVED_COMPILE_IDENTITY_NOT_GPU_VALIDATED",
+  "source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+  "binary_sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414",
+  "frontend_receipt_sha256": "64bf5ec9391aeb8c2ae6020c7ffe4ff28e2b0958f72c904763a369f75eac06e2",
+  "dependency_manifest_sha256": "dffa8889e59e667f5409caf6fc207869c73bd9fe4ccea306af71fe49401c4052",
+  "dependency_count": 1088
+}

@@ -1,0 +1,17 @@
+  heft/default_k1               MATCH    model 0 copies 0.00 GB, executor 0 0.00 GB
+  heft/default_k2               MATCH    model 680 copies 91.27 GB, executor 680 91.27 GB
+  heft/heft_k1_fmax             MATCH    model 0 copies 0.00 GB, executor 0 0.00 GB
+  heft/heft_k2_fmax             MATCH    model 465 copies 62.41 GB, executor 465 62.41 GB
+  heft/heft_k2_dp_s5            MATCH    model 465 copies 62.41 GB, executor 465 62.41 GB
+  heft/heft_k2_dpmean_s5        MATCH    model 465 copies 62.41 GB, executor 465 62.41 GB
+  heft/heft_k2_uniform_s15      MATCH    model 465 copies 62.41 GB, executor 465 62.41 GB
+  own/default_k1               MATCH    model 0 copies 0.00 GB, executor 0 0.00 GB
+  own/default_k2               MATCH    model 680 copies 91.27 GB, executor 680 91.27 GB
+  own/own_k1_fmax              MATCH    model 0 copies 0.00 GB, executor 0 0.00 GB
+  own/own_k2_fmax              MATCH    model 133 copies 17.85 GB, executor 133 17.85 GB
+  own/own_k2_dp_s5             MATCH    model 133 copies 17.85 GB, executor 133 17.85 GB
+  own/own_k2_dp_s10            MATCH    model 133 copies 17.85 GB, executor 133 17.85 GB
+  own/own_k2_dpmean_s10        MATCH    model 133 copies 17.85 GB, executor 133 17.85 GB
+copy sources MATCH for every materialized plan
+  ctl/ctl_heft_k2_dp_s5_uniform_s15 MATCH    model 465 copies 62.41 GB, executor 465 62.41 GB
+copy sources MATCH for every materialized plan

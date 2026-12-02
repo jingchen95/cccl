@@ -1,0 +1,31 @@
+reference heft_k4_fmax: T=21585.5 ms E=10979.1 J; reference prediction error F_cal +3.08%, L_cal -1.52%
+L_cal_s5   heft_k4_uniform_s5   pred_rel=1.0487 meas_rel=1.0461 strict=True (5/5) margin=-0.37% saving=5.4544204235412845 regret=0.0 err_c=-1.28% err_ref=-1.52% err_rel=+0.24%
+L_cal_s10  heft_k4_uniform_s10  pred_rel=1.0973 meas_rel=1.0965 strict=True (5/5) margin=-0.32% saving=8.126589668820595 regret=0.0 err_c=-1.45% err_ref=-1.52% err_rel=+0.08%
+L_cal_s15  heft_k4_uniform_s10  pred_rel=1.0973 meas_rel=1.0965 strict=True (5/5) margin=-4.65% saving=8.126589668820595 regret=0.0 err_c=-1.45% err_ref=-1.52% err_rel=+0.08%
+F_cal_s5   own_k4_dp_s10        pred_rel=1.0457 meas_rel=1.0582 strict=False (0/5) margin=+0.78% saving=None regret=None err_c=+1.87% err_ref=+3.08% err_rel=-1.18%
+F_cal_s10  own_k4_dp_s15        pred_rel=1.0962 meas_rel=1.1121 strict=False (0/5) margin=+1.10% saving=None regret=None err_c=+1.61% err_ref=+3.08% err_rel=-1.43%
+F_cal_s15  own_k4_dp_s15        pred_rel=1.0962 meas_rel=1.1121 strict=True (5/5) margin=-3.30% saving=7.286137882949362 regret=0.9147932822365368 err_c=+1.61% err_ref=+3.08% err_rel=-1.43%
+s=5: both strict=False L-F energy (% of ref) = None
+s=10: both strict=False L-F energy (% of ref) = None
+s=15: both strict=True L-F energy (% of ref) = -0.8404517858712347
+pred_err L_raw heft_k4_fmax         edges=254 err_c=-1.54% err_ref=-1.54% err_rel=+0.00% errE_c=-1.30% errE_rel=+0.00%
+pred_err L_cal heft_k4_fmax         edges=254 err_c=-1.52% err_ref=-1.52% err_rel=+0.00% errE_c=-1.28% errE_rel=+0.00%
+pred_err F_raw heft_k4_fmax         edges=254 err_c=+3.06% err_ref=+3.06% err_rel=+0.00% errE_c=+1.60% errE_rel=+0.00%
+pred_err F_cal heft_k4_fmax         edges=254 err_c=+3.08% err_ref=+3.08% err_rel=+0.00% errE_c=+1.62% errE_rel=+0.00%
+pred_err L_raw heft_k4_uniform_s10  edges=254 err_c=-1.46% err_ref=-1.54% err_rel=+0.08% errE_c=-6.03% errE_rel=-4.80%
+pred_err L_cal heft_k4_uniform_s10  edges=254 err_c=-1.45% err_ref=-1.52% err_rel=+0.08% errE_c=-6.01% errE_rel=-4.80%
+pred_err F_raw heft_k4_uniform_s10  edges=254 err_c=+2.95% err_ref=+3.06% err_rel=-0.11% errE_c=-2.72% errE_rel=-4.25%
+pred_err F_cal heft_k4_uniform_s10  edges=254 err_c=+2.97% err_ref=+3.08% err_rel=-0.11% errE_c=-2.70% errE_rel=-4.25%
+pred_err L_raw heft_k4_uniform_s5   edges=254 err_c=-1.30% err_ref=-1.54% err_rel=+0.24% errE_c=-2.20% errE_rel=-0.91%
+pred_err L_cal heft_k4_uniform_s5   edges=254 err_c=-1.28% err_ref=-1.52% err_rel=+0.24% errE_c=-2.18% errE_rel=-0.91%
+pred_err F_raw heft_k4_uniform_s5   edges=254 err_c=+3.21% err_ref=+3.06% err_rel=+0.15% errE_c=+0.94% errE_rel=-0.64%
+pred_err F_cal heft_k4_uniform_s5   edges=254 err_c=+3.23% err_ref=+3.08% err_rel=+0.15% errE_c=+0.96% errE_rel=-0.65%
+pred_err L_raw own_k4_dp_s10        edges=  0 err_c=+1.84% err_ref=-1.54% err_rel=+3.44% errE_c=-2.20% errE_rel=-0.92%
+pred_err L_cal own_k4_dp_s10        edges=  0 err_c=+1.87% err_ref=-1.52% err_rel=+3.44% errE_c=-2.18% errE_rel=-0.92%
+pred_err F_raw own_k4_dp_s10        edges=  0 err_c=+1.84% err_ref=+3.06% err_rel=-1.18% errE_c=-2.20% errE_rel=-3.74%
+pred_err F_cal own_k4_dp_s10        edges=  0 err_c=+1.87% err_ref=+3.08% err_rel=-1.18% errE_c=-2.18% errE_rel=-3.74%
+pred_err L_raw own_k4_dp_s15        edges=  0 err_c=+1.59% err_ref=-1.54% err_rel=+3.18% errE_c=-4.23% errE_rel=-2.97%
+pred_err L_cal own_k4_dp_s15        edges=  0 err_c=+1.61% err_ref=-1.52% err_rel=+3.18% errE_c=-4.21% errE_rel=-2.97%
+pred_err F_raw own_k4_dp_s15        edges=  0 err_c=+1.59% err_ref=+3.06% err_rel=-1.43% errE_c=-4.23% errE_rel=-5.74%
+pred_err F_cal own_k4_dp_s15        edges=  0 err_c=+1.61% err_ref=+3.08% err_rel=-1.43% errE_c=-4.21% errE_rel=-5.74%
+TIMING_COMPLETE_ANALYSED

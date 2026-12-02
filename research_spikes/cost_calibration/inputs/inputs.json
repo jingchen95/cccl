@@ -1,0 +1,150 @@
+{
+  "baseline_4x4_tile1024": {
+    "tasks": 20,
+    "edges": 30,
+    "tiles": 10,
+    "tile": 1024,
+    "plans": 16
+  },
+  "larger_6x6_tile1024": {
+    "tasks": 56,
+    "edges": 105,
+    "tiles": 21,
+    "tile": 1024,
+    "plans": 16
+  },
+  "larger_longer_6x6_tile2048": {
+    "tasks": 56,
+    "edges": 105,
+    "tiles": 21,
+    "tile": 2048,
+    "plans": 16
+  },
+  "longer_4x4_tile2048": {
+    "tasks": 20,
+    "edges": 30,
+    "tiles": 10,
+    "tile": 2048,
+    "plans": 16
+  },
+  "dft_16x16_tile2048": {
+    "tasks": 816,
+    "edges": 2040,
+    "tiles": 136,
+    "tile": 2048,
+    "plans": 0
+  },
+  "dft_12x12_tile2048": {
+    "tasks": 364,
+    "edges": 858,
+    "tiles": 78,
+    "tile": 2048,
+    "plans": 0
+  },
+  "dft_16x16_tile4096": {
+    "tasks": 816,
+    "edges": 2040,
+    "tiles": 136,
+    "tile": 4096,
+    "plans": 0
+  },
+  "dft_12x12_tile6144": {
+    "tasks": 364,
+    "edges": 858,
+    "tiles": 78,
+    "tile": 6144,
+    "plans": 0
+  },
+  "dft_12x12_tile8192": {
+    "tasks": 364,
+    "edges": 858,
+    "tiles": 78,
+    "tile": 8192,
+    "plans": 0
+  },
+  "dft_16x16_tile8192": {
+    "tasks": 816,
+    "edges": 2040,
+    "tiles": 136,
+    "tile": 8192,
+    "plans": 0
+  },
+  "qr_8x8_tile2048": {
+    "tasks": 204,
+    "edges": 504,
+    "data_edges": 476,
+    "order_edges": 28,
+    "tiles": 64,
+    "tile": 2048,
+    "plans": 0,
+    "factorization": "qr"
+  },
+  "qr_12x12_tile4096": {
+    "tasks": 650,
+    "edges": 1716,
+    "data_edges": 1650,
+    "order_edges": 66,
+    "tiles": 144,
+    "tile": 4096,
+    "plans": 0,
+    "factorization": "qr"
+  },
+  "qr_16x16_tile4096": {
+    "tasks": 1496,
+    "edges": 4080,
+    "data_edges": 3960,
+    "order_edges": 120,
+    "tiles": 256,
+    "tile": 4096,
+    "plans": 0,
+    "factorization": "qr"
+  },
+  "qr_12x12_tile8192": {
+    "tasks": 650,
+    "edges": 1716,
+    "data_edges": 1650,
+    "order_edges": 66,
+    "tiles": 144,
+    "tile": 8192,
+    "plans": 0,
+    "factorization": "qr"
+  },
+  "qr_16x16_tile8192": {
+    "tasks": 1496,
+    "edges": 4080,
+    "data_edges": 3960,
+    "order_edges": 120,
+    "tiles": 256,
+    "tile": 8192,
+    "plans": 0,
+    "factorization": "qr"
+  },
+  "dft_3x3_tile2048": {
+    "tasks": 10,
+    "edges": 12,
+    "tiles": 6,
+    "tile": 2048,
+    "plans": 0
+  },
+  "dft_8x8_tile4096": {
+    "tasks": 120,
+    "edges": 252,
+    "tiles": 36,
+    "tile": 4096,
+    "plans": 0
+  },
+  "dft_3x3_tile4096": {
+    "tasks": 10,
+    "edges": 12,
+    "tiles": 6,
+    "tile": 4096,
+    "plans": 0
+  },
+  "dft_4x4_tile2048": {
+    "tasks": 20,
+    "edges": 30,
+    "tiles": 10,
+    "tile": 2048,
+    "plans": 0
+  }
+}

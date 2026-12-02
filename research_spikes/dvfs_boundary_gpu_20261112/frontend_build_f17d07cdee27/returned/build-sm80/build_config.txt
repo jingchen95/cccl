@@ -1,0 +1,5 @@
+compiler=/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/bin/nvcc
+cuda_root=/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1
+source_dir=/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27
+cccl_root=/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/cccl_headers
+-std=c++20 -O3 --fmad=false --expt-relaxed-constexpr --extended-lambda -gencode arch=compute_80\,code=sm_80 -I/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/cccl_headers/cudax/include -I/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/cccl_headers/libcudacxx/include -I/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/cccl_headers/thrust -I/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/cccl_headers/cub -I/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/include -L/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64 -L/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64/stubs -Xcompiler=-pthread 

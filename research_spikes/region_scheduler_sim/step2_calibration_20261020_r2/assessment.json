@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "development/simulation-only/step-2 calibration while granularity gate is pending",
+  "meaning": "PASS checks space/feasibility/accounting invariants, not recovery quality or hardware benefit",
+  "checked_invariants": 27,
+  "model_and_source_stable": true,
+  "nonempty_search_at_every_oracle_feasible_slack": true,
+  "results": [
+    {
+      "slack_pct": 5,
+      "gap_to_restricted_optimum_baseline_energy_points": {
+        "A": null,
+        "B": null,
+        "C_seed0": 0.0,
+        "C_seed1": 0.0,
+        "C_seed2": 0.0
+      },
+      "C_feasible_seed_count": 3,
+      "C_total_seed_count": 3,
+      "median_C_gap_points": 0.0,
+      "worst_C_gap_points": 0.0,
+      "infeasible_C_seeds": [],
+      "B_to_C_energy_recovery_fraction": null,
+      "recovery_fraction_note": "not defined when B is infeasible; this run tests feasibility recovery and oracle regret",
+      "refinement_calls": [
+        3000,
+        3000,
+        3000
+      ]
+    },
+    {
+      "slack_pct": 10,
+      "gap_to_restricted_optimum_baseline_energy_points": {
+        "A": null,
+        "B": null,
+        "C_seed0": -8.723941803834675e-15,
+        "C_seed1": -8.723941803834675e-15,
+        "C_seed2": 0.0
+      },
+      "C_feasible_seed_count": 3,
+      "C_total_seed_count": 3,
+      "median_C_gap_points": -8.723941803834675e-15,
+      "worst_C_gap_points": 0.0,
+      "infeasible_C_seeds": [],
+      "B_to_C_energy_recovery_fraction": null,
+      "recovery_fraction_note": "not defined when B is infeasible; this run tests feasibility recovery and oracle regret",
+      "refinement_calls": [
+        3000,
+        3000,
+        3000
+      ]
+    },
+    {
+      "slack_pct": 15,
+      "gap_to_restricted_optimum_baseline_energy_points": {
+        "A": null,
+        "B": null,
+        "C_seed0": 8.723941803834675e-15,
+        "C_seed1": 1.744788360766935e-14,
+        "C_seed2": 8.723941803834675e-15
+      },
+      "C_feasible_seed_count": 3,
+      "C_total_seed_count": 3,
+      "median_C_gap_points": 8.723941803834675e-15,
+      "worst_C_gap_points": 1.744788360766935e-14,
+      "infeasible_C_seeds": [],
+      "B_to_C_energy_recovery_fraction": null,
+      "recovery_fraction_note": "not defined when B is infeasible; this run tests feasibility recovery and oracle regret",
+      "refinement_calls": [
+        3000,
+        3000,
+        3000
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "approved_runtime": {
+    "path": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/frontend_build_f17d07cdee27/runtime_bundle/approved_runtime.json",
+    "sha256": "470133cbf7a839b7a678b0716456881dd30710ca34eb777940d16c2010b5405f"
+  },
+  "archive_sha256": "775b56d317b8f7a12937d5a0e2f75753ad7d9bc42c038327603faf7b9b755b45",
+  "dependencies": 1088,
+  "fetch_exit_code": 0,
+  "gpu_execution": false,
+  "job_submission": false,
+  "runtime_binding": {
+    "path": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/frontend_build_f17d07cdee27/runtime_bundle/runtime_binding.json",
+    "sha256": "6c48ec8d283da0b385d4fec2fa110dfb92f8b4d07ee44dd11ccf4e7c51765a21"
+  },
+  "status": "COMPILE_IDENTITY_AND_DEPENDENCIES_VERIFIED_NOT_GPU_VALIDATED",
+  "unique_contents": 1088
+}

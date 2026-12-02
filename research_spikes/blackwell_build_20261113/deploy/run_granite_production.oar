@@ -1,0 +1,27 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Blackwell Cholesky production chain on one Nancy granite node (2x RTX PRO 6000 Blackwell Server Edition).
+# Prepared by blackwell_build_20261113; NOT SUBMITTED. Protocol blackwell_cholesky_20261110_review/PROTOCOL.md unchanged:
+# HEFT k2 f_max reference, staged transport, tile 4096 x 16, the ten-point grid, M=0, five blocks, same-cut controls.
+# Every gate (node record, actual memory.total admission, reference/staged verification, calibration, materialization,
+# copy-source, freeze, five blocks, analysis) runs inside run_chain_blackwell.sh in this allocation; none is assumed passed.
+#OAR -n bw-chol-chain
+#OAR -q production
+#OAR -p cluster='granite'
+#OAR -l host=1,walltime=7:00:00
+#OAR -O /home/jchen/g5k/blackwell_chain_20261113_f2201ac72d7e/results/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/blackwell_chain_20261113_f2201ac72d7e/results/OAR_%jobid%.err
+set -euo pipefail
+deploy=/home/jchen/g5k/blackwell_chain_20261113_f2201ac72d7e
+[[ -n ${OAR_JOB_ID:-} ]] || { echo "not inside an OAR allocation" >&2; exit 2; }
+echo "host=$(hostname) job=${OAR_JOB_ID} start=$(date -u +%FT%TZ)"
+sudo-g5k id >/dev/null 2>&1 || { echo "sudo-g5k unavailable" >&2; exit 5; }
+module load cuda-toolkit/12.9.1
+python3 -I -B "${deploy}/check_deploy.py" "${deploy}"
+export PLANNED_CHOLESKY_BINARY=/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/build-sm120/planned_cholesky
+export BINARY_SHA=5378ab29ff8120373aa660195f41cb4b96f946f24f17dd6118d82c2a771f7cdc
+export BUILD_MANIFEST="${deploy}/BUILD_MANIFEST.json"
+export BUILD_MANIFEST_SHA=67db5d606d1c9863ee005c2078c7c92b5430151e0d714a92863a6a66cf032f26
+export BW_CPU_TREE="${deploy}/cpu_tree"
+export PYTHONDONTWRITEBYTECODE=1
+bash "${deploy}/chain/scripts/run_chain_blackwell.sh" "${deploy}/results/chain_${OAR_JOB_ID}"

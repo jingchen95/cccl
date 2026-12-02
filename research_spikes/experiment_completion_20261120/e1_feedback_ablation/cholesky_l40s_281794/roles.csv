@@ -1,0 +1,13 @@
+variant,slack_pct,selected,predicted_relative_runtime,predicted_energy_vs_reference_pct,timed,strict,strict_blocks,measured_time_ms,hardware_deadline_ms,deadline_margin_pct,energy_saving_pct,pool_regret_pct,best_measured_strict_in_timed_pool,relative_time_prediction_error_pct,note
+L_raw,5.0,heft_k4_uniform_s5,1.0486656984064608,-6.318077083076757,False,,,,,,,,,,selected plan was not timed in this campaign: measured outcome unknown
+L_raw,10.0,heft_k4_uniform_s10,1.0973313968129128,-12.533659321449308,False,,,,,,,,,,selected plan was not timed in this campaign: measured outcome unknown
+L_raw,15.0,heft_k4_uniform_s10,1.0973313968129128,-12.533659321449308,False,,,,,,,,,,selected plan was not timed in this campaign: measured outcome unknown
+L_cal,5.0,heft_k4_uniform_s5,1.0486665795478274,-6.31931473715146,False,,,,,,,,,,selected plan was not timed in this campaign: measured outcome unknown
+L_cal,10.0,heft_k4_uniform_s10,1.0973331590956468,-12.536113098537315,False,,,,,,,,,,selected plan was not timed in this campaign: measured outcome unknown
+L_cal,15.0,heft_k4_uniform_s10,1.0973331590956468,-12.536113098537315,False,,,,,,,,,,selected plan was not timed in this campaign: measured outcome unknown
+F_raw,5.0,own_k4_dp_s10,1.0456867894975785,-10.553499610596372,True,False,0/5,22836.166777,22652.1103893,0.8125352761257032,,,heft_k4_fmax,-1.2134574588235636,
+F_raw,10.0,own_k4_dp_s15,1.0961744027418383,-12.604930634625532,True,False,0/5,24002.487178,23730.7823126,1.1449469377827315,,,own_k4_dp_s10,-1.475831024583707,
+F_raw,15.0,own_k4_dp_s15,1.0961744027418383,-12.604930634625532,True,True,5/5,24002.487178,24809.454235899997,-3.2526594508165085,6.487012894133803,0.0,own_k4_dp_s15,-1.475831024583707,
+F_cal,5.0,own_k4_dp_s10,1.0457351599063265,-10.552564574197998,True,False,0/5,22836.166777,22652.1103893,0.8125352761257032,,,heft_k4_fmax,-1.2088878826469251,
+F_cal,10.0,own_k4_dp_s15,1.096208357672152,-12.60495642798858,True,False,0/5,24002.487178,23730.7823126,1.1449469377827315,,,own_k4_dp_s10,-1.4727791550240732,
+F_cal,15.0,own_k4_dp_s15,1.096208357672152,-12.60495642798858,True,True,5/5,24002.487178,24809.454235899997,-3.2526594508165085,6.487012894133803,0.0,own_k4_dp_s15,-1.4727791550240732,

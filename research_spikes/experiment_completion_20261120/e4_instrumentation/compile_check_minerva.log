@@ -1,0 +1,19 @@
+planned_cholesky_phaselog.cu(83): warning #177-D: function "<unnamed>::timestamp_ns" was declared but never referenced
+  std::uint64_t timestamp_ns()
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+planned_cholesky_phaselog.cu(659): warning #177-D: function "<unnamed>::tiled_matrix::matrix_size" was declared but never referenced
+    int matrix_size() const noexcept
+        ^
+
+planned_cholesky_phaselog.cu(675): warning #177-D: function "<unnamed>::tiled_matrix::full" was declared but never referenced
+    bool full() const noexcept
+         ^
+
+
+real	1m14.769s
+user	1m2.169s
+sys	0m3.287s
+rc=0

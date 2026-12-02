@@ -1,0 +1,44 @@
+{
+ "source": "/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/bundles/e3_deft_r_formal/results_305518/step1b_calibration/runs/heft1_k4_fmax",
+ "binary_sha256": "a07a51105ac8a8ab245138d30c6240635244e0a1446ef54f3f5567a428747af7",
+ "plan": "heft1_k4_fmax.csv",
+ "measured_iterations": "2",
+ "kinds": {
+  "GEMM_2048": {
+   "clock_mhz": 2520,
+   "n": 1120,
+   "measured_median_ms": 15.2268801,
+   "measured_p90_ms": 15.2320642,
+   "curve_ms": 15.223808288574219,
+   "factor": 1.00020177680693,
+   "applied": true
+  },
+  "POTRF_2048": {
+   "clock_mhz": 2520,
+   "n": 32,
+   "measured_median_ms": 6.76556778,
+   "measured_p90_ms": 6.76659203,
+   "curve_ms": 6.763519763946533,
+   "factor": 1.000302803292508,
+   "applied": true
+  },
+  "SYRK_2048": {
+   "clock_mhz": 2520,
+   "n": 240,
+   "measured_median_ms": 7.61139202,
+   "measured_p90_ms": 7.61446381,
+   "curve_ms": 7.613440036773682,
+   "factor": 0.999730999815617,
+   "applied": true
+  },
+  "TRSM_2048": {
+   "clock_mhz": 2520,
+   "n": 240,
+   "measured_median_ms": 8.84428787,
+   "measured_p90_ms": 8.89446354,
+   "curve_ms": 8.863743782043457,
+   "factor": 0.9978050006270633,
+   "applied": true
+  }
+ }
+}

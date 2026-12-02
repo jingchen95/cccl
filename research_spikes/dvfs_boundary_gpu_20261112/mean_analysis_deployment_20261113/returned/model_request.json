@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "boundary_model_v2_request",
+  "synthetic": false,
+  "shape": {
+    "rows": 2097152,
+    "nnz_per_row": 16,
+    "features": 256,
+    "batches": 64,
+    "gpus": 4,
+    "slots_per_gpu": 2
+  },
+  "operator_components": {
+    "path": "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/operator_full_grid/operator_components/operator_components.json",
+    "sha256": "e85da64dfd675ce2c9102079a6fb57c268e40e08930ba219346f264f1373ba23"
+  },
+  "auxiliary_observations": {
+    "path": "/home/jchen/g5k/boundary_actual_2248621_20261113_2a227fa4b6af/actual_costs/auxiliary_observations.json",
+    "sha256": "6618a10c8695aaff72179684c5a8643e8913370b215ff5ce38a71a3b09dec5d5"
+  },
+  "approved_runtime": {
+    "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/artifacts/driver_approved.json",
+    "sha256": "470133cbf7a839b7a678b0716456881dd30710ca34eb777940d16c2010b5405f"
+  },
+  "runtime_binding": {
+    "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json",
+    "sha256": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089"
+  },
+  "historical_idle_source": {
+    "path": "/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/bundle/repo/research_spikes/region_scheduler_sim/platforms.py",
+    "sha256": "5a5b7fd96c6eec10484313adf499346ed22dde284ec3a1933545d4f141a4d89c"
+  }
+}

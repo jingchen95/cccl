@@ -1,0 +1,1378 @@
+diff --git a/cudax/include/cuda/experimental/__stf/internal/scheduler.cuh b/cudax/include/cuda/experimental/__stf/internal/scheduler.cuh
+index 8db70f1be4..4691b51b9a 100644
+--- a/cudax/include/cuda/experimental/__stf/internal/scheduler.cuh
++++ b/cudax/include/cuda/experimental/__stf/internal/scheduler.cuh
+@@ -47,6 +47,7 @@
+ #include <unordered_map>
+ #include <vector>
+ #include <regex>
++#include <set>
+ #include <algorithm> // std::max_element
+ 
+ namespace cuda::experimental::stf::reserved
+@@ -1188,17 +1189,31 @@ public:
+     // Activate frequency tuners on first task scheduling (lazy activation)
+     if (!frequency_tuners_activated)
+     {
+-      STF_DEBUG("DEBUG_SCHEDULER: First task detected - activating frequency tuner workers...\n");
++      STF_DEBUG("DEBUG_SCHEDULER: First task detected - activating frequency tuner workers for %d devices...\n", num_devices);
+       for (int i = 0; i < num_devices; ++i)
+       {
+         auto* tuner = GpuFrequencyTuner::get_global_tuner(i);
+         if (tuner) {
+           tuner->activate();
++          STF_DEBUG("DEBUG_SCHEDULER: Activated tuner for device %d\n", i);
++        } else {
++          STF_DEBUG("DEBUG_SCHEDULER: WARNING - No tuner for device %d\n", i);
+         }
+       }
+       frequency_tuners_activated = true;
+     }
+ 
++    // Mark all devices alive during scheduling to prevent false idle detection
++    // This is needed because tasks may still be executing asynchronously on GPUs
++    // while the scheduler is computing the next task assignment
++    // for (int i = 0; i < num_devices; ++i)
++    // {
++    //   auto* tuner = GpuFrequencyTuner::get_global_tuner(i);
++    //   if (tuner) {
++    //     tuner->markAlive();
++    //   }
++    // }
++
+     auto sched_start_time = ::std::chrono::high_resolution_clock::now();
+ 
+     STF_DEBUG("\n========== SCHEDULING TASK '%s' (ID: %u) ==========\n",
+@@ -1209,15 +1224,10 @@ public:
+     // Calculate task urgency from critical path analysis
+     double task_slack = get_task_slack(t);
+     STF_DEBUG("Task slack: %.3f (0.0=most critical)\n", task_slack);
++    double effective_slack = task_slack;
+     // if (task_slack > 0 && slack_tolerance > 0) {
+     //   task_slack += slack_tolerance * critical_path_length;
+     // }
+-    // if(weight_energy >= 1.0 && weight_time >= 1.0){
+-    //   // EDP optimization
+-    //   task_slack += slack_tolerance * critical_path_length;
+-    //   STF_DEBUG("Using EDP-based slack feasibility check (slack + %.2f CP length = %.3f ms)\n",
+-    //             slack_tolerance, task_slack);
+-    // }
+     
+     // Calculate current system state
+     double current_sys_finish = *::std::max_element(gpu_loads.begin(), gpu_loads.end());
+@@ -1297,6 +1307,16 @@ public:
+       STF_DEBUG("DEBUG_SCHEDULE_TASK:   - Baseline: max GPU freq = %d MHz, exec time = %.3f ms\n",
+                 max_gpu_freq, exec_time_baseline);
+       
++      // TODO: avg_dag_parallelism calculation?
++      bool throughput_bound = (avg_dag_parallelism > num_devices);
++      double throughput_cap = 0.0;
++      if (throughput_bound) {
++          throughput_cap = exec_time_baseline * 0.02; // Allow at most 2% slowdown if throughput-bound
++          effective_slack = ::std::min(task_slack, throughput_cap);
++      }
++      STF_DEBUG("DEBUG_SCHEDULE_TASK:   - effective_slack = %.3f ms (throughput_bound=%s)\n",
++                effective_slack, throughput_bound ? "true" : "false");
++      
+       double data_available = 0.0;
+       // size_t total_data_footprint = 0;     
+       // Calculate when data will be available and accumulate total data footprint
+@@ -1512,15 +1532,20 @@ public:
+ */
+         double base_cost = 0.0;
+         double delta_t_ms = ::std::max(0.0, exec_time - exec_time_baseline);
+-        bool slack_feasible = false;
+-        slack_feasible = (delta_t_ms <= task_slack);
++
++        // Adjust slack based on GPU contention: if avg_parallelism > num_gpus, reduce effective slack
++        // This prevents slowdown when GPUs are the bottleneck
++        // double throughput_factor = ::std::min(1.0, double(num_devices) / avg_dag_parallelism);
++        // double effective_slack = task_slack * throughput_factor;
++
++        bool slack_feasible = (delta_t_ms <= effective_slack);
+ 
+         if(slack_feasible){
+           base_cost = total_energy;
+         }else{
+-          base_cost = total_energy + CP_PENALTY * (delta_t_ms - task_slack);
+-        }    
+-        STF_DEBUG("DEBUG_SCHEDULE_TASK:         - slack_feasible %d Task %u freq %d: ΔT=%.3f slack=%.3f energy=%.3f mJ\n", 
++          base_cost = total_energy + CP_PENALTY * (delta_t_ms - effective_slack);
++        }
++        STF_DEBUG("DEBUG_SCHEDULE_TASK:         - slack_feasible %d Task %u freq %d: ΔT=%.3f slack=%.3f energy=%.3f mJ\n",
+                   slack_feasible, t.get_mapping_id(), profile.gpu_frequency_mhz, delta_t_ms, task_slack, base_cost);
+         
+         // Cost function (energy-time tradeoff)
+@@ -1720,7 +1745,13 @@ public:
+                             sched_end_time - sched_start_time).count() / 1000.0;
+     total_scheduling_time_ms += sched_time_ms;
+     num_tasks_scheduled++;
+-    
++
++    // Mark the selected device as alive to prevent false idle detection
++    auto* tuner = GpuFrequencyTuner::get_global_tuner(best_device);
++    if (tuner) {
++      tuner->markAlive();
++    }
++
+     STF_DEBUG("Scheduling complete (%.3f ms overhead)\n\n", sched_time_ms);
+     return {exec_place::device(best_device), false};
+   }
+@@ -1879,6 +1910,7 @@ private:
+   // Critical path analysis
+   ::std::unordered_map<unsigned int, double> rank_memo_by_mapping_id; // mapping_id (as uint) -> rank
+   double critical_path_length = 0.0;
++  double avg_dag_parallelism = 1.0;  // Average DAG parallelism = total_work / critical_path
+   ::std::unordered_map<int, ::std::vector<int>> successor_map; // Task DAG: ID -> successor IDs
+   ::std::unordered_map<int, unsigned int> task_id_to_mapping_id; // Map DOT node ID to mapping_id (as uint)
+   ::std::unordered_map<int, ::std::string> task_id_to_symbol; // Map DOT node ID to symbol (for exec time lookup)
+@@ -2010,7 +2042,7 @@ private:
+     const auto& profiles = stats.get_profiles_by_symbol(task_type, 0);
+     
+     if (profiles.empty()) {
+-        static double global_avg = 1; //get_global_average();
++        static double global_avg = 0; //get_global_average();
+         STF_DEBUG("DEBUG_RANK: Missing profile for '%s', using global avg: %.3f ms\n", 
+                   task_type.c_str(), global_avg);
+         return global_avg;
+@@ -2188,9 +2220,36 @@ private:
+           compute_rank_up(node_id);
+       }
+ 
+-      // 6. Log Results with CORRECTED Urgency
++      // 6. Compute DAG Parallelism
++      // Method: Use number of entry nodes (independent chains) as the parallelism measure
++      // This is more accurate than Total Work / CP for chains of different lengths
++      double total_work = 0.0;
++      for (int node_id : all_nodes) {
++          double task_exec_time = 1.0;  // default
++          auto sym_it = task_id_to_symbol.find(node_id);
++          if (sym_it != task_id_to_symbol.end()) {
++              task_exec_time = get_exec_time_by_symbol(sym_it->second);
++          }
++          total_work += task_exec_time;
++      }
++
++      // Use entry_nodes.size() as the true parallelism (number of independent chains)
++      // This captures the actual structure: 6 chains competing for 4 GPUs
++      avg_dag_parallelism = static_cast<double>(entry_nodes.size());
++
++      // Also compute average parallelism for reference
++      double avg_parallelism_by_work = (critical_path_length > 1e-6)
++          ? (total_work / critical_path_length) : 1.0;
++
++      // 7. Log Results with CORRECTED Urgency
+       STF_DEBUG("DEBUG_RANK: ==========================================\n");
+       STF_DEBUG("DEBUG_RANK: - Static Critical Path Length: %.3f ms\n", critical_path_length);
++      STF_DEBUG("DEBUG_RANK: - Total Work: %.3f ms\n", total_work);
++      STF_DEBUG("DEBUG_RANK: - Avg Parallelism (work/CP): %.2f\n", avg_parallelism_by_work);
++      STF_DEBUG("DEBUG_RANK: - Num Independent Chains (entry nodes): %zu\n", entry_nodes.size());
++      STF_DEBUG("DEBUG_RANK: - Average DAG Parallelism: %.2f\n", avg_dag_parallelism);
++      STF_DEBUG("DEBUG_RANK: - Num GPUs: %d\n", num_devices);
++      STF_DEBUG("DEBUG_RANK: - GPU Bottleneck: %s\n", (avg_dag_parallelism > num_devices) ? "YES" : "NO");
+       
+       // Create a list to sort by Slack
+       struct TaskDebugInfo {
+@@ -2267,62 +2326,1157 @@ private:
+   }
+ };
+ 
+-/* ============================================================================
+- * ALTERNATIVE COST FUNCTIONS (for reference - currently not used)
+- * ============================================================================
+- * 
+- * Approach 1: Accumulated energy-based EmDnP
+- * - Biases toward speed when accumulated energy is large
+- * - Code: double cost = pow(total_energy + total_accumulated_energy, α) × pow(finish_time, β)
+- * 
+- * Approach 2: Task energy-based EmDnP  
+- * - Penalizes all long finish times equally, ignores critical path
+- * - Code: double cost = total_energy × finish_time
+- * 
+- * Approach 3: Critical-path-aware EmDnP
+- * - Minimizes energy for off-critical tasks, EmDnP for on-critical tasks
+- * - Code: if (incremental_time == 0) cost = total_energy;
+- *         else cost = pow(total_energy, α) × pow(incremental_time, β);
+- * 
+- * Current Approach (Approach 4): System-wide energy with idle tracking
+- * - Considers total system energy (exec + idle) and system finish time
+- * - Code: double cost = pow(total_system_energy, α) × pow(system_finish_time, β);
+- * ============================================================================
++/**
++ * @brief HEFT + Per-Task Oracle Frequency Scheduler
++ *
++ * Uses HEFT's task placement logic, but for each task retroactively picks
++ * the optimal frequency that minimizes energy for that specific task.
++ * This shows the theoretical ceiling for per-task DVFS under HEFT's placement.
++ *
++ * Environment variables:
++ * - CUDASTF_TASK_STATISTICS: Task execution time statistics file
++ * - CUDASTF_ENERGY_STATISTICS: Energy profiles at different frequencies (CSV format)
++ * - CUDASTF_HEFT_ORACLE_PERTASK_SCHEDULE: Optional output file for schedule
+  */
+-
+-inline ::std::unique_ptr<scheduler> scheduler::make(const char* schedule_type)
++class heft_oracle_pertask_scheduler : public scheduler
+ {
+-  if (!schedule_type) {
+-    fprintf(stdout, "STF_SCHEDULER_DEBUG: No scheduler type specified\n");
+-    fflush(stdout);
+-    return nullptr;
+-  }
++public:
++  enum class OracleMetric {
++    MIN_ENERGY,  // minimize energy = power * time
++    MIN_EDP,     // minimize EDP = energy * time = power * time²
++    MIN_ED2P,    // minimize ED²P = energy * time² = power * time³
++    MIN_E2DP     // minimize E²DP = energy² * time = (power * time)² * time
++  };
+ 
+-  const auto schedule_type_s = ::std::string(schedule_type);
+-  fprintf(stdout, "STF_SCHEDULER_DEBUG: Creating scheduler type '%s'\n", schedule_type);
+-  fflush(stdout);
++  heft_oracle_pertask_scheduler()
++      : gpu_loads(num_devices, 0.0)
++      , msi(num_devices)
++      , last_gpu_freq_mhz(num_devices, -1)
++      , last_mem_freq_mhz(num_devices, -1)
++  {
++    // Load task execution time statistics
++    const char* filename = getenv("CUDASTF_TASK_STATISTICS");
++    if (filename)
++    {
++      statistics.read_statistics_file(filename);
++    }
++    else
++    {
++      statistics.enable_calibration();
++    }
+ 
+-  if (schedule_type_s == "post_mortem") {
+-    const char* schedule_file = getenv("CUDASTF_SCHEDULE_FILE");
+-    EXPECT(schedule_file, "CUDASTF_SCHEDULE set to 'post_mortem' but CUDASTF_SCHEDULE_FILE is unset.");
+-    EXPECT(::std::filesystem::exists(schedule_file), "CUDASTF_SCHEDULE_FILE '", schedule_file, "' does not exist");
+-    return ::std::make_unique<post_mortem_scheduler>(schedule_file);
+-  }
++    // Load energy statistics
++    const char* energy_filename = getenv("CUDASTF_ENERGY_STATISTICS");
++    EXPECT(energy_filename, "CUDASTF_SCHEDULE set to 'heft_oracle_pertask' but CUDASTF_ENERGY_STATISTICS is unset.");
++    energy_statistics.read_statistics_file(energy_filename);
++
++    // Get optimization metric from environment variable
++    // Options: energy, edp, ed2p, e2dp (default: energy)
++    const char* metric_str = getenv("CUDASTF_ORACLE_METRIC");
++    if (metric_str) {
++      ::std::string metric(metric_str);
++      if (metric == "energy") {
++        oracle_metric = OracleMetric::MIN_ENERGY;
++      } else if (metric == "edp") {
++        oracle_metric = OracleMetric::MIN_EDP;
++      } else if (metric == "ed2p") {
++        oracle_metric = OracleMetric::MIN_ED2P;
++      } else if (metric == "e2dp") {
++        oracle_metric = OracleMetric::MIN_E2DP;
++      } else {
++        fprintf(stderr, "WARNING: Unknown CUDASTF_ORACLE_METRIC '%s', using 'energy'\n", metric_str);
++        oracle_metric = OracleMetric::MIN_ENERGY;
++      }
++    }
+ 
+-  if (schedule_type_s == "random") {
+-    return ::std::make_unique<random_scheduler>();
++    const char* metric_names[] = {"MIN_ENERGY", "MIN_EDP", "MIN_ED2P", "MIN_E2DP"};
++    fprintf(stdout, "HEFT_ORACLE_PERTASK: Initialized with energy statistics from %s\n", energy_filename);
++    fprintf(stdout, "HEFT_ORACLE_PERTASK: Optimization metric: %s\n", metric_names[static_cast<int>(oracle_metric)]);
++    fprintf(stdout, "HEFT_ORACLE_PERTASK: Frequency tuners will be activated on first task\n");
+   }
+ 
+-  if (schedule_type_s == "round_robin") {
+-    return ::std::make_unique<round_robin_scheduler>();
++  ::std::pair<exec_place, bool> schedule_task(const task& t) override
++  {
++    // Activate frequency tuners on first task
++    if (!frequency_tuners_activated)
++    {
++      fprintf(stdout, "HEFT_ORACLE_PERTASK: First task - activating frequency tuners\n");
++      for (int i = 0; i < num_devices; ++i)
++      {
++        auto* tuner = GpuFrequencyTuner::get_global_tuner(i);
++        if (tuner) {
++          tuner->activate();
++          // Query initial frequencies
++          FreqPair initial_freqs = tuner->getCurrentFrequencies();
++          last_gpu_freq_mhz[i] = initial_freqs.gpu_mhz;
++          last_mem_freq_mhz[i] = initial_freqs.mem_mhz;
++        }
++      }
++      frequency_tuners_activated = true;
++    }
++
++    // Use HEFT's standard placement logic
++    auto [task_cost, num_calls] = statistics.get_task_stats(t);
++
++    if (num_calls == 0)
++    {
++      task_cost = default_cost;
++    }
++
++    double best_end = ::std::numeric_limits<double>::max();
++    int best_device = -1;
++
++    // Find best device using HEFT logic
++    for (int i = 0; i < num_devices; i++)
++    {
++      double total_cost = cost_on_device<task>(t, i, task_cost, gpu_loads[i]);
++      if (total_cost < best_end)
++      {
++        best_device = i;
++        best_end    = total_cost;
++      }
++    }
++
++    // Calculate actual start time for this task on the chosen device
++    double data_available = 0.0;
++    const auto& deps = t.get_task_deps();
++    for (const auto& dep : deps)
++    {
++      access_mode mode = dep.get_access_mode();
++      if (mode == access_mode::read || mode == access_mode::rw)
++      {
++        double dep_available = msi.when_available(best_device, dep);
++        data_available = ::std::max(data_available, dep_available);
++      }
++    }
++    double task_start = ::std::max(gpu_loads[best_device], data_available);
++
++    // Now find the optimal frequency for this task on the chosen device
++    const auto& profiles = energy_statistics.get_task_profiles(t, best_device);
++
++    double best_metric = ::std::numeric_limits<double>::max();
++    double best_energy = 0.0;
++    int best_gpu_freq = -1;
++    int best_mem_freq = -1;
++    double best_exec_time = task_cost;
++
++    if (!profiles.empty())
++    {
++      for (const auto& profile : profiles)
++      {
++        // Energy = power * time
++        double energy = profile.average_power_watts * profile.execution_time_ms;
++        double time_ms = profile.execution_time_ms;
++
++        // Calculate metric based on selected optimization objective
++        double metric_value;
++        switch (oracle_metric)
++        {
++          case OracleMetric::MIN_ENERGY:
++            metric_value = energy;
++            break;
++          case OracleMetric::MIN_EDP:
++            metric_value = energy * time_ms;
++            break;
++          case OracleMetric::MIN_ED2P:
++            metric_value = energy * time_ms * time_ms;
++            break;
++          case OracleMetric::MIN_E2DP:
++            metric_value = energy * energy * time_ms;
++            break;
++        }
++
++        if (metric_value < best_metric)
++        {
++          best_metric = metric_value;
++          best_energy = energy;
++          best_gpu_freq = profile.gpu_frequency_mhz;
++          best_mem_freq = profile.mem_frequency_mhz;
++          best_exec_time = profile.execution_time_ms;
++        }
++      }
++
++      total_energy += best_energy;
++
++      // Actually set the frequency on the GPU
++      auto* tuner = GpuFrequencyTuner::get_global_tuner(best_device);
++      if (tuner && best_gpu_freq > 0 && best_mem_freq > 0)
++      {
++        tuner->setFrequenciesAsync(best_gpu_freq, best_mem_freq);
++        last_gpu_freq_mhz[best_device] = best_gpu_freq;
++        last_mem_freq_mhz[best_device] = best_mem_freq;
++        fprintf(stdout, "TASK '%s' ID=%d -> Dev %d, SET GPU=%d MHz, MEM=%d MHz, Time=%.3f ms, Energy=%.3f mJ, Metric=%.3f\n",
++                t.get_symbol().c_str(), t.get_mapping_id(), best_device,
++                best_gpu_freq, best_mem_freq, best_exec_time, best_energy, best_metric);
++      }
++      else
++      {
++        fprintf(stdout, "TASK '%s' ID=%d -> Dev %d, GPU=%d MHz, MEM=%d MHz (no tuner), Time=%.3f ms, Energy=%.3f mJ, Metric=%.3f\n",
++                t.get_symbol().c_str(), t.get_mapping_id(), best_device,
++                best_gpu_freq, best_mem_freq, best_exec_time, best_energy, best_metric);
++      }
++    }
++    else
++    {
++      fprintf(stdout, "WARNING: No energy profiles for task '%s' on device %d\n",
++              t.get_symbol().c_str(), best_device);
++      best_exec_time = task_cost;
++    }
++
++    // Update state using actual execution time with optimal frequency
++    best_end = task_start + best_exec_time;
++    gpu_loads[best_device] = best_end;
++    schedule[t.get_mapping_id()] = best_device;
++
++    // Store frequency decision
++    frequency_decisions[t.get_mapping_id()] = {best_gpu_freq, best_mem_freq};
++
++    // Update MSI protocol
++    for (const auto& dep : deps)
++    {
++      double dep_available_time = 0.0;
++      if (dep.get_access_mode() != access_mode::none)
++      {
++        dep_available_time = msi.when_available(best_device, dep);
++      }
++      msi.update_msi_for_dep(best_device, dep, best_end, dep_available_time);
++    }
++
++    bool needs_calibration = num_calls < num_samples;
++    return {exec_place::device(best_device), needs_calibration};
+   }
+ 
+-  if (schedule_type_s == "heft") {
+-    return ::std::make_unique<heft_scheduler>();
++  ~heft_oracle_pertask_scheduler()
++  {
++    // Deactivate frequency tuners
++    if (frequency_tuners_activated)
++    {
++      fprintf(stdout, "HEFT_ORACLE_PERTASK: Deactivating frequency tuners\n");
++      for (int i = 0; i < num_devices; ++i)
++      {
++        auto* tuner = GpuFrequencyTuner::get_global_tuner(i);
++        if (tuner) {
++          tuner->deactivate();
++        }
++      }
++    }
++
++    double makespan = *::std::max_element(gpu_loads.begin(), gpu_loads.end());
++
++    const char* metric_names[] = {"MIN_ENERGY", "MIN_EDP", "MIN_ED2P", "MIN_E2DP"};
++    fprintf(stderr, "\n=== HEFT ORACLE PER-TASK STATISTICS ===\n");
++    fprintf(stderr, "Optimization metric: %s\n", metric_names[static_cast<int>(oracle_metric)]);
++    fprintf(stderr, "Total energy: %.3f mJ\n", total_energy);
++    fprintf(stderr, "Makespan: %.3f ms\n", makespan);
++    fprintf(stderr, "=========================================\n\n");
++
++    const char* schedule_file = getenv("CUDASTF_HEFT_ORACLE_PERTASK_SCHEDULE");
++    if (schedule_file)
++    {
++      write_schedule_file(schedule_file);
++    }
+   }
+ 
+-  if (schedule_type_s == "energy_aware") {
+-    return ::std::make_unique<energy_aware_scheduler>();
++private:
++  class msi_protocol
++  {
++  public:
++    msi_protocol(int num_devices)
++        : num_devices(num_devices)
++    {}
++
++    double when_available(int device_id, const task_dep_untyped& dep)
++    {
++      auto& info = get_symbol_info(dep.get_symbol());
++      const ::std::pair<msi_state, double>& device_info = info[device_id];
++
++      msi_state device_state = device_info.first;
++      switch (device_state)
++      {
++        case msi_state::modified:
++        case msi_state::shared:
++          return device_info.second;
++        default:
++          break;
++      }
++
++      double earliest = get_earliest(dep);
++      return earliest;
++    }
++
++    void update_msi_for_dep(int device_id, const task_dep_untyped& dep, double task_end, double dep_available_time)
++    {
++      const ::std::string& symbol = dep.get_symbol();
++      const access_mode mode      = dep.get_access_mode();
++
++      auto& info                                  = get_symbol_info(symbol);
++      ::std::pair<msi_state, double>& device_info = info[device_id];
++
++      // Update local state first
++      switch (device_info.first)
++      {
++        case msi_state::modified:
++          device_info.second = task_end;
++          break;
++        case msi_state::shared:
++          if (mode != access_mode::read)
++          {
++            device_info.first  = msi_state::modified;
++            device_info.second = task_end;
++          }
++          break;
++        case msi_state::invalid:
++          if (mode == access_mode::read)
++          {
++            device_info.first  = msi_state::shared;
++            device_info.second = dep_available_time;
++          }
++          else
++          {
++            device_info.first  = msi_state::modified;
++            device_info.second = task_end;
++          }
++          break;
++      }
++
++      for (int i = 0; i < num_devices; i++)
++      {
++        if (i == device_id)
++        {
++          continue;
++        }
++
++        ::std::pair<msi_state, double>& i_info = info[i];
++
++        msi_state state = i_info.first;
++        switch (state)
++        {
++          case msi_state::modified:
++            if (mode == access_mode::read)
++            {
++              i_info.first = msi_state::shared;
++            }
++            else
++            {
++              i_info.first  = msi_state::invalid;
++              i_info.second = -1.0;
++            }
++            break;
++          case msi_state::shared:
++            if (mode != access_mode::read)
++            {
++              i_info.first  = msi_state::invalid;
++              i_info.second = -1.0;
++            }
++            break;
++          default:
++            break;
++        }
++      }
++    }
++
++  private:
++    enum class msi_state : unsigned int
++    {
++      modified = 0,
++      shared   = 1,
++      invalid  = 2
++    };
++
++    int num_devices;
++    const double bandwidth = 208 * 1e5; // Hardcoded Bytes/ms
++    using cache_state = ::std::vector<::std::pair<msi_state, double>>;
++    ::std::unordered_map<::std::string, cache_state> cache;
++
++    cache_state& get_symbol_info(const ::std::string& symbol)
++    {
++      auto it = cache.find(symbol);
++      if (it == cache.end())
++      {
++        cache_state state(num_devices, ::std::make_pair(msi_state::invalid, -1.0));
++        cache.emplace(symbol, mv(state));
++        it = cache.find(symbol);
++      }
++      return it->second;
++    }
++
++    double get_earliest(const task_dep_untyped& dep) const
++    {
++      const ::std::string& symbol = dep.get_symbol();
++      const auto& info            = cache.at(symbol);
++      double earliest             = ::std::numeric_limits<double>::max();
++      bool found_one = false;
++      double comm_cost = dep.get_data_footprint() / bandwidth;
++
++      for (int i = 0; i < num_devices; i++)
++      {
++        const ::std::pair<msi_state, double>& device_info = info[i];
++        if (device_info.first != msi_state::invalid)
++        {
++          found_one = true;
++          earliest  = ::std::min(earliest, device_info.second + comm_cost);
++        }
++      }
++
++      if (!found_one)
++      {
++        earliest = comm_cost;
++      }
++      return earliest;
++    }
++  };
++
++  // Helper function to round frequency to nearest supported value on the grid
++  int round_to_supported_frequency(int desired_freq, int min_freq, int max_freq, int step) const
++  {
++    if (desired_freq <= min_freq) return min_freq;
++    if (desired_freq >= max_freq) return max_freq;
++
++    // Round to nearest step on the grid
++    int steps_from_min = (desired_freq - min_freq + step / 2) / step;
++    int rounded = min_freq + steps_from_min * step;
++
++    // Clamp to valid range
++    if (rounded < min_freq) return min_freq;
++    if (rounded > max_freq) return max_freq;
++
++    return rounded;
++  }
++
++  template <typename task_type>
++  double cost_on_device(const task_type& t, int device_id, double task_cost, double when_can_start)
++  {
++    double data_available = 0.0;
++    const auto& deps = t.get_task_deps();
++
++    for (const auto& dep : deps)
++    {
++      access_mode mode = dep.get_access_mode();
++      if (mode == access_mode::read || mode == access_mode::rw)
++      {
++        double dep_available = msi.when_available(device_id, dep);
++        data_available = ::std::max(data_available, dep_available);
++      }
++    }
++
++    double possible_start = ::std::max(when_can_start, data_available);
++    double end            = possible_start + task_cost;
++    return end;
++  }
++
++  void write_schedule_file(const char* schedule_file) const
++  {
++    ::std::ofstream file(schedule_file);
++    if (!file)
++    {
++      ::std::cerr << "Failed to write to schedule file '" << schedule_file << "'.\n";
++      return;
++    }
++
++    // Write header
++    file << "mapping_id,device_id,gpu_freq_mhz,mem_freq_mhz\n";
++
++    for (const auto& [mapping_id, device_id] : schedule)
++    {
++      auto freq_it = frequency_decisions.find(mapping_id);
++      if (freq_it != frequency_decisions.end())
++      {
++        file << mapping_id << "," << device_id << ","
++             << freq_it->second.first << "," << freq_it->second.second << '\n';
++      }
++      else
++      {
++        file << mapping_id << "," << device_id << ",-1,-1\n";
++      }
++    }
++  }
++
++  ::std::vector<double> gpu_loads;
++  task_statistics& statistics = task_statistics::instance();
++  task_energy_statistics& energy_statistics = task_energy_statistics::instance();
++  msi_protocol msi;
++  schedule_t schedule;
++  ::std::unordered_map<int, ::std::pair<int, int>> frequency_decisions; // mapping_id -> (gpu_freq, mem_freq)
++  ::std::vector<int> last_gpu_freq_mhz;
++  ::std::vector<int> last_mem_freq_mhz;
++  bool frequency_tuners_activated = false;
++  double total_energy = 0.0;
++  OracleMetric oracle_metric = OracleMetric::MIN_ENERGY;
++  const int num_samples     = 5;
++  const double default_cost = 0.5;
++};
++
++/**
++ * @brief HEFT + Oracle Global Frequency Scheduler
++ *
++ * Uses HEFT's task placement logic, then exhaustively searches for the single
++ * best frequency configuration across all GPUs that minimizes total energy.
++ * This is an upper bound on what any global-frequency approach could achieve
++ * with HEFT's placement.
++ *
++ * Environment variables:
++ * - CUDASTF_TASK_STATISTICS: Task execution time statistics file
++ * - CUDASTF_ENERGY_STATISTICS: Energy profiles at different frequencies (CSV format)
++ * - CUDASTF_HEFT_ORACLE_GLOBAL_SCHEDULE: Optional output file for schedule
++ */
++class heft_oracle_global_scheduler : public scheduler
++{
++public:
++  enum class OracleMetric {
++    MIN_ENERGY,  // minimize energy = power * time
++    MIN_EDP,     // minimize EDP = energy * time = power * time²
++    MIN_ED2P,    // minimize ED²P = energy * time² = power * time³
++    MIN_E2DP     // minimize E²DP = energy² * time = (power * time)² * time
++  };
++
++  heft_oracle_global_scheduler()
++      : gpu_loads(num_devices, 0.0)
++      , msi(num_devices)
++      , optimal_freq_per_device(num_devices, {-1, -1})
++  {
++    // Load task execution time statistics
++    const char* filename = getenv("CUDASTF_TASK_STATISTICS");
++    if (filename)
++    {
++      statistics.read_statistics_file(filename);
++    }
++    else
++    {
++      statistics.enable_calibration();
++    }
++
++    // Load energy statistics
++    const char* energy_filename = getenv("CUDASTF_ENERGY_STATISTICS");
++    EXPECT(energy_filename, "CUDASTF_SCHEDULE set to 'heft_oracle_global' but CUDASTF_ENERGY_STATISTICS is unset.");
++    energy_statistics.read_statistics_file(energy_filename);
++
++    // Get optimization metric from environment variable
++    // Options: energy, edp, ed2p, e2dp (default: energy)
++    const char* metric_str = getenv("CUDASTF_ORACLE_METRIC");
++    if (metric_str) {
++      ::std::string metric(metric_str);
++      if (metric == "energy") {
++        oracle_metric = OracleMetric::MIN_ENERGY;
++      } else if (metric == "edp") {
++        oracle_metric = OracleMetric::MIN_EDP;
++      } else if (metric == "ed2p") {
++        oracle_metric = OracleMetric::MIN_ED2P;
++      } else if (metric == "e2dp") {
++        oracle_metric = OracleMetric::MIN_E2DP;
++      } else {
++        fprintf(stderr, "WARNING: Unknown CUDASTF_ORACLE_METRIC '%s', using 'energy'\n", metric_str);
++        oracle_metric = OracleMetric::MIN_ENERGY;
++      }
++    }
++
++    const char* metric_names[] = {"MIN_ENERGY", "MIN_EDP", "MIN_ED2P", "MIN_E2DP"};
++    fprintf(stdout, "HEFT_ORACLE_GLOBAL: Initialized with energy statistics from %s\n", energy_filename);
++    fprintf(stdout, "HEFT_ORACLE_GLOBAL: Optimization metric: %s\n", metric_names[static_cast<int>(oracle_metric)]);
++    fprintf(stdout, "HEFT_ORACLE_GLOBAL: Computing oracle frequencies from CSV...\n");
++
++    // Compute optimal frequencies by analyzing CSV directly
++    compute_optimal_frequencies_from_csv();
++
++    fprintf(stdout, "HEFT_ORACLE_GLOBAL: Oracle frequency computation complete\n");
++    for (int d = 0; d < num_devices; d++) {
++      if (optimal_freq_per_device[d].first > 0) {
++        fprintf(stdout, "  Device %d: GPU=%d MHz, MEM=%d MHz\n",
++                d, optimal_freq_per_device[d].first, optimal_freq_per_device[d].second);
++      }
++    }
++  }
++
++  ::std::pair<exec_place, bool> schedule_task(const task& t) override
++  {
++    // On first task, activate tuners and set per-device oracle frequencies
++    if (!frequency_set)
++    {
++      fprintf(stdout, "HEFT_ORACLE_GLOBAL: First task - activating tuners and setting oracle frequencies\n");
++      for (int i = 0; i < num_devices; ++i)
++      {
++        auto* tuner = GpuFrequencyTuner::get_global_tuner(i);
++        if (tuner) {
++          tuner->activate();
++          if (optimal_freq_per_device[i].first > 0 && optimal_freq_per_device[i].second > 0) {
++            tuner->setFrequenciesAsync(optimal_freq_per_device[i].first, optimal_freq_per_device[i].second);
++            fprintf(stdout, "  Device %d: SET to GPU=%d MHz, MEM=%d MHz\n",
++                    i, optimal_freq_per_device[i].first, optimal_freq_per_device[i].second);
++          }
++        }
++      }
++      frequency_set = true;
++    }
++
++    // Use HEFT's standard placement logic
++    auto [task_cost, num_calls] = statistics.get_task_stats(t);
++
++    if (num_calls == 0)
++    {
++      task_cost = default_cost;
++    }
++
++    double best_end = ::std::numeric_limits<double>::max();
++    int best_device = -1;
++
++    // Find best device using HEFT logic
++    for (int i = 0; i < num_devices; i++)
++    {
++      double total_cost = cost_on_device<task>(t, i, task_cost, gpu_loads[i]);
++      if (total_cost < best_end)
++      {
++        best_device = i;
++        best_end    = total_cost;
++      }
++    }
++
++    // Calculate actual start time
++    double data_available = 0.0;
++    const auto& deps = t.get_task_deps();
++    for (const auto& dep : deps)
++    {
++      access_mode mode = dep.get_access_mode();
++      if (mode == access_mode::read || mode == access_mode::rw)
++      {
++        double dep_available = msi.when_available(best_device, dep);
++        data_available = ::std::max(data_available, dep_available);
++      }
++    }
++    double task_start = ::std::max(gpu_loads[best_device], data_available);
++
++    // Track actual energy at the oracle frequency for this device
++    const auto& profiles = energy_statistics.get_task_profiles(t, best_device);
++    int dev_gpu_freq = optimal_freq_per_device[best_device].first;
++    int dev_mem_freq = optimal_freq_per_device[best_device].second;
++
++    for (const auto& profile : profiles) {
++      if (profile.gpu_frequency_mhz == dev_gpu_freq && profile.mem_frequency_mhz == dev_mem_freq) {
++        double task_energy = profile.average_power_watts * profile.execution_time_ms;
++        actual_total_energy += task_energy;
++        break;
++      }
++    }
++
++    fprintf(stdout, "TASK '%s' ID=%d -> Dev %d, Oracle Freq GPU=%d MHz, MEM=%d MHz\n",
++            t.get_symbol().c_str(), t.get_mapping_id(), best_device, dev_gpu_freq, dev_mem_freq);
++
++    // Update state using baseline execution time
++    gpu_loads[best_device] = best_end;
++    schedule[t.get_mapping_id()] = best_device;
++
++    // Update MSI protocol
++    for (const auto& dep : deps)
++    {
++      double dep_available_time = 0.0;
++      if (dep.get_access_mode() != access_mode::none)
++      {
++        dep_available_time = msi.when_available(best_device, dep);
++      }
++      msi.update_msi_for_dep(best_device, dep, best_end, dep_available_time);
++    }
++
++    bool needs_calibration = num_calls < num_samples;
++    return {exec_place::device(best_device), needs_calibration};
++  }
++
++  ~heft_oracle_global_scheduler()
++  {
++    // Deactivate frequency tuners
++    if (frequency_set)
++    {
++      fprintf(stdout, "HEFT_ORACLE_GLOBAL: Deactivating frequency tuners\n");
++      for (int i = 0; i < num_devices; ++i)
++      {
++        auto* tuner = GpuFrequencyTuner::get_global_tuner(i);
++        if (tuner) {
++          tuner->deactivate();
++        }
++      }
++    }
++
++    double makespan = *::std::max_element(gpu_loads.begin(), gpu_loads.end());
++
++    const char* metric_names[] = {"MIN_ENERGY", "MIN_EDP", "MIN_ED2P", "MIN_E2DP"};
++    fprintf(stderr, "\n=== HEFT ORACLE GLOBAL (PER-DEVICE) STATISTICS ===\n");
++    fprintf(stderr, "Optimization metric: %s\n", metric_names[static_cast<int>(oracle_metric)]);
++    fprintf(stderr, "Oracle frequencies per device (averaged from CSV):\n");
++    for (int d = 0; d < num_devices; d++) {
++      if (optimal_freq_per_device[d].first > 0) {
++        fprintf(stderr, "  Device %d: GPU=%d MHz, MEM=%d MHz\n",
++                d, optimal_freq_per_device[d].first, optimal_freq_per_device[d].second);
++      }
++    }
++    fprintf(stderr, "Total energy: %.3f mJ\n", actual_total_energy);
++    fprintf(stderr, "Makespan: %.3f ms\n", makespan);
++    fprintf(stderr, "===================================================\n\n");
++
++    const char* schedule_file = getenv("CUDASTF_HEFT_ORACLE_GLOBAL_SCHEDULE");
++    if (schedule_file)
++    {
++      write_schedule_file(schedule_file);
++    }
++  }
++
++private:
++  struct TaskInfo
++  {
++    ::std::string task_symbol;
++    int device_id;
++    double start_time;
++  };
++
++  class msi_protocol
++  {
++  public:
++    msi_protocol(int num_devices)
++        : num_devices(num_devices)
++    {}
++
++    double when_available(int device_id, const task_dep_untyped& dep)
++    {
++      auto& info = get_symbol_info(dep.get_symbol());
++      const ::std::pair<msi_state, double>& device_info = info[device_id];
++
++      msi_state device_state = device_info.first;
++      switch (device_state)
++      {
++        case msi_state::modified:
++        case msi_state::shared:
++          return device_info.second;
++        default:
++          break;
++      }
++
++      double earliest = get_earliest(dep);
++      return earliest;
++    }
++
++    void update_msi_for_dep(int device_id, const task_dep_untyped& dep, double task_end, double dep_available_time)
++    {
++      const ::std::string& symbol = dep.get_symbol();
++      const access_mode mode      = dep.get_access_mode();
++
++      auto& info                                  = get_symbol_info(symbol);
++      ::std::pair<msi_state, double>& device_info = info[device_id];
++
++      // Update local state first
++      switch (device_info.first)
++      {
++        case msi_state::modified:
++          device_info.second = task_end;
++          break;
++        case msi_state::shared:
++          if (mode != access_mode::read)
++          {
++            device_info.first  = msi_state::modified;
++            device_info.second = task_end;
++          }
++          break;
++        case msi_state::invalid:
++          if (mode == access_mode::read)
++          {
++            device_info.first  = msi_state::shared;
++            device_info.second = dep_available_time;
++          }
++          else
++          {
++            device_info.first  = msi_state::modified;
++            device_info.second = task_end;
++          }
++          break;
++      }
++
++      for (int i = 0; i < num_devices; i++)
++      {
++        if (i == device_id)
++        {
++          continue;
++        }
++
++        ::std::pair<msi_state, double>& i_info = info[i];
++
++        msi_state state = i_info.first;
++        switch (state)
++        {
++          case msi_state::modified:
++            if (mode == access_mode::read)
++            {
++              i_info.first = msi_state::shared;
++            }
++            else
++            {
++              i_info.first  = msi_state::invalid;
++              i_info.second = -1.0;
++            }
++            break;
++          case msi_state::shared:
++            if (mode != access_mode::read)
++            {
++              i_info.first  = msi_state::invalid;
++              i_info.second = -1.0;
++            }
++            break;
++          default:
++            break;
++        }
++      }
++    }
++
++  private:
++    enum class msi_state : unsigned int
++    {
++      modified = 0,
++      shared   = 1,
++      invalid  = 2
++    };
++
++    int num_devices;
++    const double bandwidth = 208 * 1e5; // Hardcoded Bytes/ms
++    using cache_state = ::std::vector<::std::pair<msi_state, double>>;
++    ::std::unordered_map<::std::string, cache_state> cache;
++
++    cache_state& get_symbol_info(const ::std::string& symbol)
++    {
++      auto it = cache.find(symbol);
++      if (it == cache.end())
++      {
++        cache_state state(num_devices, ::std::make_pair(msi_state::invalid, -1.0));
++        cache.emplace(symbol, mv(state));
++        it = cache.find(symbol);
++      }
++      return it->second;
++    }
++
++    double get_earliest(const task_dep_untyped& dep) const
++    {
++      const ::std::string& symbol = dep.get_symbol();
++      const auto& info            = cache.at(symbol);
++      double earliest             = ::std::numeric_limits<double>::max();
++      bool found_one = false;
++      double comm_cost = dep.get_data_footprint() / bandwidth;
++
++      for (int i = 0; i < num_devices; i++)
++      {
++        const ::std::pair<msi_state, double>& device_info = info[i];
++        if (device_info.first != msi_state::invalid)
++        {
++          found_one = true;
++          earliest  = ::std::min(earliest, device_info.second + comm_cost);
++        }
++      }
++
++      if (!found_one)
++      {
++        earliest = comm_cost;
++      }
++      return earliest;
++    }
++  };
++
++  template <typename task_type>
++  double cost_on_device(const task_type& t, int device_id, double task_cost, double when_can_start)
++  {
++    double data_available = 0.0;
++    const auto& deps = t.get_task_deps();
++
++    for (const auto& dep : deps)
++    {
++      access_mode mode = dep.get_access_mode();
++      if (mode == access_mode::read || mode == access_mode::rw)
++      {
++        double dep_available = msi.when_available(device_id, dep);
++        data_available = ::std::max(data_available, dep_available);
++      }
++    }
++
++    double possible_start = ::std::max(when_can_start, data_available);
++    double end            = possible_start + task_cost;
++    return end;
++  }
++
++  // Helper function to round frequency to nearest supported value on the grid
++  int round_to_supported_frequency(int desired_freq, int min_freq, int max_freq, int step) const
++  {
++    if (desired_freq <= min_freq) return min_freq;
++    if (desired_freq >= max_freq) return max_freq;
++
++    // Round to nearest step on the grid
++    int steps_from_min = (desired_freq - min_freq + step / 2) / step;
++    int rounded = min_freq + steps_from_min * step;
++
++    // Clamp to valid range
++    if (rounded < min_freq) return min_freq;
++    if (rounded > max_freq) return max_freq;
++
++    return rounded;
++  }
++
++  void compute_optimal_frequencies_from_csv()
++  {
++    // Strategy: For each task/device in CSV, find frequency that minimizes energy
++    // Then average the optimal frequencies per device
++
++    // Track optimal frequencies found for each device
++    ::std::vector<::std::vector<::std::pair<int, int>>> device_optimal_freqs(num_devices);
++
++    // Read the CSV file directly to get all combinations
++    const char* energy_filename = getenv("CUDASTF_ENERGY_STATISTICS");
++    if (!energy_filename) {
++      fprintf(stderr, "ERROR: CUDASTF_ENERGY_STATISTICS not set\n");
++      return;
++    }
++
++    ::std::ifstream file(energy_filename);
++    if (!file.is_open()) {
++      fprintf(stderr, "ERROR: Cannot open energy statistics file: %s\n", energy_filename);
++      return;
++    }
++
++    // Skip header
++    ::std::string line;
++    if (!::std::getline(file, line)) {
++      fprintf(stderr, "ERROR: Empty CSV file\n");
++      return;
++    }
++
++    // Simple struct for holding profile data
++    struct CSVProfile {
++      int gpu_freq;
++      int mem_freq;
++      double time;
++      double power;
++    };
++
++    // Read all entries and group by task/device
++    ::std::map<::std::pair<::std::string, int>, ::std::vector<CSVProfile>> task_device_profiles;
++
++    int line_count = 0;
++    while (::std::getline(file, line)) {
++      if (line.empty() || line[0] == '#') continue;
++      line_count++;
++
++      try {
++        ::std::stringstream ss(line);
++        ::std::string cell, symbol;
++        int dev_id, gpu_freq, mem_freq;
++        double time, power;
++
++        if (!::std::getline(ss, cell, ',')) continue;
++        symbol = cell;
++
++        if (!::std::getline(ss, cell, ',')) continue;
++        dev_id = ::std::stoi(cell);
++
++        if (!::std::getline(ss, cell, ',')) continue;
++        gpu_freq = ::std::stoi(cell);
++
++        if (!::std::getline(ss, cell, ',')) continue;
++        mem_freq = ::std::stoi(cell);
++
++        if (!::std::getline(ss, cell, ',')) continue;
++        time = ::std::stod(cell);
++
++        if (!::std::getline(ss, cell, ',')) continue;
++        power = ::std::stod(cell);
++
++        CSVProfile profile{gpu_freq, mem_freq, time, power};
++        task_device_profiles[{symbol, dev_id}].push_back(profile);
++      } catch (const ::std::exception& e) {
++        fprintf(stderr, "WARNING: Failed to parse CSV line %d\n", line_count);
++        continue;
++      }
++    }
++
++    fprintf(stdout, "HEFT_ORACLE_GLOBAL: Parsed %d lines, found %zu unique task/device combinations\n",
++            line_count, task_device_profiles.size());
++
++    // For each task/device, find the frequency that minimizes the selected metric
++    for (const auto& [task_dev_pair, profiles] : task_device_profiles) {
++      int device_id = task_dev_pair.second;
++      if (device_id < 0 || device_id >= num_devices) continue;
++
++      double min_metric = ::std::numeric_limits<double>::max();
++      int best_gpu_freq = -1;
++      int best_mem_freq = -1;
++
++      for (const auto& profile : profiles) {
++        double energy = profile.power * profile.time;  // mJ
++        double time_ms = profile.time;
++        double metric_value;
++
++        // Compute the metric based on selected optimization objective
++        switch (oracle_metric) {
++          case OracleMetric::MIN_ENERGY:
++            // Energy = power × time
++            metric_value = energy;
++            break;
++          case OracleMetric::MIN_EDP:
++            // EDP = energy × time = power × time²
++            metric_value = energy * time_ms;
++            break;
++          case OracleMetric::MIN_ED2P:
++            // ED²P = energy × time² = power × time³
++            metric_value = energy * time_ms * time_ms;
++            break;
++          case OracleMetric::MIN_E2DP:
++            // E²DP = energy² × time = (power × time)² × time
++            metric_value = energy * energy * time_ms;
++            break;
++          default:
++            metric_value = energy;
++        }
++
++        if (metric_value < min_metric) {
++          min_metric = metric_value;
++          best_gpu_freq = profile.gpu_freq;
++          best_mem_freq = profile.mem_freq;
++        }
++      }
++
++      if (best_gpu_freq > 0 && best_mem_freq > 0) {
++        device_optimal_freqs[device_id].push_back({best_gpu_freq, best_mem_freq});
++      }
++    }
++
++    // Average the optimal frequencies per device
++    for (int d = 0; d < num_devices; d++) {
++      if (device_optimal_freqs[d].empty()) continue;
++
++      double avg_gpu_freq = 0.0;
++      double avg_mem_freq = 0.0;
++
++      for (const auto& freq_pair : device_optimal_freqs[d]) {
++        avg_gpu_freq += freq_pair.first;
++        avg_mem_freq += freq_pair.second;
++      }
++
++      avg_gpu_freq /= device_optimal_freqs[d].size();
++      avg_mem_freq /= device_optimal_freqs[d].size();
++
++      // Round to nearest supported frequency on hardware grid
++      // L40S: GPU 210-2520 MHz (step 15), Memory typically 9001 MHz or similar
++      int rounded_gpu_freq = round_to_supported_frequency(
++          static_cast<int>(avg_gpu_freq), 210, 2520, 15);
++      int rounded_mem_freq = static_cast<int>(avg_mem_freq + 0.5);  // Memory freq from CSV
++
++      optimal_freq_per_device[d] = {rounded_gpu_freq, rounded_mem_freq};
++
++      fprintf(stdout, "HEFT_ORACLE_GLOBAL: Device %d - Averaged %zu optimal frequencies: "
++              "GPU=%.1f->%d MHz, MEM=%.1f->%d MHz\n",
++              d, device_optimal_freqs[d].size(),
++              avg_gpu_freq, rounded_gpu_freq,
++              avg_mem_freq, rounded_mem_freq);
++    }
++  }
++
++  void write_schedule_file(const char* schedule_file) const
++  {
++    ::std::ofstream file(schedule_file);
++    if (!file)
++    {
++      ::std::cerr << "Failed to write to schedule file '" << schedule_file << "'.\n";
++      return;
++    }
++
++    // Write header with optimization metric and per-device optimal frequencies
++    const char* metric_names[] = {"MIN_ENERGY", "MIN_EDP", "MIN_ED2P", "MIN_E2DP"};
++    file << "# Optimization Metric: " << metric_names[static_cast<int>(oracle_metric)] << "\n";
++    file << "# Optimal Frequencies Per Device (averaged from CSV):\n";
++    for (int d = 0; d < num_devices; d++) {
++      if (optimal_freq_per_device[d].first > 0) {
++        file << "# Device " << d << ": GPU=" << optimal_freq_per_device[d].first
++             << " MHz, MEM=" << optimal_freq_per_device[d].second << " MHz\n";
++      }
++    }
++    file << "# Total Energy: " << actual_total_energy << " mJ\n";
++    file << "mapping_id,device_id,gpu_freq_mhz,mem_freq_mhz\n";
++
++    for (const auto& [mapping_id, device_id] : schedule)
++    {
++      int gpu_freq = (device_id < num_devices) ? optimal_freq_per_device[device_id].first : -1;
++      int mem_freq = (device_id < num_devices) ? optimal_freq_per_device[device_id].second : -1;
++      file << mapping_id << "," << device_id << "," << gpu_freq << "," << mem_freq << '\n';
++    }
++  }
++
++  using ProfiledPoint = task_energy_statistics::ProfiledPoint;
++
++  ::std::vector<double> gpu_loads;
++  task_statistics& statistics = task_statistics::instance();
++  task_energy_statistics& energy_statistics = task_energy_statistics::instance();
++  msi_protocol msi;
++  schedule_t schedule;
++  ::std::vector<::std::pair<int, int>> optimal_freq_per_device; // Per-device oracle frequencies
++  OracleMetric oracle_metric = OracleMetric::MIN_ENERGY; // Default: minimize energy
++  double actual_total_energy = 0.0;
++  bool frequency_set = false;
++  const int num_samples     = 5;
++  const double default_cost = 0.5;
++};
++
++/* ============================================================================
++ * ALTERNATIVE COST FUNCTIONS (for reference - currently not used)
++ * ============================================================================
++ * 
++ * Approach 1: Accumulated energy-based EmDnP
++ * - Biases toward speed when accumulated energy is large
++ * - Code: double cost = pow(total_energy + total_accumulated_energy, α) × pow(finish_time, β)
++ * 
++ * Approach 2: Task energy-based EmDnP  
++ * - Penalizes all long finish times equally, ignores critical path
++ * - Code: double cost = total_energy × finish_time
++ * 
++ * Approach 3: Critical-path-aware EmDnP
++ * - Minimizes energy for off-critical tasks, EmDnP for on-critical tasks
++ * - Code: if (incremental_time == 0) cost = total_energy;
++ *         else cost = pow(total_energy, α) × pow(incremental_time, β);
++ * 
++ * Current Approach (Approach 4): System-wide energy with idle tracking
++ * - Considers total system energy (exec + idle) and system finish time
++ * - Code: double cost = pow(total_system_energy, α) × pow(system_finish_time, β);
++ * ============================================================================
++ */
++
++inline ::std::unique_ptr<scheduler> scheduler::make(const char* schedule_type)
++{
++  if (!schedule_type) {
++    fprintf(stdout, "STF_SCHEDULER_DEBUG: No scheduler type specified\n");
++    fflush(stdout);
++    return nullptr;
++  }
++
++  const auto schedule_type_s = ::std::string(schedule_type);
++  fprintf(stdout, "STF_SCHEDULER_DEBUG: Creating scheduler type '%s'\n", schedule_type);
++  fflush(stdout);
++
++  if (schedule_type_s == "post_mortem") {
++    const char* schedule_file = getenv("CUDASTF_SCHEDULE_FILE");
++    EXPECT(schedule_file, "CUDASTF_SCHEDULE set to 'post_mortem' but CUDASTF_SCHEDULE_FILE is unset.");
++    EXPECT(::std::filesystem::exists(schedule_file), "CUDASTF_SCHEDULE_FILE '", schedule_file, "' does not exist");
++    return ::std::make_unique<post_mortem_scheduler>(schedule_file);
++  }
++
++  if (schedule_type_s == "random") {
++    return ::std::make_unique<random_scheduler>();
++  }
++
++  if (schedule_type_s == "round_robin") {
++    return ::std::make_unique<round_robin_scheduler>();
++  }
++
++  if (schedule_type_s == "heft") {
++    return ::std::make_unique<heft_scheduler>();
++  }
++
++  if (schedule_type_s == "energy_aware") {
++    return ::std::make_unique<energy_aware_scheduler>();
++  }
++
++  if (schedule_type_s == "heft_oracle_pertask") {
++    return ::std::make_unique<heft_oracle_pertask_scheduler>();
++  }
++
++  if (schedule_type_s == "heft_oracle_global") {
++    return ::std::make_unique<heft_oracle_global_scheduler>();
+   }
+ 
+   ::std::cerr << "Invalid CUDASTF_SCHEDULE value '" << schedule_type << "'\n";

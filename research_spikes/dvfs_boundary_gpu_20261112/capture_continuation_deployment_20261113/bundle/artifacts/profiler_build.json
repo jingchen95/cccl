@@ -1,0 +1,32 @@
+{
+  "status": "COMPILED_ONLY_NOT_GPU_VALIDATED",
+  "remote_directory": "/home/jchen/g5k/operator_profiler_20261113_codex_bceb21b89c58",
+  "source_hashes": {
+    "operator_profiler.cu": "67c0f5be405eff0b74bd3cbd01f61e76fc7542d7cffd7bcb2dedbcbdc9c4a3ae",
+    "build_sm80.sh": "c3349d0f3b85410ebe251fae96ab0ff0deeefa9f818b568b17630284396256a9"
+  },
+  "source_sha256": "67c0f5be405eff0b74bd3cbd01f61e76fc7542d7cffd7bcb2dedbcbdc9c4a3ae",
+  "build_script_sha256": "c3349d0f3b85410ebe251fae96ab0ff0deeefa9f818b568b17630284396256a9",
+  "scope": "private frontend compile and dependency snapshot only; no GPU/application/job",
+  "init.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upload.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile.log": {
+    "exit_code": 0,
+    "sha256": "e07ffbcd00046ff7e22c7aec1a115254873604cf8e385305e4a89067450e600d"
+  },
+  "fetch.log": {
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sources_unchanged_after_compile": true,
+  "binary_sha256": "a2341136c25f0bce3ab2a3dd01847bd031e779213279297aa0f6f46cfbe1da60",
+  "dependencies": 382,
+  "dependency_list_sha256": "ac5495bc97f3fb41a3b50c481ffb42dec4e73eb505caafc1867d5114e5053485",
+  "dependency_snapshot_sha256": "6517cd23c923b4cceb945fb027c84039fcb09ec1c55634b1a25ec45c58b6787c"
+}

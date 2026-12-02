@@ -1,0 +1,30 @@
+{
+ "status": "ADMITTED from the node's memory.total",
+ "estimator": {
+  "margin_gib": 2.0,
+  "workspace_mib": 128.0,
+  "region_buffers": true
+ },
+ "tile_bytes": 134217728,
+ "capacity_bytes": {
+  "0": 102641958912,
+  "1": 102641958912
+ },
+ "capacity_source": "/home/jchen/g5k/blackwell_chain_20261202_driver/results/chain_7113580/step0_node/gpu_memory.csv",
+ "capacity_sha256": "20a2e3e5b01e69bc1cc0b77b0dcb6cae3cf1a1dde3bf27be0cafc46c30e4e5f6",
+ "usable_bytes_per_gpu": 100494475264.0,
+ "families": {
+  "plans_blackwell_ctl": {
+   "ctl_heft_k2_dp_s5_uniform_s15": {
+    "k": 2,
+    "per_gpu_bytes": {
+     "0": 28185722880,
+     "1": 26843545600
+    },
+    "worst_bytes": 28185722880,
+    "conservative_worst_bytes": 29259464704,
+    "fits": true
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "pid": 20114,
+  "job_id": 7101105,
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/reservation_fix_20261120/watch_boundary.py",
+    "--job-id",
+    "7101105",
+    "--remote-root",
+    "/home/jchen/g5k/blackwell_chain_20261130_f08dcda02543/results",
+    "--site",
+    "nancy",
+    "--result-prefix",
+    "chain_",
+    "--output",
+    "/Users/chjing/Documents/cccl/research_spikes/blackwell_build_review_20261113/production_20261130/watch_7101105"
+  ],
+  "scope": "status and fetch only"
+}

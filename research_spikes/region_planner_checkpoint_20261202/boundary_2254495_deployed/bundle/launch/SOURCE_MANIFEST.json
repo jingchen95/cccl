@@ -1,0 +1,16 @@
+{
+  "status": "TEMPLATE_NOT_EXECUTED",
+  "files": {
+    "HANDOFF.txt": "40a347783c4a93a7fd788e95d855ebec354d9977f206d4bc5f33e57424728bfa",
+    "run_oar_entry.sh": "d4d31badfa7acdd05d8ce33555acb2759e322174be4e67e8b7950babdb9657bb",
+    "run_allocation.py": "66ff55c6f2fc2543f51bd24e6347971226162bfb83db9626e83722b315b2aa71",
+    "startup_diagnostic.py": "d50d43c1dfd1a210e1478756ace76ac9f015f7a1d33dc0fbb161ec07255483eb"
+  },
+  "validation": [
+    "Python AST syntax PASS",
+    "bash -n PASS",
+    "one bracket arithmetic CPU check PASS"
+  ],
+  "gpu_execution": false,
+  "job_submission": false
+}

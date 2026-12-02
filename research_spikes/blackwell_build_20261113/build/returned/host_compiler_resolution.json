@@ -1,0 +1,25 @@
+{
+ "compilers": [
+  {
+   "invoked": "g++",
+   "realpath": "/gnu/store/hifwy45gzdq6x38p9vl86akd502bxgli-gcc-13.3.0/bin/g++",
+   "resolved_with_dryrun_path": "/gnu/store/hifwy45gzdq6x38p9vl86akd502bxgli-gcc-13.3.0/bin/g++",
+   "sha256": "9cf8cb4d84321a9894675b558459e3b51cdfa450f4d507d111502bf41479099f",
+   "version": [
+    "g++ (GCC) 13.3.0"
+   ]
+  },
+  {
+   "invoked": "gcc",
+   "realpath": "/gnu/store/hifwy45gzdq6x38p9vl86akd502bxgli-gcc-13.3.0/bin/gcc",
+   "resolved_with_dryrun_path": "/gnu/store/hifwy45gzdq6x38p9vl86akd502bxgli-gcc-13.3.0/bin/gcc",
+   "sha256": "d0071ead891ff816efb3e5a0775138c20f99c8cfc23418906a367146e0568608",
+   "version": [
+    "gcc (GCC) 13.3.0"
+   ]
+  }
+ ],
+ "dryrun_path": "/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/bin/../bin:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/bin:/gnu/store/hifwy45gzdq6x38p9vl86akd502bxgli-gcc-13.3.0/bin:/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/grid5000/code/bin:/opt/puppetlabs/bin",
+ "dryrun_sha256": "ff0769e7accf9aa222aba52567fc4e74de7a727f2023ce14734d1d175e9cb7fa",
+ "superseded": "build_evidence.json host_compilers resolved gcc/g++ with the outer shell PATH (Debian 14.2); nvcc runs them with the dry-run PATH above"
+}

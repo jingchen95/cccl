@@ -1,0 +1,5 @@
+platform L40S: trsm factor 1.0, staging 0.0 GB/s, copies 14.3 GB/s
+L40S cholesky dft_16x16_tile2048: 6 candidates, 3 distinct plans -> /Users/chjing/Documents/cccl/research_spikes/experiment_completion_20261120/e3_deft/ours_2048_pool/plans_l40s_heft1 (default k4: 3752.0 ms, 1611.01 J; deadline reference 3142.8 ms)
+  default_k4                   k=4 slack=   - regions=800 T=  3752.0 E=1611.01 J sw=0
+  heft1_k4_fmax                k=4 slack=   - regions=816 T=  3142.8 E=1416.06 J sw=0
+  heft1_k4_uniform_s5          k=4 slack= 5.0 regions=816 T=  3285.5 E=1367.19 J sw=0

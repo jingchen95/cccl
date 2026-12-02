@@ -1,0 +1,161 @@
+{
+  "status": "CONTINUATION_2248621_SUBMITTED_FIRST_TINY_PRESERVED",
+  "utc": "2026-11-13T10:38:28.041078+00:00",
+  "author_directive": "Proceed with phase-boundary experiment; 3-7% worth investigating; no benefit-magnitude stop rule",
+  "cpu_tests": {
+    "analysis": 13,
+    "executor_reference": 11,
+    "model": 23,
+    "total": 47,
+    "all_pass": true
+  },
+  "source_sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3",
+  "binary_sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414",
+  "actual_compile_dependencies": 1088,
+  "compile_receipt": "research_spikes/dvfs_boundary_gpu_20261112/frontend_build_f17d07cdee27/receipt.json",
+  "cpu_receipt": "research_spikes/dvfs_boundary_gpu_20261112/CPU_VALIDATION_20261112.json",
+  "nominal_preparation": "model/preparation_v2_20261112",
+  "nominal_plans": 43,
+  "nominal_roles": 76,
+  "old_results_preserved": true,
+  "true_calibrated_freeze": false,
+  "gpu_validation": false,
+  "gpu_job_submitted": true,
+  "current_gaps": [
+    "2248621 actual remaining9 GPU capture processes; threeKtiny, full63+unlockedcosts/reference/requesttraces",
+    "actual-data model_v2 request, scoring/selection/budget and genuine immutable freeze",
+    "fresh timing allocation with TTL budget fit and complete five paired blocks",
+    "strict actual-data analysis; no positive effect promised"
+  ],
+  "independent_reviews": {
+    "protocol": "addressed matched-controls,margin and fixed-vs-pool inference",
+    "statistics": "PASS",
+    "nominal_identity": "fixed activeenergy_scale omission in preservedv2",
+    "driver": "fixed recoverable enqueue-lifetime issue; fatalGPU/finalize errors remainrunner cleanup gate"
+  },
+  "previous_status_preserved": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/integration_history/177978d0bc10ba559728cf8fbea342a2177a0fd61669aa109aabd616f3503d92.json",
+  "runtime_binding": "research_spikes/dvfs_boundary_gpu_20261112/frontend_build_f17d07cdee27/runtime_bundle/runtime_binding.json",
+  "new_driver_change": "explicit per-task device before CUDASTF host/device submissions; math/layout/generators unchanged",
+  "root_targeted_cpu_checks": {
+    "executor_reference": 11,
+    "allocated_node": 13,
+    "process": 30,
+    "evidence": 33,
+    "cost_selection_draft": 28,
+    "total": 115,
+    "all_pass": true,
+    "receipt": "research_spikes/dvfs_boundary_gpu_20261112/runner/ROOT_CPU_CHECKS_20261112/component_receipt.json",
+    "total_including_integration": 126,
+    "node_latest_receipt": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/node/CPU_VALIDATION.json"
+  },
+  "node_probe": {
+    "status": "QUERIED_IN_2248600_ACTUAL_ALLOCATION_ACCEPTED",
+    "binary_sha256": "7077427d603964c46cb4be75239fb1f729a49c190d968828ab9d5dc4a92bedc4",
+    "actual_compile_dependencies": 230,
+    "local_hash_check": "PASS; does not invoke helper"
+  },
+  "claude": {
+    "status": "TIMING_DELIVERED_STOPPED",
+    "delivered": "timing/HANDOFF_TO_CODEX.md",
+    "next_task_prepared": "research_spikes/CLAUDE_BLACKWELL_BUILD_TASK_20261113.txt",
+    "next_task_start_confirmed": false,
+    "ownership_next": "Blackwell private build preparation only if author relays task; root owns actual-data/freeze/timing integration"
+  },
+  "cross_module_check": {
+    "status": "CPU_SYNTHETIC_INTEGRATION_PASS",
+    "test_methods": 11,
+    "receipt": "research_spikes/dvfs_boundary_gpu_20261112/runner/integration_tests/CPU_VALIDATION.json",
+    "receipt_sha256": "2801bd92d20dc197dee98c58cc1789168dd53c1ff5c55880c9adac220addb9d6",
+    "actual_local_python_processes": true,
+    "gpu_execution": false,
+    "real_freeze": false
+  },
+  "operator_profiler": {
+    "original_source_sha256": "f4d08d220d91ebdc18cd4df9c70009bd241e9ae36f63b7c8a78e3606898cd844",
+    "original_binary_sha256": "e5812bf76ad437cb1f6bbf50b92702898b292ad84fbf5c6dc0022833a5c293f5",
+    "original_preserved": true,
+    "original_tests": 40,
+    "current_build_receipt": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/profiler_integration_20261113/frontend_build_bceb21b89c58/RECEIPT.json",
+    "current_source_sha256": "67c0f5be405eff0b74bd3cbd01f61e76fc7542d7cffd7bcb2dedbcbdc9c4a3ae",
+    "current_binary_sha256": "a2341136c25f0bce3ab2a3dd01847bd031e779213279297aa0f6f46cfbe1da60",
+    "compile_dependencies": 382,
+    "dependency_contents_verified": true,
+    "repaired_tests": 43,
+    "host_only_schedule_cases": 10,
+    "operator_compatibility_with_current_driver": "MATCH; whole-file identities distinct",
+    "gpu_execution": true,
+    "adapter_receipt": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/profiler_integration_20261113/adapter/CPU_VALIDATION.json",
+    "collection_receipt": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/profiler_integration_20261113/collection/CPU_VALIDATION.json",
+    "model_loadable": false,
+    "adapter_cpu_tests": 32,
+    "adapter_receipt_sha256": "c3a4c04d5810cf92238accb639e39ac07ffcf6a8be601d71cc5d178541753e63",
+    "collection_cpu_tests": 20,
+    "collection_receipt_sha256": "3c145c972279169709d3c3ed5aafa28da74b2852ccbf2bbbcaa9899dfc479985",
+    "collection_to_adapter_cpu_integration": {
+      "cases": 3,
+      "all_pass": true,
+      "actual_local_python_processes": true,
+      "gpu_execution": false
+    },
+    "gpu_scope": "two tiny verification shapes only; fullgrid not run"
+  },
+  "first_capture": {
+    "job_id": 2248600,
+    "status": "CAPTURE_FAILED_OLD_TIMESTAMP_VALIDATOR_AFTER_FOUR_APPS",
+    "queue_type": "day",
+    "host": "chuc host=1 fourA100",
+    "walltime_seconds": 7200,
+    "core_hour_ceiling": 64,
+    "application_processes": 13,
+    "outcome_if_success": "CAPTURED_NOT_FROZEN",
+    "submission": "capture_deployment_20261113/SUBMISSION.json",
+    "auxiliary_reader_not_a_capture_prerequisite": true,
+    "watcher_pid": 35202,
+    "gpu_application_processes_completed": 4,
+    "remaining_application_processes": 9,
+    "raw_preserved": true,
+    "amended_cpu_revalidation": "capture_analysis_2248600/FRONTEND_REVALIDATION_RECEIPT.json"
+  },
+  "auxiliary_reader": {
+    "status": "ACCEPTED_CPU_INTEGRATED_NO_GPU_DATA",
+    "original_tests": 30,
+    "additional_targeted_integration_tests": 4,
+    "acceptance": "auxiliary_integration_20261113/ACCEPTANCE.json",
+    "original_unchanged": true,
+    "new_gpu_runs_required_for_reader": false
+  },
+  "model_v2": {
+    "status": "CPU_IMPLEMENTED_EIGHT_CHECKS_PASS_DRAFT_ONLY_NO_GPU_DATA",
+    "ownership": "Codex internal agent",
+    "scope": "MODEL_V2_SCOPE_20261113.md",
+    "actual_gpu_inputs_accepted": false,
+    "tests": 8,
+    "all_pass": true,
+    "receipt": "model_v2/CPU_VALIDATION.json",
+    "handoff": "model_v2/HANDOFF_TO_CODEX.md"
+  },
+  "tiny_gpu_validation": {
+    "scope": "K8 static/dynamic; full-output independent reference and byte-identical policies",
+    "status": "FRONTEND_CPU_REVALIDATED_TINY_ONLY",
+    "formal_result": false
+  },
+  "continuation_capture": {
+    "job_id": 2248621,
+    "status": "SUBMITTED",
+    "new_application_processes": 9,
+    "reused_application_processes": 4,
+    "driver_profiler_unchanged": true,
+    "walltime_seconds": 7200,
+    "core_hour_ceiling": 64,
+    "submission": "capture_continuation_deployment_20261113/SUBMISSION.json",
+    "watcher_pid": 62017,
+    "true_calibrated_freeze": false
+  },
+  "timing_integration": {
+    "status": "TIMING_DELIVERY_CPU_INTEGRATED_ACTUAL_DATA_PENDING",
+    "delivered_tests": 6,
+    "additional_glue_tests": 4,
+    "receipt": "TIMING_ACCEPTANCE_20261113.json",
+    "real_freeze_created": false
+  }
+}

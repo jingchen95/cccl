@@ -1,0 +1,201 @@
+--- planned_gcn_stf.base.cu	2026-11-20 20:54:37
++++ planned_gcn_stf.cu	2026-11-20 20:54:37
+@@ -114,6 +114,8 @@
+                          // run whose times must not be used as measurement results. New paired verification
+                          // and measurement runs explicitly use input_mode=batch-reset in both modes.
+   std::filesystem::path output = "planned_gcn_stf_out";
++  bool phase_log = false; // --phase-log (E4, opt-in): contiguous wall/NVML-energy phases in phases.csv; the legacy
++                          // window, its counter reads and every legacy output are unchanged
+ };
+ 
+ options parse(int argc, char** argv)
+@@ -136,6 +138,7 @@
+     else if (a == "--trace") o.trace = true;
+     else if (a == "--no-clocks") o.allow_clocks = false;
+     else if (a == "--checksum") o.checksum = true;
++    else if (a == "--phase-log") o.phase_log = true;
+     else if (a == "--switch-mode" && more)
+     {
+       const std::string m = argv[++i];
+@@ -342,6 +345,79 @@
+   std::map<int, nvmlDevice_t> handles_;
+   std::map<int, std::string> uuid_;
+   std::string name_;
++};
++
++// E4 --phase-log: each mark() samples system_clock and the NVML total-energy counter of every plan GPU once; the sample
++// closes the current phase and opens the next, so phases are contiguous and nothing is counted twice. Disabled: mark()
++// returns before sampling and the constructor samples nothing. NOTE: the counter steps every ~100 ms on some GPUs (L40S),
++// so the energy of a phase shorter than a few hundred ms is not resolved; its wall time is.
++class phase_logger
++{
++public:
++  phase_logger(bool enabled, const nvml_session& nvml, std::vector<int> gpus)
++      : enabled_(enabled), nvml_(nvml), gpus_(std::move(gpus))
++  {
++    if (enabled_)
++    {
++      last_ = sample();
++      process_start_ns_ = last_.wall_ns;
++    }
++  }
++  void mark(const std::string& phase, long long iteration)
++  {
++    if (!enabled_) return;
++    edge next = sample();
++    rows_.push_back({phase, iteration, last_, next});
++    last_ = std::move(next);
++  }
++  void write(const std::filesystem::path& file, const std::string& plan_name) const
++  {
++    if (!enabled_) return;
++    const bool fresh = !std::filesystem::exists(file) || std::filesystem::file_size(file) == 0;
++    std::ofstream out(file, std::ios::app);
++    if (fresh)
++    {
++      out << "plan,process_start_wall_ns,phase,iteration,start_wall_ns,end_wall_ns,duration_ms,total_gpu_energy_mj";
++      for (const int g : gpus_) out << ",gpu" << g << "_energy_mj";
++      out << '\n';
++    }
++    for (const auto& r : rows_)
++    {
++      long long total = 0;
++      for (const int g : gpus_) total += static_cast<long long>(r.end.energy_mj.at(g) - r.start.energy_mj.at(g));
++      out << plan_name << ',' << process_start_ns_ << ',' << r.phase << ',' << r.iteration << ',' << r.start.wall_ns << ',' << r.end.wall_ns << ','
++          << std::setprecision(17) << (r.end.wall_ns - r.start.wall_ns) / 1.0e6 << ',' << total;
++      for (const int g : gpus_) out << ',' << static_cast<long long>(r.end.energy_mj.at(g) - r.start.energy_mj.at(g));
++      out << '\n';
++    }
++    if (!out) throw std::runtime_error("failed to write " + file.string());
++  }
++
++private:
++  struct edge
++  {
++    long long wall_ns = 0;
++    std::map<int, unsigned long long> energy_mj;
++  };
++  struct row
++  {
++    std::string phase;
++    long long iteration;
++    edge start, end;
++  };
++  edge sample() const
++  {
++    edge e;
++    e.wall_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
++    for (const int g : gpus_) e.energy_mj[g] = nvml_.energy_mj(g);
++    return e;
++  }
++  bool enabled_;
++  const nvml_session& nvml_;
++  std::vector<int> gpus_;
++  long long process_start_ns_ = 0;
++  edge last_;
++  std::vector<row> rows_;
+ };
+ 
+ // Two disjoint SM partitions of one device: the first group of a split-by-count(sms) and its complement.
+@@ -584,7 +660,7 @@
+ }
+ 
+ run_result replay(const options& o, const plan_file& plan, std::map<int, gpu_state>& gpus, dag_buffers& buf, nvml_session& nvml,
+-                  bool timed)
++                  bool timed, phase_logger& phases, long long iteration)
+ {
+   const int K = plan.slots > 0 ? plan.slots : o.inflight;
+   auto slot_of = [&](int batch) { return plan.slots > 0 ? plan.slot_of[batch] : batch % K; };
+@@ -600,6 +676,7 @@
+     for (const auto& [g, mhz] : current) nvml.set_clock(g, mhz);
+     std::this_thread::sleep_for(std::chrono::milliseconds(100));
+   }
++  phases.mark("clock_set_and_settle", iteration); // from the previous mark (previous replay end or process setup)
+   int last_layer = 0;
+   for (const plan_task& t : plan.tasks) last_layer = std::max(last_layer, t.layer);
+   for (const auto& [g, st] : gpus)
+@@ -686,6 +763,7 @@
+   P_CHECK(cudaSetDevice(buf.home));
+ 
+   std::map<int, unsigned long long> e0;
++  phases.mark("checksum_reset_context_and_registration", iteration); // memsets + sync, stream_ctx, logical data, trace events
+   for (const int g : plan.gpus) e0[g] = nvml.energy_mj(g);
+   const auto t0 = std::chrono::steady_clock::now();
+   std::unique_ptr<freq_daemon> daemon_owner;
+@@ -850,6 +928,8 @@
+     result.energy_mj[g] = static_cast<double>(nvml.energy_mj(g) - e0[g]);
+     result.energy_total_mj += result.energy_mj[g];
+   }
++  // contains the legacy window [e0, energy reads]: init/shared_pull extras, compute, ctx.finalize(), device sync
++  phases.mark("window", iteration);
+   if (o.checksum)
+   {
+     // every batch's last layer ran on exactly one GPU, so its entry is non-zero in one GPU's array: add them up
+@@ -907,6 +987,7 @@
+     }
+   }
+   P_CHECK(cudaSetDevice(buf.home));
++  phases.mark("post_window_readback", iteration); // --checksum readback, --trace event readout (empty otherwise)
+   static_cast<void>(timed);
+   return result;
+ }
+@@ -921,6 +1002,10 @@
+     const plan_file plan = read_plan(o.plan);
+     validate_plan_options(o, plan);
+     nvml_session nvml;
++    // --phase-log: NVML handles are taken before the per-GPU setup so that it can be measured (add() is repeated, idempotent)
++    if (o.phase_log)
++      for (const int g : plan.gpus) nvml.add(g);
++    phase_logger phases(o.phase_log, nvml, plan.gpus);
+     std::map<int, gpu_state> gpus;
+     for (const int g : plan.gpus)
+     {
+@@ -947,6 +1032,7 @@
+       if (o.checksum) P_CHECK(cudaMalloc(&st.samples, sizeof(float) * kSamples * static_cast<std::size_t>(plan.batches)));
+       gpus.emplace(g, std::move(st));
+     }
++    phases.mark("gpu_state", -1); // contexts, green contexts, cuSPARSE/cuBLAS handles, checksum buffers
+     // DAG buffers on the home GPU (the first GPU of the plan); K initial inputs
+     dag_buffers buf;
+     buf.home = plan.gpus.front();
+@@ -1078,7 +1164,15 @@
+       st.work.assign(static_cast<std::size_t>(K_work), nullptr);
+       for (int k = 0; k < K_work; ++k) P_CHECK(cudaMalloc(&st.work[k], std::max<std::size_t>(buf.work_bytes, 1)));
+     }
++    P_CHECK(cudaSetDevice(buf.home));
++    if (o.phase_log)
++      for (const int g : plan.gpus)
++      {
++        P_CHECK(cudaSetDevice(g));
++        P_CHECK(cudaDeviceSynchronize()); // phase-log only: close the phase after the initialisation kernels
++      }
+     P_CHECK(cudaSetDevice(buf.home));
++    phases.mark("dag_buffers", -1); // memory check, slot/graph/W allocation and initialisation, SpMM workspaces
+ 
+     std::cout << "PLANNED_GCN_STF plan=" << o.plan_name << " gpus=" << plan.gpus.size() << " tasks=" << plan.tasks.size() << " batches=" << plan.batches
+               << " layers=" << plan.layers << " slots=" << K << (plan.slots > 0 ? " (plan)" : " (batch % K)") << " clocks=" << (o.allow_clocks ? "plan" : "ignored") << " switch_mode=" << (o.switch_daemon ? "daemon" : "drain")
+@@ -1091,11 +1185,13 @@
+     for (const int g : buf.slot_home) std::cout << ' ' << g;
+     std::cout << '\n';
+ 
+-    for (int w = 0; w < o.warmup; ++w) replay(o, plan, gpus, buf, nvml, false);
++    long long replay_index = 0; // phases.csv: iterations 0..warmup-1 are warm-up replays
++    for (int w = 0; w < o.warmup; ++w) replay(o, plan, gpus, buf, nvml, false, phases, replay_index++);
+     std::vector<run_result> results;
+-    for (int r = 0; r < o.repeats; ++r) results.push_back(replay(o, plan, gpus, buf, nvml, true));
++    for (int r = 0; r < o.repeats; ++r) results.push_back(replay(o, plan, gpus, buf, nvml, true, phases, replay_index++));
+     if (o.allow_clocks)
+       for (const int g : plan.gpus) nvml.set_clock(g, 0);
++    phases.mark("clock_reset", -1);
+ 
+     std::filesystem::create_directories(o.output);
+     auto open_append = [&](const std::string& name, const std::string& header) {
+@@ -1195,6 +1291,8 @@
+       if (!metadata) throw std::runtime_error("failed to write execution metadata " + temporary_path.string());
+       std::filesystem::rename(temporary_path, metadata_path);
+     }
++    phases.mark("result_export", -1);
++    phases.write(o.output / "phases.csv", o.plan_name);
+     std::cout << "PLANNED_GCN_STF_PASS plan=" << o.plan_name << " time_ms=" << results.front().time_ms << " energy_J=" << results.front().energy_total_mj / 1000
+               << " switches=" << results.front().switches.size() << '\n';
+     return 0;

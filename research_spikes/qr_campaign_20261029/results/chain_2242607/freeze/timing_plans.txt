@@ -1,0 +1,6 @@
+heft_k4_dpmean_s15
+heft_k4_fmax
+heft_k4_uniform_s15
+heft_k4_uniform_s5
+ownc1_k2_fmax
+ownc1_k4_fmax

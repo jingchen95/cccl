@@ -1,0 +1,44 @@
+{
+ "source": "/home/jchen/g5k/qr_campaign_20261029/results/chain_2242607/step1b_calibration/runs/heft1_k4_fmax",
+ "binary_sha256": "77fd312a54d72bf141b471d320500624c13f665a371041c7226991586bd020e3",
+ "plan": "heft1_k4_fmax.csv",
+ "measured_iterations": "2",
+ "kinds": {
+  "GEQRT_4096": {
+   "clock_mhz": 1410,
+   "n": 24,
+   "measured_median_ms": 44.02550315,
+   "measured_p90_ms": 44.0899506,
+   "curve_ms": 43.90768051147461,
+   "factor": 1.0026834175058417,
+   "applied": true
+  },
+  "TSMQR_4096": {
+   "clock_mhz": 1410,
+   "n": 1012,
+   "measured_median_ms": 32.3457432,
+   "measured_p90_ms": 32.4797134,
+   "curve_ms": 32.55414581298828,
+   "factor": 0.9935982773381468,
+   "applied": true
+  },
+  "TSQRT_4096": {
+   "clock_mhz": 1410,
+   "n": 132,
+   "measured_median_ms": 83.49558255,
+   "measured_p90_ms": 83.7072296,
+   "curve_ms": 82.3741455078125,
+   "factor": 1.0136139444636927,
+   "applied": true
+  },
+  "UNMQR_4096": {
+   "clock_mhz": 1410,
+   "n": 132,
+   "measured_median_ms": 12.4993439,
+   "measured_p90_ms": 12.5771837,
+   "curve_ms": 12.712767601013184,
+   "factor": 0.9832118616723415,
+   "applied": true
+  }
+ }
+}

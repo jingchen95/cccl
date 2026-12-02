@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#OAR -n boundary-fiveblocks-fixed-end
+#OAR -q default
+#OAR -l host=1,walltime=7:00:00
+#OAR -O /home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/OAR_%jobid%.out
+#OAR -E /home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f/OAR_%jobid%.err
+set -euo pipefail
+: "${OAR_JOB_ID:?actual OAR allocation required}"
+study=/home/jchen/g5k/boundary_mean_timing_20261113_648191a8e59f
+python3 -B - "$study" <<'VERIFY'
+from pathlib import Path
+import json,hashlib,sys
+base=Path(sys.argv[1]);bundle=base/'bundle'
+m=json.loads((bundle/'manifest.json').read_text())
+for n,d in m['files'].items():
+ assert hashlib.sha256((bundle/n).read_bytes()).hexdigest()==d,n
+assert hashlib.sha256(Path(m['freeze_path']).read_bytes()).hexdigest()==m['freeze_sha256']
+VERIFY
+# Root fills these two literals after OAR accepts this advance reservation.
+# The end stays fixed even if the job starts late.
+reservation_fix_root="__DEPLOYMENT_DIRECTORY__"
+reservation_end_utc="__OAR_CONFIRMED_RESERVATION_END_UTC__"
+python3 -B - "$reservation_fix_root/reservation_deadline.py" <<'CHECK_DEADLINE_HELPER'
+from pathlib import Path
+import hashlib,sys
+assert hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest() == 'acce7d559fe5a162a24b67512f16300bb5513d16e8d7283ea2b16072082e3466'
+CHECK_DEADLINE_HELPER
+ALLOCATION_DEADLINE_UTC=$(python3 -B "$reservation_fix_root/reservation_deadline.py" \
+ --job-id "$OAR_JOB_ID" --end-utc "$reservation_end_utc" --budget-seconds 24100)
+export ALLOCATION_DEADLINE_UTC
+export BOUNDARY_ROOT=/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112
+export FREEZE_PATH=/home/jchen/g5k/boundary_mean_cost_20261113_0acd8f3cef3d/prospective/freeze/frozen_predictions.json
+export FREEZE_SHA=1bd0c2803dbaa177ac71ca60222890c120e63492d28be4c0715d652d514880a9
+export TIMING_BUDGET_SECONDS=24100
+export OUTPUT_ROOT="${study}/results_${OAR_JOB_ID}"
+export PROBE_BINDING=/home/jchen/g5k/boundary_node_probe_20261112_34e536046904/build/binding.json
+export PROBE_BINDING_SHA=d5f7dc1bb5595492457994713efe9e6292257ecfbc73b73deb36059b0c08bb57
+export PROCESS_TIMEOUT_SECONDS=600
+exec bash "${study}/bundle/launch/run_oar_entry.sh"

@@ -1,0 +1,173 @@
+Actual boundary capture 2248621: operator curves and driver traces, mechanism reading
+Date: 2026-11-13.
+
+Scope:
+  - Read-only interpretation of returned data. Calibration/diagnostic data only: no five-block timing, no selection, no
+    formal saving, optimum or boundary claim.
+  - Every line is labelled [M] measured or [I] inferred.
+  - Two CSVs here: operator_curve_summary.csv (192 rows) and trace_summary.csv (32 rows), computed by short read-only
+    scripts.
+
+INPUTS
+  Root: research_spikes/dvfs_boundary_gpu_20261112/capture_continuation_deployment_20261113/watch_2248621/fetch_000023/results_2248621/
+    - capture_status.json: CAPTURED_NOT_FROZEN; 9 steps CAPTURED_VALIDATED_NOT_FROZEN.
+    - Identity: driver source 52d89838, binary 5bd6eaae. Node: A100-SXM4-40GB, driver 580.178.04, memory clock 1215.
+  operator_full_grid/run/application/ (raw profiler tables):
+    units.csv          192 units = 3 operators x (63 locked points + unlocked); all status MEASURED.
+                       The supported list contains every grid point, so nothing is unsupported or interpolated.
+    windows.csv        role measured: 3 windows/unit.
+                       Canonical per op: host_ms/ops and energy_mj/ops (whole card, NVML counter, mJ); event_ms is a
+                       diagnostic.
+    clock_samples.csv  measured-window samples, graphics_mhz; about 750 per unit.
+    Cross-check: my medians equal operator_components/operator_windows.csv (adapter output) exactly, for all 192 keys.
+  {reference_trace_k8,k16,k32, dynamic_trace_k8}/run/application/
+    - Files: raw_runs.csv, task_trace.csv, switches.csv, clock_samples.csv, trace_origins.csv.
+    - 1 warm-up + 2 measured replays each. Only measured iterations 1-2 are used.
+    - Units: ms, mJ, MHz. Event times are in each GPU's own event domain. switches.csv uses host steady-clock ms
+      relative to the window start, with 6 significant digits.
+    - Configuration: N=2^21, d=16, F=256, 64 batches, 4 GPUs, 2 slots; reference plan 1410/1410; dynamic plan SpMM 1005 /
+      GEMM 1410 on all GPUs.
+  The original parsers were not re-run, because the evidence binds absolute cluster paths. The tables were read directly;
+  nothing in the input tree was changed.
+
+1. OPERATOR CURVES (A100, whole-card energy per op; operator_curve_summary.csv)
+  [M] Clock attainment: every locked point's in-window samples are 100% within +-15 MHz of the request (3 x 63 x ~750
+      samples). Unlocked samples sit at 1410 (gemm min 1395). No throttle reasons; max 76 C.
+  [M] Values at 1410 / at the lowest-energy locked point:
+
+      operator  1410: time / energy  power   lowest-energy point: time / energy (power)
+      SpMM      31.08 ms / 9382 mJ   302 W   570 MHz: +11.1% / -37.3%  (170 W)
+      GEMM      14.57 ms / 5758 mJ   395 W   975 MHz: +44.2% / -37.7%  (171 W)
+      init      2.508 ms / 952 mJ    380 W   1080 MHz: +30.4% / -35.0% (189 W)
+
+      Unlocked equals 1410 within 0.1% in time; energy is 0.4% (SpMM), 0.2% (GEMM) and 3.9% (init) lower.
+  [M] Time and energy relative to 1410:
+
+      clock      SpMM time  SpMM energy  GEMM/init time  GEMM energy  init energy
+      1305 MHz   +0.5%      -15.7%       +7.9%           -18.8%       -17.8%
+      1200 MHz   +0.8%      -23.8%       +17.3%          -29.0%       -27.9%
+      1005 MHz   +1.8%      -34.4%       +40.0%          -37.4%       -33.7%
+      900 MHz    +2.5%      -35.5%       +56%            -35.3%       -31.2%
+      750 MHz    +5.5%      -35.5%       +87.5%          -31.9%       -27.1%
+
+      - SpMM energy is flat at about -35% from roughly 600 to 1005 MHz.
+      - GEMM and init time scale almost exactly with 1410/f (480 MHz: +193% for both).
+  [M] Noise:
+      - Time spread over the 3 windows is <= 0.33%.
+      - Energy spread has median 0.36-0.38%, p90 about 4%, max 4.8%.
+      - 376 of 1151 pilot windows show a zero counter delta.
+  [I] The ~4% tail matches an NVML energy counter that updates about every 100 ms over ~2.5 s windows: a quantisation
+      effect, not operator variability. Single-point energy differences of a few % are not resolvable.
+  [I] Mechanism:
+      - SpMM is memory-bound: down to ~1005 MHz its time barely moves while power falls from 302 to 194 W.
+      - GEMM and init are clock-bound: their energy minimum costs about +40% time.
+      - A phase-aware clock can therefore lower SpMM almost "for free" in time. Any single clock low enough to save
+        SpMM energy also slows GEMM by 1410/f.
+  [M vs old] Comparison with the old 10-point A100 curves (region_scheduler_sim, same shapes), raw curve points, no
+      energy_scale applied:
+      - The 1410 values agree: time within 0.4%; energy +1.2% (SpMM) and +0.5% (GEMM). The direction of every curve is
+        the same.
+      - New relative energy at 1140-1350 MHz is 6-9 points lower for SpMM than the old knots/interpolation (e.g. SpMM at
+        1275: old -15.6%, new about -22%), and about 5 points lower for GEMM at several points.
+      - Relative time differs by at most 1.3 points (SpMM) and 4.0 points (GEMM).
+      - These are calibration differences, not a validity gate. No old energy_scale or MAPE threshold was used.
+
+2. DRIVER TRACES (trace_summary.csv)
+  [M] Replay (measured iterations), with the per-GPU kernel-span sum (each GPU's own domain):
+
+      trace    time           energy         per-GPU kernel-span sum
+      ref K8   20.48 s        15.96-16.00 kJ 7.75 s
+      ref K16  51.65 s        37.10-37.25 kJ 15.46 s
+      ref K32  113.26 s       76.57-76.59 kJ 30.9 s
+      dyn K8   22.46-22.71 s  13.85-14.10 kJ 7.83 s, plus about 0.63-0.77 s of NVML calls per GPU
+
+      - Dynamic K8 against reference K8, mean of 2 replays each: +10.3% time, -12.6% energy.
+      - The dynamic replay time rose from iteration 1 to 2 (22.46 -> 22.71 s).
+      - This is a traced diagnostic, not formal timing.
+  [M] Kernel spans reproduce the profile:
+      - SpMM 31.066 ms, GEMM 14.577 ms, init 2.512 ms (median over 1024-8192 spans).
+      - In the dynamic trace SpMM is 31.62 ms and init 3.518 ms, matching the 1005 MHz curve. init runs in the SpMM
+        region, at its clock.
+      - Spans are measurements inside the replay, not independent operator curves.
+  [M] Phase length per batch at 1410: SpMM K x 31.07 ms (249 / 497 / 994 ms) and GEMM 2K x 14.58 ms
+      (233 / 466 / 933 ms). Their ratio is about 1.07 at every K.
+  [M] Shared pull:
+      - GPU0: no copy, 0.003 ms.
+      - Other GPUs: 3-14 ms at 1410 and up to 16.1 ms at the 1005 initial clock (277 MB).
+  [M] GPU serialisation, the dominant observation:
+      - Within each GPU's own domain its batches run back to back (inter-batch gap 0).
+      - GPU g's first batch begins about g x 4.25 s (K8), g x 12.07 s (K16) and g x 27.46 s (K32) after its origin.
+      - The trace_origins host brackets of all four GPUs lie within 0.1 ms of each other, so this comparison is made
+        through host brackets, not by subtracting event clocks.
+      - Kernel-span share of each GPU's window: GPU0 100%, GPU1 65/56/53%, GPU2 48/39/36%, GPU3 38/30/27% (K8/16/32).
+      - When GPU g starts, GPU g-1 still has 178-183 of its tasks not started, in every trace including dynamic.
+  [I] The host submits the plan GPU-major, as plan.csv is ordered, and can run ahead of GPU execution by about 180
+      tasks. Once GPU g-1's submission is exhausted, the host moves to GPU g only when GPU g-1 has about 180 tasks left.
+      - The constant is in tasks, not time: 7.4 / 3.7 / 1.9 batches at K8/16/32. The overlap between consecutive GPUs
+        therefore stays about 3.5 s while busy time grows, and the replay approaches 4 x serial as K grows.
+      - The cause (a CUDASTF/stream/event pool limit, token order, or something else) was NOT identified from these
+        files. Whether trace mode contributes is unknown: there is no untraced full-size run.
+  [M] Non-kernel power: 100 W (K8), 108 W (K16) and 102 W (K32) per GPU on average. This is per-GPU window energy minus
+      kernel time x the 347 W profile busy power, divided by the remaining time. It is [I] an estimate of waiting power
+      at 1410 (including pulls), not a direct idle measurement.
+  [M] NVML request->return in dynamic K8:
+      - 248 measured calls, 31 per GPU per replay.
+      - Up (1005->1410): median 8.30 ms, p90 49.8 ms, max 56.3 ms.
+      - Down: median 7.55 ms, p90 72.2 ms, max 77.4 ms.
+      - The distribution is bimodal: 154 calls < 10 ms, 70 calls > 20 ms. On every GPU about every third call is long
+        (pattern "..L..L..L"); the cause was not identified.
+      - The sum of call times per GPU per replay (631-770 ms) equals that GPU's non-kernel time between its first and
+        last task (636-775 ms). The GPU is idle for exactly the call duration (drain).
+  [M] Clock observation around switches (10 ms sampler; per-GPU sample start-to-start median 10.08 ms):
+      - switches.csv observed_mhz equals the target in 0 of 248 calls: the immediate post-return read still shows the
+        old clock.
+      - 539 samples lie fully inside request..return; none shows the target.
+      - The first sample after return already matches in 52/128 up and 45/120 down calls.
+      - The first matching sample ends a median 11.2 ms (up) or 16.2 ms (down) after return, p90 54-72 ms, max 146 ms.
+      - All 248 were eventually observed, so there is no unmatched case.
+  [I] Interpretation of the clock observations:
+      - These are upper bounds at about 10 ms resolution, not ramp measurements.
+      - The interval is not a stall: kernels keep running at the previous clock.
+      - After an up-switch, the first part of the GEMM phase may run at 1005, which costs at most about 40% of a few
+        tens of ms within a 233 ms phase. After a down-switch, SpMM runs at 1410 briefly, which costs energy, not time.
+
+3. WHAT SUPPORTS OR OFFSETS DYNAMIC DVFS IN THIS IMPLEMENTATION [I]
+  Supports:
+    - Phases are clearly separated and about equally long (SpMM/GEMM about 1.07).
+    - The SpMM energy minimum costs only about 2% time at 1005 (about 413 J per GPU per replay at K8 from the profile).
+    - Clock attainment while locked is complete.
+  Offsets:
+    - Drain NVML calls cost about 0.65 s per GPU per replay, dominated by the periodic 40-77 ms calls.
+    - With GPU-major submission and the ~180-task run-ahead, each GPU's added time also delays every later GPU's start.
+      In dynamic K8 the per-GPU start offsets grew by about 0.42-0.47 s per GPU, and the replay grew by about 2.1 s for
+      about 0.75 s more per-GPU span.
+  Window energy is dominated by waiting:
+    - 62% (K8), 70% (K16) and 73% (K32) of GPU-time is not kernel time in the reference.
+    - Waiting power and the clock at which a GPU waits therefore weigh heavily.
+    - In dynamic K8 the per-GPU energy reduction grows with the time a GPU waits at its initial clock of 1005 before its
+      first batch: GPU0 -7.8%, GPU1 -13.4%, GPU2 -12.4%, GPU3 -16.7%. Reference GPUs vary by about +-4% among themselves.
+    - Part of the diagnostic's energy reduction is plausibly lower waiting power at 1005, not SpMM compute. This
+      mechanism is also available to static/uniform plans.
+  Effects of a larger K:
+    - The switch count per GPU is fixed (31 per replay), so the relative switch cost falls about as 1/K.
+    - SpMM's flat curve keeps the compute-energy opportunity proportional to K.
+    - However, serialisation grows: overlap stays about 3.5 s of about 31 s busy at K32, so the replay is about
+      4 x per-GPU time and waiting energy grows.
+    - Any per-GPU slowdown, from DVFS or from switch cost, is amplified roughly by the number of GPUs whose start it
+      delays.
+  These are mechanism readings only. Formal comparison still requires the frozen roles and five blocks.
+
+4. CONSEQUENCE FOR SCORING (for Codex; no model was changed here) [I]
+  - model_v2 scores time = max over GPUs of the per-GPU local time (model.py score), i.e. concurrent GPUs.
+    - The measured reference is 2.64x (K8), 3.34x (K16) and 3.66x (K32) the per-GPU kernel-span sum.
+    - Predicted absolute times, slack consumption and idle tails will not match unless the submission/run-ahead
+      behaviour is represented.
+    - The deadline is defined on the measured reference, but candidate feasibility predictions inherit this error.
+  - The request-return cost should be the mean (or the full distribution), not the median. Per GPU 31 x median (about
+    7.5 ms) gives about 0.23 s, against the measured sum of about 0.67 s.
+  - First-match lag is an upper bound; keep it diagnostic, as declared.
+
+LIMITS
+  - Two measured replays per trace; one node; trace on in all four driver runs.
+  - Per-GPU energy comes only per replay; no time-resolved power.
+  - Cross-GPU ordering statements rely on host-bracketed origins (<= 0.1 ms).

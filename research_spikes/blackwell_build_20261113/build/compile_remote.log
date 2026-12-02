@@ -1,0 +1,20 @@
+snapshot.tar.gz: OK
+snapshot files verified on the front end: 2685
+COMPILED_ONLY_NOT_GPU_VALIDATED
+/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/snapshot/src/planned_cholesky.cu(83): warning #177-D: function "<unnamed>::timestamp_ns" was declared but never referenced
+  std::uint64_t timestamp_ns()
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/snapshot/src/planned_cholesky.cu(654): warning #177-D: function "<unnamed>::tiled_matrix::matrix_size" was declared but never referenced
+    int matrix_size() const noexcept
+        ^
+
+/home/jchen/g5k/blackwell_build_20261113_220cac43d0bb/snapshot/src/planned_cholesky.cu(670): warning #177-D: function "<unnamed>::tiled_matrix::full" was declared but never referenced
+    bool full() const noexcept
+         ^
+
+dependencies: 1087 snapshot: 600 toolkit/system: 487 sm_120 ELF: True
+host compilers: [('/usr/bin/x86_64-linux-gnu-g++-14', ['x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0']), ('/usr/bin/x86_64-linux-gnu-gcc-14', ['x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0'])]
+needed: ['libcublas.so.12', 'libcusolver.so.11', 'libcuda.so.1', 'libnvidia-ml.so.1', 'libstdc++.so.6', 'libm.so.6', 'libgcc_s.so.1', 'libc.so.6', 'ld-linux-x86-64.so.2'] runpath: ['/gnu/store/ly9vzyrknagf8xzwa6dh5d2i0ryh0srs-cuda-toolkit-12.9.1/lib64:/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib:/gnu/store/l416igx2hv6h6pm9jvp1h5gynmclv5a8-gcc-13.3.0-lib/lib'] ldd not found: ['libcuda.so.1 => not found', 'libnvidia-ml.so.1 => not found']

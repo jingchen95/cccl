@@ -1,0 +1,136 @@
+--- base/copy_source_check.py	2026-11-12 20:58:36
++++ tools/copy_source.py	2026-11-12 20:58:36
+@@ -1,18 +1,12 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+-"""Check the model's copy endpoints against the executor's (review 2026-10-30, per-pair transfer costs on the H100 NVL).
+-
+-The model charges every cross-GPU input from the PRODUCER task's GPU to the consuming region's GPU. The executor
+-(planned_graph_ctx) copies from the replica it reads, which can be another GPU that already holds the tile; on a node
+-whose links differ by pair that is a different cost. planned_cholesky now writes peer_copies.csv
+-(region_id,region_gpu,src_device,dst_device,bytes) at materialization; this tool simulates the same plan with a copy log
+-and compares, per region and per ordered pair, the number of copies and the bytes.
+-
+-  usage: copy_source_check.py --platform H100 --input dft_16x16_tile4096 --plan PLAN.csv [--executor RUN_DIR/graphs]
+-Without --executor it prints the model's per-pair copy table only (what the executor is expected to report).
+-Exit 0 when every region's (src, dst, bytes) multiset matches, 3 otherwise. A MISMATCH STOPS the freeze: re-scoring on the
+-executor's actual sources is NOT implemented (the simulator still charges the producer's GPU), so a mismatching plan has no
+-valid per-pair prediction and must not be frozen or timed (review 2026-10-30).
++"""Actual copy-source check of materialized plans (the comparison of region_scheduler_sim/copy_source_check.py, as a function
++the freeze cannot skip). The model charges every cross-GPU input from the producer task's GPU to the consuming region's GPU;
++the executor's peer_copies.csv lists the copies it will issue with the replica it actually reads. Per region the multisets of
++(src, dst, bytes) must be equal, and the file must agree with the executor's own summary (deferred_peer_copies and
++deferred_peer_copy_bytes). A missing or unreadable file is MISSING, any difference is MISMATCH; both stop the freeze (the
++simulator cannot re-score on the executor's sources). Exporting peer_copies.csv is not itself a check.
++  usage: copy_source.py --materialize DIR --campaign DIR --families heft own   (prints one line per plan; exit 3 on any non-MATCH)
+ """
+ import argparse
+ import csv
+@@ -20,61 +14,65 @@
+ from collections import Counter, defaultdict
+ from pathlib import Path
+ 
+-HERE = Path(__file__).resolve().parent
+-sys.path.insert(0, str(HERE))
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import campaign  # noqa: E402
+ import model  # noqa: E402
+-import platforms  # noqa: E402
+ import workloads  # noqa: E402
+ from executor_structure import plan_from_executor_csv  # noqa: E402
+ from simulator import simulate  # noqa: E402
+ 
+ 
+-def pair_table(copies):
+-    n, b = Counter(), Counter()
+-    for _, s, d, nbytes in copies:
+-        n[(s, d)] += 1
+-        b[(s, d)] += nbytes
+-    return n, b
++def check(plan_csv, run_dir, dag, p):
++    """-> dict(status MATCH|MISMATCH|MISSING, model/executor copy counts and bytes, regions that differ)."""
++    model.DEFAULT_REGION_DEPS = True
++    log = []
++    simulate(plan_from_executor_csv(plan_csv), dag, p, copies_log=log)
++    out = {"model_copies": len(log), "model_bytes": sum(x[3] for x in log)}
++    path = Path(run_dir) / "peer_copies.csv"
++    try:
++        rows = list(csv.DictReader(open(path)))
++        ex = [(int(r["region_id"]), int(r["src_device"]), int(r["dst_device"]), int(r["bytes"])) for r in rows]
++    except (OSError, KeyError, ValueError, TypeError) as error:
++        return dict(out, status="MISSING", detail=f"peer_copies.csv unreadable: {error}")
++    out.update(executor_copies=len(ex), executor_bytes=sum(x[3] for x in ex), peer_copies_sha256=campaign.sha(path))
++    by_m, by_e = defaultdict(Counter), defaultdict(Counter)
++    for r, s, d, nb in log:
++        by_m[r][(s, d, nb)] += 1
++    for r, s, d, nb in ex:
++        by_e[r][(s, d, nb)] += 1
++    bad = [r for r in sorted(set(by_m) | set(by_e)) if by_m[r] != by_e[r]]
++    summary = campaign.kv(Path(run_dir) / "summary.txt") if (Path(run_dir) / "summary.txt").exists() else {}
++    own = (summary.get("deferred_peer_copies"), summary.get("deferred_peer_copy_bytes"))
++    if own != (str(len(ex)), str(out["executor_bytes"])):
++        return dict(out, status="MISMATCH", detail=f"peer_copies.csv ({len(ex)} copies, {out['executor_bytes']} B) disagrees with the summary {own}")
++    if bad:
++        return dict(out, status="MISMATCH", regions_differing=len(bad), regions_with_copies=len(set(by_m) | set(by_e)),
++                    detail="; ".join(f"region {r}: model {dict(by_m[r])} executor {dict(by_e[r])}" for r in bad[:5]))
++    return dict(out, status="MATCH", regions_with_copies=len(set(by_m)))
+ 
+ 
+ def main():
+     ap = argparse.ArgumentParser()
+-    ap.add_argument("--platform", required=True)
+-    ap.add_argument("--input", required=True, help="cost_calibration/inputs/<name>")
+-    ap.add_argument("--plan", type=Path, required=True)
+-    ap.add_argument("--executor", type=Path, default=None, help="directory holding the executor's peer_copies.csv")
++    ap.add_argument("--materialize", type=Path, required=True)
++    ap.add_argument("--campaign", type=Path, required=True, help="directory holding plans_blackwell_<family>")
++    ap.add_argument("--families", nargs="+", required=True)
+     a = ap.parse_args()
+-    model.DEFAULT_REGION_DEPS = True
+-    p = platforms.platform(a.platform, "drain", 15.0)
+-    dag = workloads.cholesky(HERE.parent / "cost_calibration" / "inputs" / a.input)
+-    plan = plan_from_executor_csv(a.plan)
+-    log = []
+-    res = simulate(plan, dag, p, copies_log=log)
+-    n_m, b_m = pair_table(log)
+-    print(f"model: {len(log)} copies, {sum(b_m.values()) / 1e9:.2f} GB, predicted {res.time_ms:.1f} ms")
+-    print("  (src,dst): copies / GB " + " ".join(f"{s}{d}:{n_m[(s, d)]}/{b_m[(s, d)] / 1e9:.2f}" for (s, d) in sorted(n_m)))
+-    if a.executor is None:
+-        return 0
+-    rows = list(csv.DictReader(open(a.executor / "peer_copies.csv")))
+-    ex = [(int(r["region_id"]), int(r["src_device"]), int(r["dst_device"]), int(r["bytes"])) for r in rows]
+-    n_e, b_e = pair_table(ex)
+-    print(f"executor: {len(ex)} copies, {sum(b_e.values()) / 1e9:.2f} GB")
+-    print("  (src,dst): copies / GB " + " ".join(f"{s}{d}:{n_e[(s, d)]}/{b_e[(s, d)] / 1e9:.2f}" for (s, d) in sorted(n_e)))
+-    by_region_m, by_region_e = defaultdict(Counter), defaultdict(Counter)
+-    for r, s, d, nb in log:
+-        by_region_m[r][(s, d, nb)] += 1
+-    for r, s, d, nb in ex:
+-        by_region_e[r][(s, d, nb)] += 1
+-    bad = [r for r in sorted(set(by_region_m) | set(by_region_e)) if by_region_m[r] != by_region_e[r]]
+-    diff_pairs = {k for k in set(n_m) | set(n_e) if n_m[k] != n_e[k] or b_m[k] != b_e[k]}
+-    print(f"regions with different copies: {len(bad)} of {len(set(by_region_m) | set(by_region_e))}; pairs that differ: {sorted(diff_pairs)}")
+-    for r in bad[:20]:
+-        print(f"  region {r}: model {dict(by_region_m[r])} executor {dict(by_region_e[r])}")
++    p = campaign.platform()
++    dag = workloads.cholesky(campaign.SPIKES / "cost_calibration" / "inputs" / campaign.INPUT)
++    bad = 0
++    for fam in a.families:
++        pdir = a.campaign / f"plans_{campaign.PLATFORM.lower()}_{fam}"
++        for m in csv.DictReader(open(pdir / "manifest.csv")):
++            if not m["file"]:
++                continue
++            r = check(pdir / m["file"], a.materialize / fam / "runs" / m["plan"], dag, p)
++            bad += r["status"] != "MATCH"
++            print(f"  {fam}/{m['plan']:24s} {r['status']:8s} model {r['model_copies']} copies {r['model_bytes'] / 1e9:.2f} GB"
++                  + (f", executor {r['executor_copies']} {r['executor_bytes'] / 1e9:.2f} GB" if "executor_copies" in r else "") + (f" -- {r['detail']}" if r.get("detail") else ""))
+     if bad:
+-        print("STOP: MISMATCH -- the executor reads from other replicas than the model charges; re-scoring on actual sources is not implemented, "
+-              "so this plan has no valid per-pair prediction: do not freeze or time it")
++        print(f"STOP: {bad} plans without a matching copy-source check")
+         return 3
+-    print("MATCH: model copy sources equal the executor's")
++    print("copy sources MATCH for every materialized plan")
+     return 0
+ 
+ 

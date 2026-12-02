@@ -1,0 +1,17 @@
+plan,class,frequency_policy,gpus,regions,planned_region_edges,makespan_us,energy_mj,deferred_peer_copies,deferred_peer_copy_bytes,dvfs_transitions,dvfs_transition_us
+monolithic_energy,monolithic,energy,1,1,0,113451.63540000001,10810.1,0,0,0.0,0.0
+monolithic_high,monolithic,uniform-high,1,1,0,92474.06970000001,11058.6,0,0,0.0,0.0
+panel_coarse_energy,panel-coarse,energy,1,6,5,138961.48390000002,12377.8,0,0,2.0,20550.3115
+panel_coarse_high,panel-coarse,uniform-high,1,6,5,96833.777,11930.7,0,0,0.0,0.0
+structured_output_tile_2gpu_energy,structured-intermediate,energy,2,21,70,121049.11420000001,20488.800000000003,15,125829120,4.0,34674.9095
+structured_output_tile_2gpu_high,structured-intermediate,uniform-high,2,21,70,78140.68019999999,16893.2,15,125829120,0.0,0.0
+structured_output_tile_4gpu_energy,structured-intermediate,energy,4,21,70,106352.06350000002,32314.2,31,260046848,4.0,34281.711
+structured_output_tile_4gpu_high,structured-intermediate,uniform-high,4,21,70,73757.5085,26551.9,31,260046848,0.0,0.0
+structured_panel_stage_2gpu_energy,structured-intermediate,energy,2,24,44,171341.1815,27633.800000000003,15,125829120,10.0,107440.17850000001
+structured_panel_stage_2gpu_high,structured-intermediate,uniform-high,2,24,44,69484.79299999999,15581.599999999999,15,125829120,0.0,0.0
+task_level_1gpu_energy,task-level,energy,1,56,105,247124.293,20765.3,0,0,10.0,112842.204
+task_level_1gpu_high,task-level,uniform-high,1,56,105,112584.18710000001,13816.8,0,0,0.0,0.0
+task_level_2gpu_energy,task-level,energy,2,56,105,167435.82859999998,26934.2,15,125829120,10.0,96682.4895
+task_level_2gpu_high,task-level,uniform-high,2,56,105,76220.9824,16947.0,15,125829120,0.0,0.0
+task_level_4gpu_energy,task-level,energy,4,56,105,154241.9407,47138.9,31,260046848,10.0,108523.4375
+task_level_4gpu_high,task-level,uniform-high,4,56,105,62610.2166,23475.9,31,260046848,0.0,0.0

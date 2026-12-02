@@ -1,0 +1,62 @@
+{
+ "plan": "heft_k4_fmax",
+ "plan_sha256": "9b46b81d85732744bc2a7f413c4f80ccbabda63475a1e7b32545e3672bb4eb8e",
+ "frozen_time_ms": 22249.816328083685,
+ "hardware_deadline_rule": "r* = fastest fmax plan over all families at generation; hardware deadline = (1 + s/100) x median measured T(reference) over the same blocks",
+ "measured_median_time_ms": 21573.438466,
+ "measured_median_energy_j": 10626.848,
+ "timing": {
+  "blocks": 5,
+  "per_block": "one run_qr_g5k.sh invocation per family with SHUF_SEED = block, 1 warm-up + 1 measured replay, drain, locked clocks per plan",
+  "tolerance": "1 % reported separately, never as feasibility"
+ },
+ "calibration": {
+  "source": "/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/cholesky_l40s_chain_20261102/results/chain_281794/step1b_calibration/runs/heft1_k4_fmax",
+  "binary_sha256": "392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e",
+  "plan": "heft1_k4_fmax.csv",
+  "measured_iterations": "2",
+  "kinds": {
+   "GEMM_4096": {
+    "clock_mhz": 2520,
+    "n": 1120,
+    "measured_median_ms": 110.287407,
+    "measured_p90_ms": 110.403839,
+    "curve_ms": 110.24076843261719,
+    "factor": 1.0004230609786735,
+    "applied": true
+   },
+   "POTRF_4096": {
+    "clock_mhz": 2520,
+    "n": 32,
+    "measured_median_ms": 22.3027191,
+    "measured_p90_ms": 22.3232002,
+    "curve_ms": 22.29974365234375,
+    "factor": 1.0001334296798492,
+    "applied": true
+   },
+   "SYRK_4096": {
+    "clock_mhz": 2520,
+    "n": 240,
+    "measured_median_ms": 56.9968643,
+    "measured_p90_ms": 56.9981422,
+    "curve_ms": 56.994815826416016,
+    "factor": 1.0000359414019377,
+    "applied": true
+   },
+   "TRSM_4096": {
+    "clock_mhz": 2520,
+    "n": 240,
+    "measured_median_ms": 62.9688301,
+    "measured_p90_ms": 62.9780464,
+    "curve_ms": 63.046878814697266,
+    "factor": 0.9987620526794568,
+    "applied": true
+   }
+  }
+ },
+ "binary_sha256": "392942367a1d9a7bfa0290016d07d905bb6f718831c6113caaca34447d93764e",
+ "platform": "L40S",
+ "job": "Slurm 281794",
+ "selection_rule": "per slack: lowest frozen energy among the materialized plans with frozen T <= (1 + s/100) x T(reference); frozen = structure-aware + calibrated",
+ "status": "FROZEN after materialization materialize, before timing; structure-aware (own copy-order edges per plan)"
+}

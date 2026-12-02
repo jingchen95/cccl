@@ -1,0 +1,8 @@
+{
+  "status": "BUILD_PREVIEW_ONLY",
+  "remote": "/home/jchen/g5k/boundary_node_probe_20261112_34e536046904",
+  "local": "/Users/chjing/Documents/cccl/research_spikes/dvfs_boundary_gpu_20261112/runner/node/frontend_build_34e536046904",
+  "source_sha256": "54807a928a2a084ac335df50331480eef9d96765857864c7badeac135209ea61",
+  "build_script_sha256": "9a69aa5b9ee974dd0bfdd28fb919af460299a1aa57a1c61b2976a3ed03210f2b",
+  "gpu_query": false
+}

@@ -1,0 +1,98 @@
+{
+  "status": "development/simulation-only/step-2 calibration while granularity gate is pending",
+  "created_at_utc": "2026-10-20T18:41:22.463728+00:00",
+  "platform": "A100",
+  "input": "dft_3x3_tile4096",
+  "k": 2,
+  "priority": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cuts": [
+    "merged",
+    "single"
+  ],
+  "clock_levels_mhz": [
+    480,
+    660,
+    840,
+    1020,
+    1200,
+    1380,
+    1410
+  ],
+  "reference_ms": 34.03947814187622,
+  "reference_source": "oracle_small.setup external shared reference; not reselected per method or slack",
+  "slack_pct": [
+    5,
+    10,
+    15
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "refinement_budget_per_slack_seed": 3000,
+  "expected_oracle_calls": 50176,
+  "oracle_space": "all k=2 mappings modulo identical-GPU relabelling (first task on GPU 0), per-GPU static grid, merged/single, fixed task-ID priority",
+  "model_identity": {
+    "platform_sha256": "ff1d15a41a944dec5ef1852580b4e855ed48d000d8b330377af9c87d746be4be",
+    "source_sha256": {
+      "joint_search.py": "120daaf6dde72dd8b9137e20d53f69a254fd882ec3223a8514e91f4b8638a989",
+      "model.py": "b73e9e903674a53bae65bfaaeafa3bf543e893a533c9092724413a966ac2944c",
+      "policies.py": "90bfe7aca88db6be80d215527259f5be7f6a04b9805aa11ff8e63c17c4839479",
+      "simulator.py": "88ee621fdd114ae0fb0c346e1f8509865891bb1671e5c2f285a9b0ecda8d3469",
+      "platforms.py": "e0602315ccb1be43ace87d45137c8cb9caffbffa6a80171728b083b0fe7a0dba",
+      "workloads.py": "30a95ce18bc3b4ba8bad7b28f51ec753af4e9d673789b07f04ff148e43bcd614"
+    },
+    "region_deps": true,
+    "policy_options": {
+      "OWNER_BOUNDARIES": false,
+      "MAX_REGION_TASKS": 0,
+      "QR_OWNER": "trailing",
+      "MERGE_SAME_CLOCK": true
+    },
+    "dag_sha256": "0773ad9231f44b42ecdf5d2172e105a3117a87404ba0030f2ff7c3592d63ff70"
+  },
+  "source_sha256_before": {
+    "test_joint_search.py": "759707e7a2b04fd507df22c6697bf1f4d9bd0cf8abf63eec635d27379c7003b2",
+    "validate_pipeline.py": "a001d20cd8c5c97cfaef764862c1963c4519ecd7a11f78f2780acc359efa4d68",
+    "run_study.py": "1aeafab54244ca11e24cb1e8ec61bb4ae2f73bf6733f51cadc72c512ab895c99",
+    "platforms.py": "e0602315ccb1be43ace87d45137c8cb9caffbffa6a80171728b083b0fe7a0dba",
+    "e4_matrix.py": "c55a0b064d980638fb4761f92b4647eb5d341528f352fff63e7fb3baa804aaa6",
+    "workloads.py": "30a95ce18bc3b4ba8bad7b28f51ec753af4e9d673789b07f04ff148e43bcd614",
+    "validate_e2e.py": "9eba6a5cfd6a3fc9421dbad787a00304cf39b4cfb1ac1e42ae59292ce1560374",
+    "compare_static_joint.py": "1eb12c50a90f7e8b12499d1e3b0fedbb94c81a647ba64b5d7b3bbe374c0980aa",
+    "cap_regions_from_plan.py": "4aa15c3efcf46d082c09734d323162c9c6f384b78bcd8aef14719ae06f340cfe",
+    "model.py": "b73e9e903674a53bae65bfaaeafa3bf543e893a533c9092724413a966ac2944c",
+    "calibrate_energy.py": "4b9d83fcc07a5f9cf46eeba0d3939e2ed809421c1f9f40ba310ecf0449cf71c3",
+    "make_g2_cholesky_plans.py": "d06c854f566a8376da99956f14ab0db4a2a9fa04a014cd51e718cddc8e1a17ca",
+    "simulator.py": "88ee621fdd114ae0fb0c346e1f8509865891bb1671e5c2f285a9b0ecda8d3469",
+    "oracle_small.py": "1d7736b466bb02aba10efe15623eba6808fcbf2255584b77a0c5161fb8f3e78d",
+    "make_g2_plans.py": "58b57621872b20e5c72bdb9fb5c407ff7198c775fcd7f70231724944b8073e76",
+    "joint_search.py": "120daaf6dde72dd8b9137e20d53f69a254fd882ec3223a8514e91f4b8638a989",
+    "coschedule.py": "4ec490b71d0517746e055d69a838bf2c964c2a314910e740e43540d59bb13b14",
+    "executor_structure.py": "45b87d993826c3457126a3ab50a357294ba7bbd3109d9b803a80531b51f46bf0",
+    "policies.py": "90bfe7aca88db6be80d215527259f5be7f6a04b9805aa11ff8e63c17c4839479",
+    "report.py": "40ff285e63a8850e748e7c3ee1fa0853e499d58cc2ec6754b5c313f70cc56a4c",
+    "joint_vs_sequential.py": "eae3ec16e37751b497a6e4232ef06092db12faa34131eeeb3bc4461ff86a8488",
+    "validate_pair.py": "fa0c9602770bcf2786794b24e33d3c58ab9f4d6cf9b21a4f9bd012c0443b82bb",
+    "export_plan.py": "b7440937b23e3b0443883af3b70cc3367c99b5d244b5edcf6699298b47dd1c71",
+    "test_compare_static_joint.py": "dfcab4463bbcdfa01f3a7e59bd40d199dff7834e3f74e17ea577fcb07a3b417b"
+  },
+  "stock_energy_mj": 20850.544907879896,
+  "limitations": [
+    "not held-out validation",
+    "serial region model; no candidate-specific materialisation or memory-capacity test",
+    "C-B is refinement beyond structured mappings, not proof over equally strong sequential placement refinement"
+  ]
+}

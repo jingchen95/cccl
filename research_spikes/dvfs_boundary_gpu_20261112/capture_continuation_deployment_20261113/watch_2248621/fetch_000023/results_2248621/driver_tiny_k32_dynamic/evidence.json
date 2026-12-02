@@ -1,0 +1,193 @@
+{
+  "clocks": {
+    "clock_attainment_proven": false,
+    "sampling": false
+  },
+  "configuration": {
+    "allow_clocks": true,
+    "batches": 12,
+    "clock_sample_ms": 0,
+    "dense_steps": 64,
+    "dump_full": true,
+    "features": 8,
+    "gpus": 4,
+    "nnz_per_row": 4,
+    "propagation_steps": 32,
+    "repeats": 2,
+    "rows": 64,
+    "slots_per_gpu": 2,
+    "trace": true,
+    "verify": true,
+    "warmup": 1
+  },
+  "evidence_sha256": {
+    "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/clock_samples.csv": "750110ccb8a60a023d4a75791c9a9d590534336ab0d200c0355ef9ac494a4ea5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/execution.txt": "9ffcccbd80c9f09508e490a2ca33d44c08122f02de6b58758eb77f8a3318a071",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/memory.csv": "9a7f619d6f471a4d1f9631681c04bdb11cdd910f27d428c4085aa0902579fe7f",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b0.f32": "fbe5558c7fa0c4721f07d2674e52e17af11fcbd33d389c4fd7404072fde9b235",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b1.f32": "4a1d730a30c19205c2ecc85c9e5777fce74c6c53d662e32802a223711716afa5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b10.f32": "49284b398325213dd0917f3fbb777aac71379e9e4ba684ee4f50d46f76f541fc",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b11.f32": "155cdbf10a95e107e681b8d3660313bb61e318c8a118d90ea23a1f0262b0c3ff",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b2.f32": "b615d93d22fbce387b682b1bfc5bc76107c1c86058fa70cefe5a40cafcd31f35",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b3.f32": "e5e2ef4a4e60abadf282445639876f2000ad1a8ba53ed2bcf7c8f762a965381e",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b4.f32": "ec462c71a02e62eb6ae459cb510ed8cb7af15e0f80dd15268a0dbb01c5a71966",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b5.f32": "38c6f0213b1f672265a6c52db8907fd0984d3ae2c9e177393f7a367d6ab72841",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b6.f32": "d51d9538caeae29f6149e1b2f80d915e34d2aae12ff66472509ea55715a671b0",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b7.f32": "4e88e8154ca1a921c892acc014a1d071bc29ab6ec5d328651bb7ec0a37928fe5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b8.f32": "788a4af5165be33815ef88848c20cec5631681ec50daf36ab96ca75fdb50bab9",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i0_b9.f32": "e4658af4f27445ceb4b21aa19f352367d48ff77a82a63462761909a3e4bfaa05",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b0.f32": "fbe5558c7fa0c4721f07d2674e52e17af11fcbd33d389c4fd7404072fde9b235",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b1.f32": "4a1d730a30c19205c2ecc85c9e5777fce74c6c53d662e32802a223711716afa5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b10.f32": "49284b398325213dd0917f3fbb777aac71379e9e4ba684ee4f50d46f76f541fc",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b11.f32": "155cdbf10a95e107e681b8d3660313bb61e318c8a118d90ea23a1f0262b0c3ff",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b2.f32": "b615d93d22fbce387b682b1bfc5bc76107c1c86058fa70cefe5a40cafcd31f35",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b3.f32": "e5e2ef4a4e60abadf282445639876f2000ad1a8ba53ed2bcf7c8f762a965381e",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b4.f32": "ec462c71a02e62eb6ae459cb510ed8cb7af15e0f80dd15268a0dbb01c5a71966",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b5.f32": "38c6f0213b1f672265a6c52db8907fd0984d3ae2c9e177393f7a367d6ab72841",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b6.f32": "d51d9538caeae29f6149e1b2f80d915e34d2aae12ff66472509ea55715a671b0",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b7.f32": "4e88e8154ca1a921c892acc014a1d071bc29ab6ec5d328651bb7ec0a37928fe5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b8.f32": "788a4af5165be33815ef88848c20cec5631681ec50daf36ab96ca75fdb50bab9",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i1_b9.f32": "e4658af4f27445ceb4b21aa19f352367d48ff77a82a63462761909a3e4bfaa05",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b0.f32": "fbe5558c7fa0c4721f07d2674e52e17af11fcbd33d389c4fd7404072fde9b235",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b1.f32": "4a1d730a30c19205c2ecc85c9e5777fce74c6c53d662e32802a223711716afa5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b10.f32": "49284b398325213dd0917f3fbb777aac71379e9e4ba684ee4f50d46f76f541fc",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b11.f32": "155cdbf10a95e107e681b8d3660313bb61e318c8a118d90ea23a1f0262b0c3ff",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b2.f32": "b615d93d22fbce387b682b1bfc5bc76107c1c86058fa70cefe5a40cafcd31f35",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b3.f32": "e5e2ef4a4e60abadf282445639876f2000ad1a8ba53ed2bcf7c8f762a965381e",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b4.f32": "ec462c71a02e62eb6ae459cb510ed8cb7af15e0f80dd15268a0dbb01c5a71966",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b5.f32": "38c6f0213b1f672265a6c52db8907fd0984d3ae2c9e177393f7a367d6ab72841",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b6.f32": "d51d9538caeae29f6149e1b2f80d915e34d2aae12ff66472509ea55715a671b0",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b7.f32": "4e88e8154ca1a921c892acc014a1d071bc29ab6ec5d328651bb7ec0a37928fe5",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b8.f32": "788a4af5165be33815ef88848c20cec5631681ec50daf36ab96ca75fdb50bab9",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/output_i2_b9.f32": "e4658af4f27445ceb4b21aa19f352367d48ff77a82a63462761909a3e4bfaa05",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/raw_runs.csv": "a69f7511e0e764cf39d7cc5db4a667444a383da88d3329d3e5d2df871dc37f9b",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/samples.csv": "d7dbab8ed8ecf296b3eaeb0295f26ed5d3960f0258a4cd5b93653d8553a65ccf",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/switches.csv": "6f43ac178647ccdec9d6adeeb92569aa6e87a136cacb44e990b96d74c8f414c4",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/task_trace.csv": "8aa93939548029bbd96fab6e3ad5df903567f3062f74ea905032e5d4f6a16fd0",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/trace_origins.csv": "87b9b58e2b8139cb2cacbfd22e6738c6b22273fda24e0f127a363d2da5d19d9a",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/application/verification.csv": "1433432511b55c973054ef3b431c4257ca931403d7bbf70ad40c41339e637725",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/argv.json": "e661211caef21c7efe24b7c1c192720429e6ac6d0c04999fe90d9262558c9f21",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/contract.json": "6ba87122b5bf432fbe8055837e84fed476692e3f67d577ae2186c83dcb8272a9",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/invocation.json": "cb84d066866aea820329cd5dda53928612bfd4ce68022eea8c19a1c69167c679",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/driver_tiny_k32_dynamic/run/process_result.json": "049ca96621a35e5db41128b0049d3a9fa3154e6ee6729d49c002ec1ef3cb9a64",
+    "/home/jchen/g5k/boundary_capture_remaining_20261113_3129b7981756/results_2248621/node.json": "53f318da00bbf8e02b7ff3d6093d18c7d2dafea9bbabf161f79abfcc0c72460e"
+  },
+  "formal_result": false,
+  "independent_full_size_accuracy_proven": false,
+  "limits": "one process only; campaign freeze/roles/all-five-block integrity remain separate; cleanup checked through the bound wrapper receipt",
+  "memory": {
+    "0": {
+      "free_after_bytes": "41945464832",
+      "free_before_bytes": "41958047744",
+      "gpu": "0",
+      "known_data_bytes": "10756",
+      "pci_bus": "0000:06:00.0",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "total_bytes": "42404806656",
+      "uuid": "GPU-f2bbaffd-866f-df95-d844-2a34804ff48e"
+    },
+    "1": {
+      "free_after_bytes": "41945464832",
+      "free_before_bytes": "41958047744",
+      "gpu": "1",
+      "known_data_bytes": "10756",
+      "pci_bus": "0000:46:00.0",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "total_bytes": "42404806656",
+      "uuid": "GPU-86c1e5f8-0820-3520-508e-383a6311fad3"
+    },
+    "2": {
+      "free_after_bytes": "41945464832",
+      "free_before_bytes": "41958047744",
+      "gpu": "2",
+      "known_data_bytes": "10756",
+      "pci_bus": "0000:85:00.0",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "total_bytes": "42404806656",
+      "uuid": "GPU-5f0516f0-d76f-50e9-8c71-b04631298c7f"
+    },
+    "3": {
+      "free_after_bytes": "41945464832",
+      "free_before_bytes": "41958047744",
+      "gpu": "3",
+      "known_data_bytes": "10756",
+      "pci_bus": "0000:C7:00.0",
+      "queried_workspace_bytes": "88",
+      "slots": "2",
+      "total_bytes": "42404806656",
+      "uuid": "GPU-e0a9c4c0-f728-b25e-0215-abd3e92f8c31"
+    }
+  },
+  "raw": {
+    "0": {
+      "ending_clock_mhz": {
+        "0": 1410.0,
+        "1": 1005.0,
+        "2": 1410.0,
+        "3": 1410.0
+      },
+      "energy_mj": 67017.0,
+      "per_gpu_energy_mj": {
+        "0": 17987.0,
+        "1": 16179.0,
+        "2": 16121.0,
+        "3": 16730.0
+      },
+      "time_ms": 186.760118
+    },
+    "1": {
+      "ending_clock_mhz": {
+        "0": 1410.0,
+        "1": 1005.0,
+        "2": 1005.0,
+        "3": 1410.0
+      },
+      "energy_mj": 50886.0,
+      "per_gpu_energy_mj": {
+        "0": 8621.0,
+        "1": 8649.0,
+        "2": 16469.0,
+        "3": 17147.0
+      },
+      "time_ms": 125.336424
+    },
+    "2": {
+      "ending_clock_mhz": {
+        "0": 1410.0,
+        "1": 1005.0,
+        "2": 1005.0,
+        "3": 1005.0
+      },
+      "energy_mj": 24402.0,
+      "per_gpu_energy_mj": {
+        "0": 0.0,
+        "1": 8837.0,
+        "2": 7298.0,
+        "3": 8267.0
+      },
+      "time_ms": 68.60316
+    }
+  },
+  "status": "VALID_RUN_EVIDENCE",
+  "structure_sha256": "112897fea64d35a850f4b050576141e7d9769816639ee298c915f36a98a58113",
+  "synthetic": false,
+  "tiny_gate": null,
+  "trace": {
+    "alignment_scope": "per-GPU event domain plus host origin bracket; no cross-GPU exact alignment",
+    "origins": 12,
+    "spans": 3504,
+    "trace": true
+  },
+  "verification": {
+    "independent_full_size_accuracy_proven": false,
+    "records": 36,
+    "reproducibility": "recorded moments and fixed-index FP32 samples equal",
+    "samples": 2304,
+    "verification": true
+  }
+}

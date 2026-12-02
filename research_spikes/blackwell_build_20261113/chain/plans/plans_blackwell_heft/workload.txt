@@ -1,0 +1,5 @@
+input=dft_16x16_tile4096
+ntiles=16
+tile=4096
+platform=Blackwell
+tasks=816

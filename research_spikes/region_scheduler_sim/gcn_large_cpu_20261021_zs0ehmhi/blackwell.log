@@ -1,0 +1,11 @@
+Blackwell gcn: 10 candidates, 5 distinct plans -> /Users/chjing/Documents/cccl/research_spikes/region_scheduler_sim/gcn_large_cpu_20261021_zs0ehmhi/blackwell  (default k2: 21196 ms, 15811 J; deadline reference 21196 ms, 2 slots per GPU)
+  default_k1                         k=1 slack=   - split=0            T= 42391.6 E=15811.4 J sw=0
+  default_k2                         k=2 slack=   - split=0;0          T= 21195.8 E=15811.4 J sw=0
+  heft_k1_fmax                       k=1 slack=   - split=0            T= 42391.9 E=15815.7 J sw=0
+  heft_k2_fmax                       k=2 slack=   - split=0;0          T= 21196.1 E=15815.7 J sw=0
+  heft_k2_uniform_s5                 k=2 slack= 5.0 split=0;0          T= 22004.7 E=11662.0 J sw=0
+  (alias) heft_k2_static_s5 = heft_k2_uniform_s5
+  (alias) heft_k2_uniform_s10 = heft_k2_uniform_s5
+  (alias) heft_k2_static_s10 = heft_k2_uniform_s5
+  (alias) heft_k2_uniform_s15 = heft_k2_uniform_s5
+  (alias) heft_k2_static_s15 = heft_k2_uniform_s5

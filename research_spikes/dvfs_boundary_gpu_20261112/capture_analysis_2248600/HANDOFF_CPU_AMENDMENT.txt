@@ -1,0 +1,20 @@
+CPU amendment ready; no GPU, network, upload, rerun or original-file edits.
+
+Files to upload to a NEW private frontend analysis directory:
+- validate_evidence_rounded.py (sha b79688f6361fec613406cf63be808db4aba87ebbe887c82f4f8a8e83503a1ca5)
+- revalidate_frontend.py (see SOURCE_MANIFEST.json for SHA)
+Only validator switch timing tolerance changed; all other validator checks remain.
+Four focused local tests passed; actual K8 static/dynamic raw, memory, switch, trace, verification components pass. Independent72 output comparisons pass, worst error/reference RMS1.2370309484e-6 (<2e-5);36 static/dynamic files pairwise byte-identical.
+Full wrapper/runtime/ELF identity validation is still pending because original absolute Lille paths and ELF are not present locally. No paths were relocated or hashes bypassed. New local status is deliberately not VALID_RUN_EVIDENCE.
+
+CPU-only frontend invocation (substitute PRIVATE_ANALYSIS_DIR; no sudo/module/GPU access required):
+python3 -B PRIVATE_ANALYSIS_DIR/revalidate_frontend.py --capture-root /home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7 --output PRIVATE_ANALYSIS_DIR/revalidation_2248600
+
+The script uses only stdlib imports, loads its sibling amended validator, reads original expected/contracts/argv/source/ELF/node receipts in place, recomputes tiny numerical references via original bound executor/reference.py, creates new receipts in a new directory, then calls existing compare_verification_runs(policy). Expected success REVALIDATED_TINY_EVIDENCE_ONLY, never a campaign freeze/formal result. Old CAPTURE_FAILED/evidence.json remain unchanged. New static reference receipt is reused for same-runtime exact tiny-gate recomputation. Cross-CPU/Python diagnostics can differ in last floating bits; both original and new reports/hashes are preserved, full output identities must match.
+
+Minimal remaining-nine collection proposal, not implemented here:
+1. Make one new private snapshot/capture entry, use the amended evidence module through the existing tools injection.
+2. Bind prior capture_status/expected/wrapper/raw/ref/revalidation files by SHA in a preserved-input receipt. Seed tiny_profile_wrappers with the two accepted old profiler tiny runs; seed tiny_driver_gates[(8,'static')] and [(8,'dynamic')] from newly revalidated old driver tiny runs.
+3. Keep the original schedule rules and configs, but explicitly run only schedule()[4:] (nine known remaining stages). Keep the same output names for these nine stages in a NEW output directory. Write capture_status with reused_steps separate from newly executed steps; do not rewrite old steps to new ones or claim all13 ran in one job.
+4. Query a fresh allocated-node receipt and bind actual new-node identities for every new process; old tiny gates are algorithm/driver correctness evidence only, not reusable performance/topology data.
+5. Operator expectation tiny_runs points to preserved old wrappers; all actual full-grid/profile/reference/request diagnostics are newly measured. Reuse avoids four already completed GPU processes without a generic resume engine.

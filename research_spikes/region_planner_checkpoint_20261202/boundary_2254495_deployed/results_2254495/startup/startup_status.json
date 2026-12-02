@@ -1,0 +1,146 @@
+{
+  "formal_result": false,
+  "freeze": {
+    "path": "/home/jchen/g5k/boundary_argv_fix_20261130/frozen_predictions.json",
+    "sha256": "a6a65c1f103c4a112f7d7d015a68e508c3a2651f9532e4d1ebebb560b2a11d7c"
+  },
+  "node_receipt": {
+    "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/node.json",
+    "sha256": "bd179092ece73cf2342b84a0612891d7075c7a9ee74ec397121aa7a622cbf648"
+  },
+  "runs": [
+    {
+      "application_returncode": 0,
+      "binary": {
+        "path": "/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/build-sm80/phase_boundary",
+        "sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414"
+      },
+      "config": {
+        "allow_clocks": true,
+        "batches": 64,
+        "clock_sample_ms": 10,
+        "dense_steps": 16,
+        "dump_full": false,
+        "features": 256,
+        "gpus": 4,
+        "nnz_per_row": 16,
+        "propagation_steps": 8,
+        "repeats": 1,
+        "rows": 2097152,
+        "slots_per_gpu": 2,
+        "trace": true,
+        "verify": false,
+        "warmup": 1
+      },
+      "contract": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k8/contract_input.json",
+        "sha256": "0e9ad32cc157074b494580e91919167dd5b837daa6dad08455f5c1edb4dc1a70"
+      },
+      "directory": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k8",
+      "evidence": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k8/evidence.json",
+        "sha256": "a158dcab55d6e71bbd340bd3254bfa8118c8750a7843608c23a3638d17c59468"
+      },
+      "expected": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k8/expected.json",
+        "sha256": "d584fab42ad348592dd4455265492ffa424590b5708324c438b999523bc1bfca"
+      },
+      "k": 8,
+      "measured": {
+        "energy_mj": 10027698.0,
+        "measured_iterations": 1,
+        "time_ms": 7759.138433
+      },
+      "model_reference": {
+        "energy_mj": 10766833.870385416,
+        "time_ms": 7762.865352528671
+      },
+      "parallelism": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k8/startup_parallelism.json",
+        "sha256": "a01f47f58b70a5072c381e353904560bb5c17921a356cce27bced4949dca88c9"
+      },
+      "plan_id": "3803fe59aa3780aee5f764d137e9c39d74f3c06796ebe5b504fcf89bcb4bc1d6",
+      "process_result": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k8/run/process_result.json",
+        "sha256": "aa8ced45c3f4d68cf3aaec1ee4d9393076285614be6e578993847ba4dc24b3c4"
+      },
+      "runtime_binding": {
+        "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json",
+        "sha256": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089"
+      },
+      "source": {
+        "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/phase_boundary.cu",
+        "sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3"
+      },
+      "status": "PARALLEL_START_PROVEN",
+      "wrapper_exit_code": 0
+    },
+    {
+      "application_returncode": 0,
+      "binary": {
+        "path": "/home/jchen/g5k/dvfs_boundary_driver_20261112_codex_f17d07cdee27/build-sm80/phase_boundary",
+        "sha256": "5bd6eaae61b2d4ff7fd7fa4276c7adc0b6110cd588f342373ac6732300769414"
+      },
+      "config": {
+        "allow_clocks": true,
+        "batches": 64,
+        "clock_sample_ms": 10,
+        "dense_steps": 64,
+        "dump_full": false,
+        "features": 256,
+        "gpus": 4,
+        "nnz_per_row": 16,
+        "propagation_steps": 32,
+        "repeats": 1,
+        "rows": 2097152,
+        "slots_per_gpu": 2,
+        "trace": true,
+        "verify": false,
+        "warmup": 1
+      },
+      "contract": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k32/contract_input.json",
+        "sha256": "20e9cedf555739aa6390049eac2f0334eb06bdb8b4a38d8a5b5f4c51b4346b3e"
+      },
+      "directory": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k32",
+      "evidence": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k32/evidence.json",
+        "sha256": "32a06bf9377a3a12ff69c2a64e5fbf711022bb317db6381c9a2eedece6ddaa09"
+      },
+      "expected": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k32/expected.json",
+        "sha256": "faac05fe65c0768751ab53fd433b9bdb61166276628912a65b4f1dae3ae2c8d1"
+      },
+      "k": 32,
+      "measured": {
+        "energy_mj": 40560597.0,
+        "measured_iterations": 1,
+        "time_ms": 30872.972491
+      },
+      "model_reference": {
+        "energy_mj": 42865651.413882405,
+        "time_ms": 30888.82481627372
+      },
+      "parallelism": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k32/startup_parallelism.json",
+        "sha256": "a7e015135370813a7b860b279c4334508a6d0be58b8c54b7121fb3820cef6a2f"
+      },
+      "plan_id": "453669acb8989235825df95e3ff5818027b1c52eb3906c421b66ebfc584b3379",
+      "process_result": {
+        "path": "/home/jchen/g5k/boundary_argv_fix_20261130/results_2254495/startup/reference_k32/run/process_result.json",
+        "sha256": "2ca4d1fa6fc790932d80e83dbeffc94ac1c56c322eeb35591e6bc1476a33064d"
+      },
+      "runtime_binding": {
+        "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bindings/driver.json",
+        "sha256": "dd52946db7171c7f711d4e1819049d64873f101af74f2c5ccaad473f12f18089"
+      },
+      "source": {
+        "path": "/home/jchen/g5k/boundary_capture_first_20261113_ac3fb560e8a7/bundle/repo/research_spikes/dvfs_boundary_gpu_20261112/executor/phase_boundary.cu",
+        "sha256": "52d89838e11a9967622aab1e1220b872785eaa48a8eea8802b128bfbfeeaa8f3"
+      },
+      "status": "PARALLEL_START_PROVEN",
+      "wrapper_exit_code": 0
+    }
+  ],
+  "status": "STARTUP_PARALLELISM_CONFIRMED"
+}

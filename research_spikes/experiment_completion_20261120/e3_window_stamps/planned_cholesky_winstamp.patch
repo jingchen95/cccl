@@ -1,0 +1,93 @@
+--- src/planned_cholesky.base.cu	2026-11-21 19:25:46
++++ src/planned_cholesky_winstamp.cu	2026-11-21 19:25:46
+@@ -86,6 +86,12 @@
+     std::chrono::duration_cast<std::chrono::nanoseconds>(steady_clock::now().time_since_epoch()).count());
+ }
+ 
++//! --window-stamps (E3, 2026-11-21): epoch ns of system_clock (CLOCK_REALTIME), the external monitor's time domain
++long long epoch_ns()
++{
++  return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
++}
++
+ struct options
+ {
+   std::filesystem::path plan_file;
+@@ -93,6 +99,8 @@
+   int tile_size = 1024;
+   int tile_count = 4;
+   std::size_t warmup_iterations = 1;
++  bool window_stamps = false; // --window-stamps (E3, 2026-11-21): window_stamps.csv with the epoch time of the legacy window
++                              // edges; two clock reads per window, held in memory, written after the last replay
+   std::size_t repetitions = 5;
+   std::size_t energy_batch_repetitions = 1;
+   stf::region_peer_copy_mode peer_copy_mode = stf::region_peer_copy_mode::staged;
+@@ -203,6 +211,10 @@
+       }
+       result.transport_pairs_name = spec;
+     }
++    else if (argument == "--window-stamps")
++    {
++      result.window_stamps = true;
++    }
+     else if (argument == "--warmup" && index + 1 < argc)
+     {
+       result.warmup_iterations = std::stoul(argv[++index]);
+@@ -1822,6 +1834,8 @@
+   double total_energy_mj = 0.0;
+   std::map<int, double> gpu_energy_mj;
+   std::size_t transition_count = 0;
++  long long steady_start_ns = 0, steady_end_ns = 0; // --window-stamps only: the legacy steady_clock window edges
++  long long wall_start_ns = 0, wall_end_ns = 0; // --window-stamps only: epoch ns read right after each edge
+ };
+ }
+ 
+@@ -2116,6 +2130,7 @@
+       }
+       const auto energy_before = energy_meter.sample();
+       const auto start = steady_clock::now();
++      const long long wall_start_ns = parsed.window_stamps ? epoch_ns() : 0;
+       const bool warmup = iteration < parsed.warmup_iterations;
+       const std::size_t batch_repetitions = warmup || parsed.verify ? 1 : parsed.energy_batch_repetitions;
+       for (std::size_t replay = 0; replay < batch_repetitions; ++replay)
+@@ -2166,6 +2181,7 @@
+         }
+       }
+       const auto end = steady_clock::now();
++      const long long wall_end_ns = parsed.window_stamps ? epoch_ns() : 0;
+       const auto energy_after = energy_meter.sample();
+       executor.wait(); // drain pending clock requests outside the timed window
+ 
+@@ -2173,6 +2189,13 @@
+       measurement.iteration = iteration;
+       measurement.warmup = warmup;
+       measurement.batch_repetitions = batch_repetitions;
++      if (parsed.window_stamps)
++      {
++        measurement.steady_start_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(start.time_since_epoch()).count();
++        measurement.steady_end_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end.time_since_epoch()).count();
++        measurement.wall_start_ns = wall_start_ns;
++        measurement.wall_end_ns = wall_end_ns;
++      }
+       measurement.makespan_ms =
+         std::chrono::duration<double, std::milli>(end - start).count() / batch_repetitions;
+       for (const int device : devices)
+@@ -2244,6 +2267,18 @@
+       raw << '\n';
+     }
+ 
++    if (parsed.window_stamps)
++    {
++      std::ofstream stamps(parsed.results_dir / "window_stamps.csv");
++      stamps << "iteration,warmup,batch_repetitions,steady_start_ns,steady_end_ns,wall_start_ns,wall_end_ns,makespan_ms\n";
++      for (const run_measurement& measurement : measurements)
++      {
++        stamps << measurement.iteration << ',' << measurement.warmup << ',' << measurement.batch_repetitions << ','
++               << measurement.steady_start_ns << ',' << measurement.steady_end_ns << ',' << measurement.wall_start_ns << ','
++               << measurement.wall_end_ns << ',' << std::setprecision(17) << measurement.makespan_ms << '\n';
++      }
++    }
++
+     std::ofstream summary(parsed.results_dir / "summary.txt");
+     summary << "status=" << (verification_failures == 0 ? "PASS" : "VERIFY_FAIL") << '\n';
+     summary << "verification_failures=" << verification_failures << '\n';

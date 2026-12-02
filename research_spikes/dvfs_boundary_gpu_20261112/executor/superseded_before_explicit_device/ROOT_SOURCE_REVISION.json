@@ -1,0 +1,7 @@
+{
+  "status": "ROOT_SOURCE_REVISION_NOT_GPU_VALIDATED",
+  "reason": "drain submitted work once before rethrowing synchronous enqueue failure; keep callback locals alive",
+  "base_source_sha256": "2f8d4dc73cb00e3bda56c3a4518c25f0b38c02fe3e402ec63bd269a397e2124c",
+  "new_source_sha256": "7e221c1dbb38bb7bb81bc6c872737180bf4cfc0151559fd4b975c515ba4d1b9d",
+  "base_manifest_sha256": "4b54bdc4732f59345763c67ccd55d67677e5f7f4a779a8ac4ef6a0125943a27d"
+}

@@ -1,0 +1,47 @@
+date_utc=2026-11-21T18:26:13Z host=minerva
+Cuda compilation tools, release 12.4, V12.4.131
+Build cuda_12.4.r12.4/compiler.34097967_0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+base_source_sha256=1984182719a93cde803f858841f8d1d924e29d855eb60c5c999a5f11d0fa552a
+winstamp_source_sha256=ff46471ece2ac165db17c9fd5600257a9ea9ae0fd6b7995d56a61af7a9c0bfb0
+== base rebuild
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/cholesky_phase3b/src/planned_cholesky.cu(83): warning #177-D: function "<unnamed>::timestamp_ns" was declared but never referenced
+  std::uint64_t timestamp_ns()
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/cholesky_phase3b/src/planned_cholesky.cu(654): warning #177-D: function "<unnamed>::tiled_matrix::matrix_size" was declared but never referenced
+    int matrix_size() const noexcept
+        ^
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/cholesky_phase3b/src/planned_cholesky.cu(670): warning #177-D: function "<unnamed>::tiled_matrix::full" was declared but never referenced
+    bool full() const noexcept
+         ^
+
+d1726709c85aee71b9572fdeb4a9465c6e11bf7e01f8cd8c483f47dedeaa2ea4  planned_cholesky
+
+real	1m9.488s
+user	1m1.431s
+sys	0m3.480s
+base_rebuild_equals_frozen=no
+== winstamp build
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_window_stamps/src/planned_cholesky_winstamp.cu(83): warning #177-D: function "<unnamed>::timestamp_ns" was declared but never referenced
+  std::uint64_t timestamp_ns()
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_window_stamps/src/planned_cholesky_winstamp.cu(666): warning #177-D: function "<unnamed>::tiled_matrix::matrix_size" was declared but never referenced
+    int matrix_size() const noexcept
+        ^
+
+/data/users/chjing/cccl-cudastf-region-spike-d10a88a/research_spikes/experiment_completion_20261120/e3_window_stamps/src/planned_cholesky_winstamp.cu(682): warning #177-D: function "<unnamed>::tiled_matrix::full" was declared but never referenced
+    bool full() const noexcept
+         ^
+
+a07a51105ac8a8ab245138d30c6240635244e0a1446ef54f3f5567a428747af7  planned_cholesky
+
+real	1m3.300s
+user	1m0.338s
+sys	0m2.950s

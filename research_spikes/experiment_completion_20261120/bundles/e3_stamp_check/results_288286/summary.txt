@@ -1,0 +1,19 @@
+[2026-11-21T18:36:06Z] step 0: identities
+[2026-11-21T18:36:06Z] step 1: correctness (VERIFY=1), every state x plan
+[2026-11-21T18:42:52Z] step 2: 3 cycles x 6 items (frozen ORDER.csv)
+[2026-11-21T19:03:04Z] step 3: analysis
+verdict=READY_TO_PIN
+C1 PASS
+C2 PASS
+C3 PASS
+C4 PASS
+C5 PASS
+C3 stamped windows=16 max|wall-native|=0.0010 ms
+C4 bracketed=16/16 max_update_bracket_ms=112.7 B-native %: [-1.517, +0.487] A-B %: [-0.484, +0.636] (diagnostic)
+C6 heft_k4_fmax S-F: diffs_ms=[16.372, 13.284, -1.505] median=+13.284 ms (+0.432%) baseline_range=17.616 ms flag=none | C7 energy diffs_j=[14.45, 13.77, -3.42] median +0.944% (report only)
+C6 heft_k4_fmax N-F: diffs_ms=[0.563, 12.137, 0.565] median=+0.565 ms (+0.018%) baseline_range=17.616 ms flag=none | C7 energy diffs_j=[18.35, 11.82, 3.61] median +0.810% (report only)
+C6 heft_k4_fmax S-N: diffs_ms=[15.808, 1.147, -2.07] median=+1.147 ms (+0.037%) baseline_range=17.617 ms flag=none | C7 energy diffs_j=[-3.9, 1.95, -7.03] median -0.265% (report only)
+C6 own_k4_dp_s5 S-F: diffs_ms=[43.769, 32.584, -9.518] median=+32.584 ms (+1.084%) baseline_range=42.577 ms flag=none | C7 energy diffs_j=[27.06, 22.77, 0.69] median +1.700% (report only)
+C6 own_k4_dp_s5 N-F: diffs_ms=[23.1, 90.118, -19.817] median=+23.100 ms (+0.769%) baseline_range=42.577 ms flag=none | C7 energy diffs_j=[10.04, 32.27, -15.4] median +0.750% (report only)
+C6 own_k4_dp_s5 S-N: diffs_ms=[20.669, -57.533, 10.299] median=+10.299 ms (+0.340%) baseline_range=67.358 ms flag=none | C7 energy diffs_j=[17.02, -9.5, 16.09] median +1.194% (report only)
+[2026-11-21T19:03:07Z] stamp check done rc=0 elapsed_s=1621
