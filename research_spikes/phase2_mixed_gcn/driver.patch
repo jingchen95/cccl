@@ -1,0 +1,112 @@
+--- base.cu
++++ mixed.cu
+@@ -31,0 +32,3 @@
++#include <atomic>
++#include <exception>
++#include <type_traits>
+@@ -147,0 +151,2 @@
++  if (!o.allow_clocks || o.switch_daemon || o.trace || o.shared_home != "gpu" || o.input_mode != "batch-reset")
++    throw std::runtime_error("requires locked, drain, gpu-home, batch-reset, trace off");
+@@ -485,0 +491 @@
++  std::vector<std::tuple<double, int, unsigned int>> polls;
+@@ -493 +499 @@
+-// Position j of the indexed output check for a rows x features column-major output: the four corners, then rows
++// Position j of the indexed output check for a rows x features row-major output: the four corners, then rows
+@@ -496,0 +503,6 @@
++  if (rows * features <= kSamples)
++  {
++    row = (j / features) % rows;
++    feature = j % features;
++    return;
++  }
+@@ -514 +526 @@
+-    out[j] = v[static_cast<std::size_t>(row) + static_cast<std::size_t>(feature) * rows];
++    out[j] = v[static_cast<std::size_t>(row) * features + feature];
+@@ -690,0 +703,30 @@
++  // NVML shares the driver's PCI mapping. Only the polling thread writes polls.
++  std::exception_ptr polling_error;
++  std::atomic<bool> stop_polling{false};
++  std::thread poller([&] {
++    try
++    {
++      while (!stop_polling.load())
++      {
++        for (const int g : plan.gpus)
++        {
++          const auto mhz = nvml.clock_mhz(g);
++          const auto elapsed = std::chrono::steady_clock::now() - t0;
++          result.polls.emplace_back(std::chrono::duration<double, std::milli>(elapsed).count(), g, mhz);
++        }
++        std::this_thread::sleep_for(std::chrono::milliseconds(20));
++      }
++    }
++    catch (...) { polling_error = std::current_exception(); }
++  });
++  struct join_guard
++  {
++    std::thread& worker;
++    std::atomic<bool>& done;
++    void finish()
++    {
++      done.store(true);
++      if (worker.joinable()) worker.join();
++    }
++    ~join_guard() { finish(); }
++  } guard{poller, stop_polling};
+@@ -825,2 +867,3 @@
+-        P_CUBLAS(cublasSgemm(st.cublas, CUBLAS_OP_N, CUBLAS_OP_N, rows_b, o.features, o.features, &alpha, sti.data_handle(), rows_b,
+-                             sw.data_handle(), o.features, &beta, so.data_handle(), rows_b));
++        // Row-major T W: column-major cuBLAS computes W^T T^T. No physical transpose.
++        P_CUBLAS(cublasSgemm(st.cublas, CUBLAS_OP_N, CUBLAS_OP_N, o.features, rows_b, o.features, &alpha,
++                             sw.data_handle(), o.features, sti.data_handle(), o.features, &beta, so.data_handle(), o.features));
+@@ -850 +893,3 @@
+-    result.energy_mj[g] = static_cast<double>(nvml.energy_mj(g) - e0[g]);
++    const auto end_mj = nvml.energy_mj(g);
++    if (end_mj < e0[g]) throw std::runtime_error("NVML counter went backwards");
++    result.energy_mj[g] = static_cast<double>(end_mj - e0[g]);
+@@ -852,0 +898,2 @@
++  guard.finish();
++  if (polling_error) std::rethrow_exception(polling_error);
+@@ -922,0 +970,9 @@
++    if (plan.gpus != std::vector<int>{0, 1, 2, 3} || plan.slots != 8 || plan.layers != 3)
++      throw std::runtime_error("expected four GPUs, eight slots, three layers");
++    std::map<int, unsigned int> locks;
++    for (const auto& t : plan.tasks)
++    {
++      if (t.gpu != t.slot / 2 || t.mhz == 0 || t.lane || t.lane_sms ||
++          !t.rows || !t.nnz || locks.emplace(t.gpu, t.mhz).first->second != t.mhz)
++        throw std::runtime_error("expected shaped local static plan");
++    }
+@@ -944,0 +1001 @@
++      P_CUBLAS(cublasSetMathMode(st.cublas, CUBLAS_PEDANTIC_MATH));
+@@ -1032 +1089 @@
+-    // SpMM workspace: the largest over the shapes, one workspace per (gpu, lane)
++    // SpMM workspace: the largest over the shapes, one workspace per (gpu, slot)
+@@ -1077,0 +1135,11 @@
++      std::size_t free_now = 0, capacity = 0;
++      P_CHECK(cudaMemGetInfo(&free_now, &capacity));
++      std::size_t replicas = 0;
++      if (g != buf.home)
++      {
++        replicas = sizeof(float) * o.features * o.features;
++        for (const auto& gr : buf.graphs)
++          replicas += sizeof(int) * (gr.rows + 1) + std::size_t(gr.rows) * gr.nnz_per_row * (sizeof(float) + sizeof(int));
++      }
++      if (free_now < K_work * std::max<std::size_t>(buf.work_bytes, 1) + replicas + (2ULL << 30))
++        throw std::runtime_error("insufficient free memory for workspace, replicas and reserve");
+@@ -1108,0 +1177,6 @@
++      auto polls = open_append("residency.csv", "plan,repeat,gpu,uuid,t_ms,mhz");
++      for (std::size_t i = 0; i < results.size(); ++i)
++        for (const auto& [t, g, mhz] : results[i].polls)
++          if (t <= results[i].time_ms)
++            polls << o.plan_name << ',' << i << ',' << g << ',' << nvml.uuid(g) << ',' << std::setprecision(17)
++                  << t << ',' << mhz << '\n';
+@@ -1169 +1243 @@
+-      metadata << "schema_version=1\nstatus=PASS\nplan=" << o.plan_name
++      metadata << "layout=row-major-v1\nschema_version=1\nstatus=PASS\nplan=" << o.plan_name
+@@ -1171 +1245 @@
+-               << "\nvalidation_scope=execution-completed; numerical outputs require compare_checksums.py"
++               << "\nvalidation_scope=execution-completed; numerical outputs require reference.py"
+@@ -1188 +1262 @@
+-      metadata << "\nbatch_slots=";
++      metadata << "\ndevice_order=" << nvml.uuid(0) << ";" << nvml.uuid(1) << ";" << nvml.uuid(2) << ";" << nvml.uuid(3) << "\nbatch_slots=";
