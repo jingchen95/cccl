@@ -1,0 +1,23 @@
+{
+  "hardware": "NOT RUN",
+  "prior": "SIMULATED",
+  "freeze": "f7e5f771c751406d66aea2eeed66abc9f8ca95ec610cd60181d7ec147f5e8213",
+  "phases": {
+    "discovery": {
+      "app_replays": 6900,
+      "argv_sha256": "a3429d975219bad64929e69d409ea976d84f664dbd1eca1b22f3b9106f509b00",
+      "configurations": 766,
+      "model_seconds_excluding_tiny_profiles_setup_verification_overhead": 16682.386220694087,
+      "processes": 3066,
+      "ticket": "cf6d1dc6eeed34d35bf47c1e02f9ac52657670e3730dd988dd8b1eb30826e86c"
+    },
+    "gate": {
+      "app_replays": 114,
+      "argv_sha256": "17b3f4f56183461b653a8b734292de13be8d02f1cba9a81164fe3407cff346d2",
+      "configurations": 12,
+      "model_seconds_excluding_tiny_profiles_setup_verification_overhead": 213.29471592,
+      "processes": 50,
+      "ticket": "b63f8457d18005a1fe1d7d621d75e5a5e3d87c30e375ee4714f129a88c354fba"
+    }
+  }
+}

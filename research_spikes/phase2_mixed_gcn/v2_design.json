@@ -1,0 +1,46 @@
+{
+  "version": "mixed-gcn-v2",
+  "source": "SIMULATED",
+  "legacy": "99734afef1de11091a756c7a6dc1a6a210d2d5f5a74d2194e3f5ed03ebcfe5d8",
+  "checkpoint": "29c27b9c3f69cd68a9d5ebcadd2a58ee55dc341a",
+  "base": "217f532f77d206f94e585d352539d97d73229c55",
+  "k": 4,
+  "amendment": "After v1 CPU analysis and before any panel GPU observations. Full uniform, expanded static primary.",
+  "primary": "eft_1",
+  "bases": [
+    "eft",
+    "fastest"
+  ],
+  "slacks": [
+    0,
+    1,
+    5
+  ],
+  "uniform_mhz": [
+    480,
+    1410,
+    15
+  ],
+  "static": "shared union of v1 offsets, conditional vectors, single-tick speedups per GPU at each global uniform winner and best cap-sweep nominees on each mapping and deadline",
+  "tie": [
+    "median_J",
+    "median_ms",
+    "plan_id"
+  ],
+  "seed": 27042,
+  "gate_blocks": 3,
+  "discovery_blocks": 3,
+  "confirmation_blocks": 7,
+  "bootstrap_seed": 72193,
+  "paired_draws": 4096,
+  "poll_tolerance_mhz": 7,
+  "minimum_residency": 0.9,
+  "profile_mhz": [
+    1410,
+    1005
+  ],
+  "selection": "strict medians, fixed nominees only, late or absent comparisons undefined",
+  "interaction": "different per-GPU shape counts up to permutation, three strict roles, positive held-out paired lower limits on interaction and total, both same-clock cross checks support preference reversal",
+  "gate_review": "Technical failure blocks progression. Report profile residuals, pairwise rank reversals and block dispersion, require author review even if valid. No tuning or automatic progression.",
+  "comparison": "Primary mixed EFT+1 discovery nominees on fresh blocks. Frozen planner reported separately. Other contrasts descriptive."
+}
