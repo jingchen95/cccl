@@ -1,0 +1,80 @@
+{
+  "source": "SIMULATED",
+  "target": "NVIDIA A100-SXM4-40GB",
+  "k": 4,
+  "layers": 3,
+  "features": 256,
+  "slots_per_gpu": 2,
+  "batches": 64,
+  "shape_seed": 7,
+  "shapes": [
+    [
+      1048576,
+      16
+    ],
+    [
+      2097152,
+      16
+    ],
+    [
+      2097152,
+      32
+    ]
+  ],
+  "equal_shape_index": 1,
+  "reference": "eft",
+  "high_mhz": 1410,
+  "grid_start_mhz": 480,
+  "step_mhz": 15,
+  "anchors_mhz": [
+    480,
+    870,
+    1005,
+    1140,
+    1275,
+    1410
+  ],
+  "one_low_pairs_mhz": [
+    [
+      1410,
+      1275
+    ],
+    [
+      1350,
+      1290
+    ]
+  ],
+  "condition_mhz": [
+    [
+      1275,
+      1410,
+      1410,
+      1410
+    ],
+    [
+      1290,
+      1290,
+      1350,
+      1350
+    ]
+  ],
+  "primary_slack_percent": 1,
+  "slacks_percent": [
+    0,
+    1,
+    5
+  ],
+  "blocks": 5,
+  "order_seed": 27042,
+  "clock_poll_ms": 20,
+  "clock_tolerance_mhz": 15,
+  "minimum_residency": 0.9,
+  "timing_warmup": 1,
+  "verify_repeats": 2,
+  "pilot_repeats": 3,
+  "assumptions": {
+    "source": "CPU_MODEL",
+    "idle_locked_w": 112,
+    "task_overhead_ms": 0.2
+  }
+}
